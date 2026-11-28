@@ -1,0 +1,6 @@
+/* MIAU.AI: Amiga-Layout aus demo.css, dazu Neon von heute */
+:root { --accent: #5affc8; }
+body { background: #05030c radial-gradient(ellipse at top, #2a0a3a 0%, #05030c 65%) no-repeat; }
+header h1 { color: #eafff8; text-shadow: 3px 3px 0 #ff4fd0, 0 0 22px rgba(90, 255, 200, 0.6); }
+.screen { border-color: #3a1a5a; box-shadow: 0 0 0 2px #000, 0 0 44px rgba(255, 79, 208, 0.35); }
+.screen canvas { image-rendering: auto; }

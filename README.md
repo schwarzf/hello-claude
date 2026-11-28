@@ -174,6 +174,32 @@ Musik (`js/geschichte-musik.js`): eigene Komposition mit eigenem Tempo und
 eigener Stimmung pro Szene – leicht (96 BPM), spannend (120 BPM), ruhig mit
 Spieluhr, zögerlich mit Tür-Knarren, romantisch mit Harfe und Streichern.
 
+## MIAU.AI 🤖
+
+`miauai.html` (von der Taskliste verlinkt, auch als Video im Release
+„videos“) ist eine knapp zweieinhalbminütige Demo über eine KI, die lernt,
+Katzen zu zeichnen – und dabei durch 35 Jahre Grafikgeschichte reist:
+
+1. **Boot 1989** – Startbildschirm, die ersten Versuche haben zu viele Beine
+   und verrutschte Augen, Copper-Bars und Sinus-Scroller
+2. **Training** – ein neuronales Netz als Amiga-Vektorgrafik, Signale im Takt,
+   eine Wand aus Pixelkatzen als Trainingsdaten, eine fallende Fehlerkurve;
+   die gezeichnete Katze wird mit jeder Epoche besser
+3. **Entrauschen** – wie bei Bild-KIs wird aus Rauschen Schritt für Schritt
+   eine Katze, in drei Epochen: 40×25 mit 16 Farben, 80×50 mit 4096 Farben,
+   320×200 in Echtfarbe
+4. **Latenter Raum** (WebGL2) – eine leuchtende Punktwolke, jeder Haufen eine
+   Katzenart; beim Durchfliegen wandelt sich die Katze im Fenster
+5. **Upscaling** – die Pixelkatze wird zur Voxel-Katze und dann zur glatten,
+   neonbeleuchteten 3D-Katze (Raymarching) auf einem Synthwave-Boden
+6. **Finale** – alte Pixelkatze und neue 3D-Katze nebeneinander, und die KI
+   schreibt: „Ich habe gelernt, Katzen zu zeichnen. Ihr habt mir gezeigt, warum.“
+
+Die Musik (`js/miauai-musik.js`, eigene Komposition) lernt mit: erst
+Computer-Piepser, dann ein 4-Kanal-Tracker-Modul mit 8-Bit-Körnung, später
+moderne Flächen, ein Drop mit Supersaw und Sidechain und das Miau-Motiv als
+Synthwave-Hymne – ganz am Ende erklingt es noch einmal als Piepser.
+
 ## Zeichentrick-Werkzeugkasten `js/toon/` 🎞️
 
 `js/toon/toon.js` ist ein wiederverwendbarer Werkzeugkasten für Zeichentrick
@@ -459,6 +485,7 @@ python3 -m http.server 8000
 - **Unit-Tests** für den Demo-Sound in `js/demo-musik.js` (Tonart, Songaufbau, Bassanteil, Pegel)
 - **Unit-Tests** für den Katzen-Demo-Sound in `js/katzendemo-musik.js` (Tonart, Band-Ereignisse, Bassanteil, Pegel)
 - **Unit-Tests** für den Katzenfrieden-Sound in `js/frieden-musik.js` (Ablauf, Tempo-Steigerung, Zeittabelle, Bassanteil, Pegel)
+- **Unit-Tests** für MIAU.AI (`js/miauai-musik.js`): Musik-Epochen Piepser → Tracker → modern, Miau-Motiv, Drums, Pegel; der UI-Test prüft alle Teile, die drei Entrausch-Epochen, die leuchtende Punktwolke, Pixel → Voxel → glatt und die 3D-Katze
 - **Unit-Tests** für den Werkzeugkasten `js/toon/toon.js` (Zeitleiste, IK, Gelenk-Gerüst, Lauf-Zyklus, Comic-Filter, Farbverlauf-Palette)
 - **Unit-Tests** für Morgenlicht und Die Katze im Regen (Ablauf, Moll → Dur, Beat erst am Morgen, Swing, Verfolgung schneller, Pegel); die UI-Tests prüfen Szenen, Untertitel, kühle Nacht und warmen Morgen bzw. Panels, die nacheinander erscheinen, und die rote Akzentfarbe
 - **Unit-Tests** für Drachenfeuer (`js/drachen-musik.js`): Ablauf, Heldenthema in Moll und Dur, Kampf-Effekte, ruhige Wende, Pegel; der UI-Test prüft alle Szenen, die 12-Bit-Farben, den warmen Himmel, Erzähler und Rufe
@@ -496,6 +523,7 @@ CSS oder JS die Nummer in allen HTML-Dateien erhöhen.
 | `demo.html` | Amiga-Demo |
 | `katzendemo.html` | Katzen-Demo |
 | `katzenfrieden.html` | Demo „Katzenfrieden“ |
+| `miauai.html` | Demo „MIAU.AI“ (`js/miauai.js`, `js/miauai-musik.js`, `css/miauai.css`) |
 | `js/toon/toon.js` | Zeichentrick-Werkzeugkasten (Zeitleiste, Kamera, Gelenk-Figuren, Cel-Zeichnung, Filter, Comic-Text) |
 | `morgenlicht.html` | Zeichentrickfilm „Morgenlicht“ (`js/morgenlicht.js`, `js/morgenlicht-musik.js`, `css/morgenlicht.css`) |
 | `regenkatze.html` | Comic-Roman „Die Katze im Regen“ (`js/regenkatze.js`, `js/regenkatze-musik.js`, `css/regenkatze.css`) |

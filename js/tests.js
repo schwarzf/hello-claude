@@ -822,6 +822,24 @@
       assert(epi.indexOf(6) >= 0 && epi.indexOf(5) < 0, "Epilog in D-Dur (fis statt f)");
       assert(K.song.sfx.some(function (e) { return e.type === "miau" && e.t >= startOf("enthuellung"); }), "die Täterin miaut");
     }],
+    ["MIAU.AI: die Musik lernt mit – Piepser, Tracker, modern", function () {
+      var A = MiauAIMusik, S = A.song;
+      assertEqual(A.SECTIONS.map(function (s) { return s.name; }), ["boot", "training", "entrauschen", "latent", "upscaling", "finale"]);
+      assert(A.DURATION > 130 && A.DURATION < 150, "knapp zweieinhalb Minuten: " + A.DURATION.toFixed(1));
+      function startOf(n) { return A.SECTIONS.filter(function (x) { return x.name === n; })[0].start * A.BAR; }
+      function eras(a, b) { var e = {}; S.lead.forEach(function (n) { if (n.t >= a && n.t < b) e[n.era] = true; }); return Object.keys(e).map(Number).sort(); }
+      assertEqual(eras(0, startOf("training")), [0], "Boot: nur Piepser");
+      assertEqual(eras(startOf("training"), startOf("entrauschen")), [1], "Training: Tracker");
+      assertEqual(eras(startOf("upscaling") + 32, startOf("finale")), [2], "nach dem Drop: modern");
+      assert(S.lead.some(function (n) { return n.era === 0 && n.t >= startOf("finale"); }), "ganz zum Schluss noch einmal ein Piepser – wie am Anfang");
+      assertEqual(A.MOTIF.slice(0, 3).map(function (n) { return n[2]; }), [72, 76, 79], "das Miau-Motiv");
+      var kicks = function (a, b, type) { return S.drums.filter(function (e) { return e.type === type && e.t >= a && e.t < b; }).length; };
+      assert(kicks(startOf("training"), startOf("entrauschen"), "k8") > 20 && kicks(startOf("finale"), startOf("finale") + 32, "k") >= 32, "erst 8-Bit-Drums, dann Four-to-the-floor");
+      return A.render(2, 22050, A.sectionStart("upscaling") + 17).then(function (buf) {
+        var d = buf.getChannelData(0), peak = 0, s = 0; for (var i = 0; i < d.length; i++) { peak = Math.max(peak, Math.abs(d[i])); s += d[i] * d[i]; }
+        assert(Math.sqrt(s / d.length) > 0.1 && peak <= 0.92, "Drop laut und begrenzt: " + Math.sqrt(s / d.length).toFixed(3) + " / " + peak.toFixed(2));
+      });
+    }],
     ["Musik ist hörbar, aber nicht übersteuert", function () {
       return Musik.render(6, 22050).then(function (buf) {
         var d = buf.getChannelData(0), peak = 0, sum = 0;
@@ -955,10 +973,11 @@
         assert(w.document.querySelector('a[href="drachen.html"]'), "Link zu Drachenfeuer fehlt");
         assert(w.document.querySelector('a[href="morgenlicht.html"]'), "Link zu Morgenlicht fehlt");
         assert(w.document.querySelector('a[href="regenkatze.html"]'), "Link zu Die Katze im Regen fehlt");
+        assert(w.document.querySelector('a[href="miauai.html"]'), "Link zu MIAU.AI fehlt");
       });
     }],
     ["Jede Demo mit festem Ablauf verlinkt ihr Video im Release", function () {
-      var pages = ["demo", "katzendemo", "katzenfrieden", "zweikatzen", "andi", "neon", "singularity", "habanera", "rave", "roadtrip", "drachen", "morgenlicht", "regenkatze"];
+      var pages = ["demo", "katzendemo", "katzenfrieden", "zweikatzen", "andi", "neon", "singularity", "habanera", "rave", "roadtrip", "drachen", "morgenlicht", "regenkatze", "miauai"];
       return Promise.all(pages.map(function (p) {
         return fetch(p + ".html").then(function (r) { return r.text(); }).then(function (html) {
           assert(html.indexOf('href="https://github.com/schwarzf/hello-claude/releases/download/videos/' + p + '.mp4"') >= 0, p + ".html verlinkt sein Video nicht");
@@ -1241,6 +1260,29 @@
         for (var i = 0; i < d.length; i += 4) if (d[i] > 150 && d[i + 1] < 60 && d[i + 2] < 60) red++;
         assert(red > 100, "die rote Neonschrift bleibt farbig: " + red);
         assertEqual(rk.renderAt(K.DURATION - 0.5), "ende");
+      });
+    }],
+    ["MIAU.AI: Pixel, Entrauschen in drei Epochen, Punktwolke, Voxel → glatt, Botschaft", function () {
+      return loadApp("miauai.html").then(function (w) {
+        var doc = w.document, ai = w.miauai, A = w.MiauAIMusik, c = doc.getElementById("demo").getContext("2d"), bar = A.BAR * A.BEAT;
+        doc.getElementById("play-silent").click();
+        assert(doc.getElementById("start").hidden && ai.running, "Demo läuft");
+        A.SECTIONS.forEach(function (s) { assertEqual(ai.renderAt(A.sectionStart(s.name) + 1), s.name, "Teil " + s.name); });
+        // Entrauschen: 16 Farben, dann 4096, dann Echtfarbe – und die Schritte zählen hoch
+        ai.renderAt(A.sectionStart("entrauschen") + 2); assertEqual([ai.state.extra.era, ai.state.extra.step < 10], [0, true]);
+        ai.renderAt(A.sectionStart("entrauschen") + 5 * bar); assertEqual(ai.state.extra.era, 1);
+        ai.renderAt(A.sectionStart("entrauschen") + 11.5 * bar); assert(ai.state.extra.era === 2 && ai.state.extra.step >= 45, "am Ende fast rauschfrei");
+        if (!ai.ok) return;
+        ["pixel", "voxel", "glatt"].forEach(function (st, i) { ai.renderAt(A.sectionStart("upscaling") + (i * 4 + 2) * bar); assertEqual(ai.state.extra.stage, st); });
+        // die Punktwolke leuchtet
+        ai.renderAt(A.sectionStart("latent") + 6); var d = c.getImageData(0, 0, 640, 400).data, bright = 0;
+        for (var i = 0; i < d.length; i += 4) if (d[i] + d[i + 1] + d[i + 2] > 500) bright++;
+        assert(bright > 200, "leuchtende Punkte im latenten Raum: " + bright);
+        // die glatte 3D-Katze steht in der Bildmitte (orangefarbenes Fell)
+        ai.renderAt(A.sectionStart("upscaling") + 10 * bar); var orange = 0; d = c.getImageData(240, 100, 160, 200).data;
+        for (i = 0; i < d.length; i += 4) if (d[i] > 150 && d[i + 1] > 60 && d[i + 1] < 170 && d[i + 2] < 100) orange++;
+        assert(orange > 600, "orangefarbene 3D-Katze: " + orange);
+        assertEqual(ai.renderAt(A.DURATION - 0.5), "ende");
       });
     }],
     ["SINGULARITY: Shader laufen, alle Szenen zeichnen, am Ende ist es weiß", function () {

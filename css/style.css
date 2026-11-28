@@ -219,6 +219,9 @@ a.promo-demo:hover, a.promo-demo:focus-visible { background: #262b5e; }
 a.promo-demo .promo-text strong { color: #ff9b3a; }
 a.promo-demo img { image-rendering: pixelated; border: 2px solid var(--ink); border-radius: 6px; }
 a.promo-katzendemo { background: #0b0630; }
+a.promo-miauai { background: linear-gradient(100deg, #0a1a4a, #3a0a5a, #c0306a); }
+a.promo-miauai .promo-text strong { color: #5affc8; }
+a.promo-miauai .promo-text span { color: #f0e8ff; }
 a.promo-regen { background: #1a1614; }
 a.promo-regen .promo-text strong { color: #f4ecdc; text-shadow: 2px 2px 0 #d02020; }
 a.promo-regen .promo-text span { color: #f4ecdc; }
