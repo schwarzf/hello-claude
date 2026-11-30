@@ -174,6 +174,29 @@ Musik (`js/geschichte-musik.js`): eigene Komposition mit eigenem Tempo und
 eigener Stimmung pro Szene – leicht (96 BPM), spannend (120 BPM), ruhig mit
 Spieluhr, zögerlich mit Tür-Knarren, romantisch mit Harfe und Streichern.
 
+## Der Jäger und seine Beute 🥒
+
+`jaeger.html` (von der Taskliste verlinkt, auch als Video im Release
+„videos“) ist ein gut 20 Sekunden kurzer Film als Tierdoku-Parodie: Der
+„Löwe der Vorstadt“ – eine dicke Tigerkatze – pirscht sich seit drei Stunden
+durchs Wohnzimmer an seine Beute heran. Die Gurke bewegt sich, die Katze
+springt panisch zurück, sucht Schutz hinter einer viel zu kleinen Socke …
+und wartet auf den Tod.
+
+- **Bilder:** sechs Einstellungen, gemalt von einer Bild-KI (Gemini,
+  `img/jaeger/`); die erste Katze dient als Vorlage für alle weiteren, damit sie
+  gleich aussieht. Bewegt werden die Bilder per Code (`js/jaeger.js`):
+  langsame Kamerafahrten wie im Naturfilm, Handkamera-Wippen beim Kriechen,
+  eine kippelnde Gurke, Kamerastoß und Blitz beim Sprung, Zittern vor Angst,
+  Kinobalken, Bauchbinde „Felis catus suburbanus“ und einzeilige Untertitel.
+- **Stimme:** eine KI-Stimme (Gemini „Charon“) als ruhiger Tierfilm-Erzähler,
+  vorab erzeugt als `audio/jaeger-sprecher.mp3`.
+- **Musik und Geräusche** (`js/jaeger-musik.js`, eigene Komposition, live per
+  Web Audio): getragene Streicher in d-Moll, Tremolo-Spannung beim
+  Anschleichen, Stille vor der Gurke, Pauke und kreischende Geigen beim
+  Sprung, ein feierliches Horn zur „neuen Strategie“; unter der Stimme wird die
+  Musik leiser.
+
 ## MIAU.AI 🤖
 
 `miauai.html` (von der Taskliste verlinkt, auch als Video im Release
@@ -485,6 +508,7 @@ python3 -m http.server 8000
 - **Unit-Tests** für den Demo-Sound in `js/demo-musik.js` (Tonart, Songaufbau, Bassanteil, Pegel)
 - **Unit-Tests** für den Katzen-Demo-Sound in `js/katzendemo-musik.js` (Tonart, Band-Ereignisse, Bassanteil, Pegel)
 - **Unit-Tests** für den Katzenfrieden-Sound in `js/frieden-musik.js` (Ablauf, Tempo-Steigerung, Zeittabelle, Bassanteil, Pegel)
+- **Unit-Tests** für „Der Jäger und seine Beute“ (`js/jaeger-musik.js`): Sprecher-Timing, Ducking, Stille vor der Gurke und lauter Schreck; der UI-Test prüft die sechs KI-Bilder, alle Einstellungen, Untertitel, Kinobalken und Abspann
 - **Unit-Tests** für MIAU.AI (`js/miauai-musik.js`): Musik-Epochen Piepser → Tracker → modern, Miau-Motiv, Drums, Pegel; der UI-Test prüft alle Teile, die drei Entrausch-Epochen, die leuchtende Punktwolke, Pixel → Voxel → glatt und die 3D-Katze
 - **Unit-Tests** für den Werkzeugkasten `js/toon/toon.js` (Zeitleiste, IK, Gelenk-Gerüst, Lauf-Zyklus, Comic-Filter, Farbverlauf-Palette)
 - **Unit-Tests** für Morgenlicht und Die Katze im Regen (Ablauf, Moll → Dur, Beat erst am Morgen, Swing, Verfolgung schneller, Pegel); die UI-Tests prüfen Szenen, Untertitel, kühle Nacht und warmen Morgen bzw. Panels, die nacheinander erscheinen, und die rote Akzentfarbe
@@ -523,6 +547,7 @@ CSS oder JS die Nummer in allen HTML-Dateien erhöhen.
 | `demo.html` | Amiga-Demo |
 | `katzendemo.html` | Katzen-Demo |
 | `katzenfrieden.html` | Demo „Katzenfrieden“ |
+| `jaeger.html` | Kurzfilm „Der Jäger und seine Beute“ (`js/jaeger.js`, `js/jaeger-musik.js`, `css/jaeger.css`, `img/jaeger/`, `audio/jaeger-sprecher.mp3`) |
 | `miauai.html` | Demo „MIAU.AI“ (`js/miauai.js`, `js/miauai-musik.js`, `css/miauai.css`) |
 | `js/toon/toon.js` | Zeichentrick-Werkzeugkasten (Zeitleiste, Kamera, Gelenk-Figuren, Cel-Zeichnung, Filter, Comic-Text) |
 | `morgenlicht.html` | Zeichentrickfilm „Morgenlicht“ (`js/morgenlicht.js`, `js/morgenlicht-musik.js`, `css/morgenlicht.css`) |

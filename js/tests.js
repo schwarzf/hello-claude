@@ -822,6 +822,22 @@
       assert(epi.indexOf(6) >= 0 && epi.indexOf(5) < 0, "Epilog in D-Dur (fis statt f)");
       assert(K.song.sfx.some(function (e) { return e.type === "miau" && e.t >= startOf("enthuellung"); }), "die Täterin miaut");
     }],
+    ["Der Jäger und seine Beute: Sprecher-Timing, Stille vor der Gurke, Schreck", function () {
+      var A = JaegerMusik;
+      assert(A.DURATION > 18 && A.DURATION < 25, "gut 20 Sekunden: " + A.DURATION);
+      assertEqual(A.LINES.length, 5, "fünf Sätze des Erzählers");
+      A.LINES.forEach(function (L, i) { if (i) assert(L.t >= A.LINES[i - 1].t + A.LINES[i - 1].d, "Sätze überlappen nicht: " + i); });
+      assert(A.LINES[A.LINES.length - 1].t + A.LINES[A.LINES.length - 1].d < A.DURATION, "der letzte Satz endet vor dem Schluss");
+      assertEqual([A.duckAt(2), A.duckAt(10.6)], [0.5, 1], "Musik unter der Stimme leiser");
+      assert(A.GURKE < A.SPRUNG && A.SPRUNG < A.LINES[2].t, "erst bewegt sich die Gurke, dann springt die Katze, dann der Satz");
+      assert(A.SFX.some(function (e) { return e[1] === "schreck" && e[0] === A.SPRUNG; }), "Schreck-Akzent beim Sprung");
+      return A.render(1.4, 22050, A.SPRUNG - 0.4).then(function (buf) {
+        var d = buf.getChannelData(0), sr = buf.sampleRate, rms = function (a, b) { var s = 0; for (var i = Math.floor(a * sr); i < Math.floor(b * sr); i++) s += d[i] * d[i]; return Math.sqrt(s / ((b - a) * sr)); }, peak = 0;
+        for (var i = 0; i < d.length; i++) peak = Math.max(peak, Math.abs(d[i]));
+        assert(rms(0.5, 0.9) > rms(0.05, 0.3) * 3, "der Schreck ist deutlich lauter als die Stille davor: " + rms(0.05, 0.3).toFixed(4) + " / " + rms(0.5, 0.9).toFixed(4));
+        assert(peak <= 0.95, "begrenzt: " + peak.toFixed(2));
+      });
+    }],
     ["MIAU.AI: die Musik lernt mit – Piepser, Tracker, modern", function () {
       var A = MiauAIMusik, S = A.song;
       assertEqual(A.SECTIONS.map(function (s) { return s.name; }), ["boot", "training", "entrauschen", "latent", "upscaling", "finale"]);
@@ -974,10 +990,11 @@
         assert(w.document.querySelector('a[href="morgenlicht.html"]'), "Link zu Morgenlicht fehlt");
         assert(w.document.querySelector('a[href="regenkatze.html"]'), "Link zu Die Katze im Regen fehlt");
         assert(w.document.querySelector('a[href="miauai.html"]'), "Link zu MIAU.AI fehlt");
+        assert(w.document.querySelector('a[href="jaeger.html"]'), "Link zu Der Jäger und seine Beute fehlt");
       });
     }],
     ["Jede Demo mit festem Ablauf verlinkt ihr Video im Release", function () {
-      var pages = ["demo", "katzendemo", "katzenfrieden", "zweikatzen", "andi", "neon", "singularity", "habanera", "rave", "roadtrip", "drachen", "morgenlicht", "regenkatze", "miauai"];
+      var pages = ["demo", "katzendemo", "katzenfrieden", "zweikatzen", "andi", "neon", "singularity", "habanera", "rave", "roadtrip", "drachen", "morgenlicht", "regenkatze", "miauai", "jaeger"];
       return Promise.all(pages.map(function (p) {
         return fetch(p + ".html").then(function (r) { return r.text(); }).then(function (html) {
           assert(html.indexOf('href="https://github.com/schwarzf/hello-claude/releases/download/videos/' + p + '.mp4"') >= 0, p + ".html verlinkt sein Video nicht");
@@ -1283,6 +1300,27 @@
         for (i = 0; i < d.length; i += 4) if (d[i] > 150 && d[i + 1] > 60 && d[i + 1] < 170 && d[i + 2] < 100) orange++;
         assert(orange > 600, "orangefarbene 3D-Katze: " + orange);
         assertEqual(ai.renderAt(A.DURATION - 0.5), "ende");
+      });
+    }],
+    ["Der Jäger und seine Beute: sechs Bilder, Einstellungen, Untertitel, Abspann", function () {
+      return loadApp("jaeger.html").then(function (w) {
+        var doc = w.document, j = w.jaeger, A = w.JaegerMusik, c = doc.getElementById("demo").getContext("2d");
+        return new Promise(function (ok) { var n = 0; (function wait() { if (j.ready || n++ > 100) ok(); else setTimeout(wait, 100); })(); }).then(function () {
+          assert(j.ready, "alle sechs KI-Bilder geladen");
+          doc.getElementById("play-silent").click();
+          assert(doc.getElementById("start").hidden && j.running, "Film läuft");
+          assertEqual([2, 7, 10.6, 12, 15.5, 18.5].map(function (t) { return j.renderAt(t); }), [0, 1, 2, 3, 4, 5], "die sechs Einstellungen");
+          j.renderAt(12.5); assertEqual(j.state.said, "Die Gurke bewegt sich.");
+          j.renderAt(18.5); assertEqual(j.state.said, "Er wartet auf den Tod.");
+          // Kinobalken oben schwarz, das Bild in der Mitte warm und hell
+          j.renderAt(7); var top = c.getImageData(0, 5, 1280, 4).data, mid = c.getImageData(400, 300, 480, 100).data, dark = 0, warm = 0;
+          for (var i = 0; i < top.length; i += 4) if (top[i] + top[i + 1] + top[i + 2] < 20) dark++;
+          for (i = 0; i < mid.length; i += 4) if (mid[i] > mid[i + 2] + 20 && mid[i] > 90) warm++;
+          assert(dark > 1200 && warm > 4000, "Kinobalken und warmes Bild: " + dark + " / " + warm);
+          j.renderAt(A.DURATION - 0.2); var e = c.getImageData(0, 0, 1280, 720).data, bright = 0;
+          for (i = 0; i < e.length; i += 16) if (e[i] > 200 && e[i + 1] > 190) bright++;
+          assert(bright > 300, "Abspann-Titel sichtbar: " + bright);
+        });
       });
     }],
     ["SINGULARITY: Shader laufen, alle Szenen zeichnen, am Ende ist es weiß", function () {

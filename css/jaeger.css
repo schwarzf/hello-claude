@@ -1,0 +1,8 @@
+/* Der Jäger und seine Beute: warmes Naturfilm-Licht, Kinobalken im Bild */
+:root { --accent: #ffcf7a; }
+body { background: #140d06 radial-gradient(ellipse at top, #4a3218 0%, #140d06 70%) no-repeat; }
+header h1 { font-family: "Archivo Black", "Arial Black", sans-serif; color: #fff4dc; text-shadow: 3px 3px 0 #2a1a08; letter-spacing: 0; }
+.screen { border-color: #2a1a08; background: #000; }
+.screen canvas { image-rendering: auto; }
+.start button { font-family: "Archivo Black", "Arial Black", sans-serif; }
+.start p:first-child { font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-size: 1.4em; }

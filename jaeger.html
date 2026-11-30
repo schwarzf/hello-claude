@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Der Jäger und seine Beute</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Cormorant+Garamond:ital,wght@1,500&display=swap">
+  <link rel="stylesheet" href="css/demo.css?v=202611302232">
+  <link rel="stylesheet" href="css/jaeger.css?v=202611302232">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Der Jäger und seine Beute</h1>
+      <p>Ein Kurzfilm (gut 20 Sekunden) als Tierdoku-Parodie: Der Löwe der Vorstadt jagt eine Gurke. Gemalt von einer Bild-KI, erzählt von einer KI-Stimme, bewegt per Code. · <a href="https://github.com/schwarzf/hello-claude/releases/download/videos/jaeger.mp4">🎬 Als Video ansehen</a> · <a href="index.html">Zu den Dino-Tasks</a></p>
+    </header>
+
+    <div class="screen" id="screen">
+      <canvas id="demo" width="1280" height="720"></canvas>
+      <div class="start" id="start">
+        <p>Eine Naturdokumentation</p>
+        <button type="button" id="play">▶ Abspielen</button>
+        <button type="button" id="play-silent" class="secondary">Ohne Ton</button>
+        <p class="hint">Mit Ton am schönsten – mit Erzählstimme.</p>
+      </div>
+    </div>
+
+    <div class="bar">
+      <button type="button" id="btn-full">⛶ Vollbild</button>
+    </div>
+  </main>
+
+  <script src="js/musik.js?v=202611302232"></script>
+  <script src="js/jaeger-musik.js?v=202611302232"></script>
+  <script src="js/jaeger.js?v=202611302232"></script>
+</body>
+</html>

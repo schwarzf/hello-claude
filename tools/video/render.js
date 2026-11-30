@@ -75,6 +75,7 @@ async function open(C) {
   await page.goto(base + C.page);
   if (C.gl) await page.addStyleTag({ content: "#gl{width:" + W + "px!important;height:" + H + "px!important;aspect-ratio:auto!important;max-width:none!important}" });
   await page.evaluate(() => document.fonts.ready);
+  if (C.ready) await page.waitForFunction(C.ready, null, { timeout: 60000 });   // z. B. bis alle Bilder geladen sind
   await page.waitForTimeout(1500);
   return { page, errors, close: async () => { await browser.close(); server.close(); } };
 }
