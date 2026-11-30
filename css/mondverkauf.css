@@ -1,0 +1,7 @@
+/* Der Mann, der den Mond verkaufen wollte: gemalter Nachthimmel, kräftige Untertitel-Schrift */
+:root { --accent: #ffd84a; }
+body { background: #120e24 radial-gradient(ellipse at top, #3a2a5a 0%, #120e24 70%) no-repeat; }
+header h1 { font-family: "Archivo Black", "Arial Black", sans-serif; color: #fffdf4; text-shadow: 3px 3px 0 #2a1d18; letter-spacing: 0; }
+.screen { border-color: #2a1d18; }
+.screen canvas { image-rendering: auto; }
+.start button { font-family: "Archivo Black", "Arial Black", sans-serif; }
