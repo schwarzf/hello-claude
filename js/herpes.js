@@ -1,5 +1,5 @@
 /**
- * Herpes – einfach erklärt: ein Erklärvideo (~67 s) für die 8. Klasse.
+ * Herpes – einfach erklärt: ein Erklärvideo (~1:42 min) für die 8. Klasse.
  * Die Bilder sind KI-gemalte Schulbuch-Illustrationen (Gemini, img/herpes/);
  * hier kommen per Code dazu: ruhige Kamerafahrten, Beschriftungen mit
  * Zeigelinien, ein Virus-Punkt, der den Nerv entlang zum Nervenknoten wandert
@@ -26,22 +26,27 @@
   /** Zeitpunkt, zu dem der Sprecher ein Wort sagt (anteilig nach Zeichen im Satz) */
   function at(line, word) { var L = A.LINES[line], i = L.text.indexOf(word); if (i < 0) throw new Error("Wort fehlt: " + word); return L.t + L.d * i / L.text.length; }
 
-  var NAMES = ["h1", "h2", "h3", "h4", "h5", "h6a", "h6b", "h6c", "h6d", "h7", "h8", "h9"], IM = {}, loaded = 0;
-  NAMES.forEach(function (n) { var im = new Image(); im.onload = function () { loaded++; if (!running) renderAt(still); }; im.src = "img/herpes/" + n + ".jpg?v=202612051809"; IM[n] = im; });
+  var NAMES = ["h1", "h2", "h2b", "h3", "h4", "h5", "h6a", "h6b", "h6c", "h6d", "h7", "h8", "h9", "h10"], IM = {}, loaded = 0;
+  NAMES.forEach(function (n) { var im = new Image(); im.onload = function () { loaded++; if (!running) renderAt(still); }; im.src = "img/herpes/" + n + ".jpg?v=202612051844"; IM[n] = im; });
 
-  // Einstellungen: [von, bis, Bild, Kamera Anfang, Kamera Ende]; Kamera = [Mitte x, Mitte y, Zoom] in Bildpixeln
-  var T_SEX = at(6, "Er wird") - 0.15;
+  // Einstellungen: [von, bis, Bild, Kamera Anfang, Kamera Ende, Name]; Kamera = [Mitte x, Mitte y, Zoom] in Bildpixeln.
+  // Die Schnitte liegen kurz vor dem Satz, zu dem sie gehören.
+  function B(i) { return A.LINES[i].t - 0.25; }
+  var T_SEX = at(9, "Er wird") - 0.15, T_HEIL = at(6, "Nach ein bis") - 0.3;
   var SHOTS = [
-    [0, 6.05, "h1", [688, 384, 1.0], [800, 390, 1.18]],
-    [6.05, 11.75, "h2", [688, 384, 1.0], [720, 384, 1.06]],
-    [11.75, 21.6, "h3", [688, 400, 1.0], [688, 400, 1.04]],
-    [21.6, 28.8, "h4", [760, 470, 1.25], [760, 470, 1.32]],
-    [28.8, 34.3, "h4", [760, 470, 1.32], [790, 470, 1.32]],
-    [34.3, 38.3, "h5", [688, 384, 1.0], [688, 384, 1.04]],
-    [38.3, 48.3, "tipps"],
-    [48.3, T_SEX, "h7", [688, 400, 1.0], [688, 410, 1.05]],
-    [T_SEX, 58.3, "h8", [688, 384, 1.0], [700, 390, 1.06]],
-    [58.3, A.DURATION, "h9", [688, 384, 1.0], [688, 384, 1.06]]
+    [0, B(1), "h1", [688, 384, 1.0], [800, 390, 1.18], "titel"],
+    [B(1), B(2), "h2", [688, 384, 1.0], [720, 384, 1.06], "erreger"],
+    [B(2), B(3), "h2", null, null, "aufbau"],
+    [B(3), B(4), "h2b", [688, 384, 1.0], [688, 400, 1.06], "vermehrung"],
+    [B(4), B(5), "h3", [688, 400, 1.0], [688, 400, 1.04], "ansteckung"],
+    [B(5), B(6), "h4", [760, 470, 1.25], [760, 470, 1.32], "ruhe"],
+    [B(6), T_HEIL, "h4", [760, 470, 1.32], [790, 470, 1.32], "ausbruch"],
+    [T_HEIL, B(7), "h5", [688, 384, 1.0], [688, 384, 1.04], "heilung"],
+    [B(7), B(8), "h10", [688, 384, 1.0], [720, 380, 1.12], "babys"],
+    [B(8), B(9), "tipps", null, null, "tipps"],
+    [B(9), T_SEX, "h7", [688, 400, 1.0], [688, 410, 1.05], "typen"],
+    [T_SEX, B(10), "h8", [688, 384, 1.0], [700, 390, 1.06], "arzt"],
+    [B(10), A.DURATION, "h9", [688, 384, 1.0], [688, 384, 1.06], "fazit"]
   ];
   // Weg des Virus: von der Lippe den Nerv entlang zum Nervenknoten (Bildpixel in h4)
   var NERV = [[915, 520], [884, 545], [885, 595], [850, 597], [780, 587], [740, 570], [715, 540], [700, 505], [690, 465], [677, 432], [667, 416]];
@@ -50,15 +55,21 @@
   // Zeitpunkte der Ereignisse (aus dem gesprochenen Text abgeleitet)
   var EV = {
     virus: at(1, "Herpes-simplex"), meisten: at(1, "Die meisten"),
-    kuss: at(2, "Küssen"), glas: at(2, "Gläser"), stift: at(2, "Lippenpflegestifte"), fluessig: at(2, "Besonders"),
-    hin: at(3, "wandert"), knoten: at(3, "Nervenknoten"), ruhe: at(3, "lebenslang"),
-    stress: at(4, "Stress"), fieber: at(4, "Fieber"), sonne: at(4, "Sonne"), zurueck: at(4, "Dann wandert"), blaeschen: at(4, "neue Bläschen"), wochen: at(4, "Nach ein bis"),
-    creme: at(5, "früh eine Creme"), beruehren: at(5, "Bläschen nicht"), teilen: at(5, "nichts teilen"), babys: at(5, "keine Babys"),
-    typ1: at(6, "Ein naher"), typ2: at(6, "meist Typ zwei"), sex: at(6, "beim Sex"), kondom: at(6, "Kondome"), arzt: at(6, "Bei Beschwerden"),
-    haeufig: at(7, "häufig"), heilbar: at(7, "nicht heilbar"), schaemen: at(7, "kein Grund")
+    klein: at(2, "Es ist winzig"), dna: at(2, "Innen liegt"), kapsel: at(2, "Darum sitzt"), huelle: at(2, "Außen"),
+    dock: at(3, "dockt"), vermehr: at(3, "Es bringt"), neu: at(3, "neue Viren"),
+    kuss: at(4, "Küssen"), glas: at(4, "Gläser"), stift: at(4, "Lippenpflegestifte"), fluessig: at(4, "Besonders"),
+    hin: at(5, "wandert"), knoten: at(5, "Nervenknoten"), ruhe: at(5, "lebenslang"),
+    stress: at(6, "Stress"), fieber: at(6, "Fieber"), sonne: at(6, "Sonne"), zurueck: at(6, "Dann wandert"), blaeschen: at(6, "neue Bläschen"), wochen: at(6, "Nach ein bis"),
+    baby: at(7, "Neugeborene"), abwehr: at(7, "Ihr Abwehrsystem"), gefahr: at(7, "Eine Ansteckung"),
+    creme: at(8, "früh eine Creme"), beruehren: at(8, "Bläschen nicht"), teilen: at(8, "nichts teilen"), babys: at(8, "keine Babys"),
+    typ1: at(9, "Ein naher"), typ2: at(9, "meist Typ zwei"), sex: at(9, "beim Sex"), kondom: at(9, "Kondome"), arzt: at(9, "Bei Beschwerden"),
+    haeufig: A.LINES[10].t, heilbar: A.LINES[11].t, schaemen: A.LINES[12].t
   };
+  // Kamera beim Aufbau: erst das ganze Virus, dann nah aufs Erbgut, auf die Kapsel, wieder zurück
+  var AUFBAU_CAM = [[0, [880, 384, 1.0]], [EV.dna - 0.2, [870, 330, 2.0]], [EV.kapsel - 0.2, [800, 430, 1.5]], [EV.huelle - 0.2, [860, 384, 1.02]]];
+  function keyCam(t, keys) { var c = keys[0][1]; for (var i = 1; i < keys.length; i++) { if (t < keys[i][0]) break; var k = ease((t - keys[i][0]) / 0.9), a = c; c = [lerp(a[0], keys[i][1][0], k), lerp(a[1], keys[i][1][1], k), lerp(a[2], keys[i][1][2], k)]; } return c; }
   A.CLICKS.length = 0;
-  ["virus", "meisten", "kuss", "glas", "stift", "knoten", "stress", "fieber", "sonne", "wochen", "creme", "beruehren", "teilen", "babys", "typ1", "typ2", "sex", "kondom", "arzt", "haeufig", "heilbar", "schaemen"].forEach(function (k) { A.CLICKS.push(EV[k]); });
+  Object.keys(EV).forEach(function (k) { if (["hin", "zurueck", "blaeschen", "ruhe", "fluessig", "abwehr"].indexOf(k) < 0) A.CLICKS.push(EV[k]); });
 
   // Untertitel: jeder Satz in Abschnitte (an Satzzeichen), Zeit anteilig
   var SUBS = [];
@@ -126,17 +137,14 @@
 
   function overlays(si, t) {
     var s = SHOTS[si], p;
-    switch (si) {
-      case 0:   // Titel und Lippenbläschen
-        var tk = clamp(Math.min(t / 0.6, (4.6 - t) / 0.5), 0, 1);
-        if (tk > 0) { ctx.save(); ctx.globalAlpha = tk; ctx.fillStyle = INK; ctx.font = "900 62px " + FONT; ctx.textAlign = "left"; ctx.fillText("Herpes", 70, 230); ctx.font = "700 34px " + FONT; ctx.fillStyle = BLUE; ctx.fillText("einfach erklärt", 72, 280); ctx.restore(); }
+    switch (s[5]) {
+      case "titel":   // Titel mit Autorin und Lippenbläschen
+        var tk = clamp(Math.min(t / 0.6, (5.4 - t) / 0.5), 0, 1);
+        if (tk > 0) { ctx.save(); ctx.globalAlpha = tk; ctx.fillStyle = INK; ctx.font = "900 62px " + FONT; ctx.textAlign = "left"; ctx.fillText("Herpes", 70, 230); ctx.font = "700 34px " + FONT; ctx.fillStyle = BLUE; ctx.fillText("einfach erklärt", 72, 280); ctx.font = "700 22px " + FONT; ctx.fillStyle = "#5a6672"; ctx.fillText("von Helena Schwarz · Präsentation Biologie", 73, 330); ctx.restore(); }
         p = P(930, 385); label("Lippenherpes", W * 0.3, H * 0.62, since(t, at(0, "Bläschen")), { to: p, color: ACCENT });
         break;
-      case 1:   // das Virus und seine Teile
+      case "erreger":   // das Virus, häufig
         label("Herpes-simplex-Virus (HSV)", 70, 120, since(t, EV.virus), { align: "left", size: 30, color: ACCENT });
-        label("Hülle mit Stacheln", 70, 215, since(t, EV.virus + 0.6), { align: "left", to: P(615, 300) });
-        label("Erbgut (DNA)", 70, 290, since(t, EV.virus + 1.1), { align: "left", to: P(870, 330) });
-        label("Eiweißkapsel", 70, 365, since(t, EV.virus + 1.6), { align: "left", to: P(790, 450) });
         var mk = since(t, EV.meisten);
         if (mk > 0) {   // 8 von 10 Erwachsenen (Symbol)
           ctx.save(); ctx.globalAlpha = clamp(mk * 3, 0, 1); ctx.fillStyle = "rgba(255,255,255,0.92)"; rrect(60, 440, 500, 150, 20); ctx.fill(); ctx.strokeStyle = INK; ctx.lineWidth = 3; ctx.stroke();
@@ -144,13 +152,26 @@
           ctx.fillStyle = INK; ctx.font = "800 21px " + FONT; ctx.textAlign = "left"; ctx.fillText("Die meisten Erwachsenen tragen es in sich", 82, 560); ctx.restore();
         }
         break;
-      case 2:   // Ansteckung
+      case "aufbau":   // Aufbau: winzig, Erbgut, Kapsel, Hülle
+        label("winzig: etwa 0,0002 mm", 60, 110, since(t, EV.klein), { align: "left", size: 26, color: BLUE, bg: "#f1f6fc" });
+        label("nur im Elektronenmikroskop sichtbar", 60, 170, since(t, EV.klein + 1.0), { align: "left", size: 20, color: BLUE, bg: "#f1f6fc" });
+        label("Erbgut (DNA): Bauplan für neue Viren", 60, 300, since(t, EV.dna + 0.5), { align: "left", size: 24, to: P(870, 330) });
+        label("Eiweißkapsel mit 20 Flächen", 60, 390, since(t, EV.kapsel + 0.5), { align: "left", size: 24, to: P(760, 470) });
+        label("Hülle mit Stacheln", 60, 480, since(t, EV.huelle + 0.4), { align: "left", size: 24, to: P(650, 560) });
+        break;
+      case "vermehrung":   // Andocken und Vermehrung in der Zelle
+        label("1. Andocken mit den Stacheln", 230, 90, since(t, EV.dock), { size: 22, to: P(155, 360), color: ACCENT });
+        label("2. Die Zelle baut neue Viren", 600, 165, since(t, EV.vermehr), { size: 22, to: P(760, 520), color: ACCENT });
+        label("3. Neue Viren verlassen die Zelle", 1010, 90, since(t, EV.neu + 0.4), { size: 22, to: P(1240, 330), color: ACCENT });
+        label("Körperzelle", P(260, 520)[0], P(260, 520)[1], since(t, EV.dock + 0.8), { size: 22, color: BLUE });
+        break;
+      case "ansteckung":
         label("Küssen", P(240, 0)[0], H * 0.2, since(t, EV.kuss), { color: ACCENT });
         label("gemeinsame Gläser", P(620, 0)[0], H * 0.2, since(t, EV.glas), { color: ACCENT });
         label("Lippenpflegestifte", P(1120, 0)[0], H * 0.2, since(t, EV.stift), { color: ACCENT });
         label("Am ansteckendsten: die Flüssigkeit in den Bläschen", W / 2, H * 0.78, since(t, EV.fluessig), { size: 28, bg: "#fff4f3", color: ACCENT });
         break;
-      case 3:   // Virus wandert zum Nervenknoten und ruht
+      case "ruhe":   // Virus wandert zum Nervenknoten und ruht
         var k = clamp((t - EV.hin) / 2.6, 0, 1), q = along(NERV, ease(k)), sc = P(q[0], q[1]);
         if (t > EV.hin - 0.6) virusDot(sc[0], sc[1], 11, t, k >= 1);
         if (k >= 1) zzz(sc[0] + 14, sc[1] - 16, t, clamp((t - EV.hin - 2.6) / 0.4, 0, 1));
@@ -158,7 +179,7 @@
         label("Nervenknoten", W * 0.2, H * 0.22, since(t, EV.knoten), { to: P(KNOTEN[0], KNOTEN[1]), color: BLUE });
         label("Ruhezustand – ein Leben lang", W * 0.2, H * 0.36, since(t, EV.ruhe), { color: BLUE, bg: "#f1f6fc" });
         break;
-      case 4:   // Auslöser wecken das Virus, es wandert zurück
+      case "ausbruch":   // Auslöser wecken das Virus, es wandert zurück
         icon("stress", W * 0.1, H * 0.2, since(t, EV.stress)); label("Stress", W * 0.1, H * 0.33, since(t, EV.stress), { size: 22 });
         icon("fieber", W * 0.24, H * 0.2, since(t, EV.fieber)); label("Fieber", W * 0.24, H * 0.33, since(t, EV.fieber), { size: 22 });
         icon("sonne", W * 0.38, H * 0.2, since(t, EV.sonne)); label("Sonne", W * 0.38, H * 0.33, since(t, EV.sonne), { size: 22 });
@@ -169,21 +190,26 @@
         var bk = clamp((t - EV.blaeschen) / 0.5, 0, 1);
         if (bk > 0) { var l = P(LIPPE[0] + 8, LIPPE[1] + 8); [[0, 0, 9], [14, 8, 7], [-4, 14, 6]].forEach(function (b) { ctx.fillStyle = "rgba(255,240,240," + bk + ")"; ctx.strokeStyle = "rgba(217,83,79," + bk + ")"; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc(l[0] + b[0], l[1] + b[1], b[2] * pop(bk), 0, 7); ctx.fill(); ctx.stroke(); }); label("neue Bläschen", W * 0.82, H * 0.2, bk, { to: [l[0] + 6, l[1] - 4], color: ACCENT }); }
         break;
-      case 5:   // Heilung
+      case "heilung":
         var wk = since(t, EV.wochen);
         if (wk > 0) { ctx.save(); ctx.globalAlpha = clamp(wk * 3, 0, 1); ctx.strokeStyle = BLUE; ctx.fillStyle = BLUE; ctx.lineWidth = 6; var y0 = H * 0.2, x0 = W * 0.12, x1 = lerp(x0, W * 0.88, ease(wk)); ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y0); ctx.stroke(); ctx.beginPath(); ctx.moveTo(x1 + 14, y0); ctx.lineTo(x1 - 6, y0 - 12); ctx.lineTo(x1 - 6, y0 + 12); ctx.fill(); ctx.restore(); label("Heilung in etwa 1 bis 2 Wochen", W / 2, H * 0.2 - 4, wk, { color: BLUE, size: 26 }); }
         break;
-      case 7:
+      case "babys":   // Gefahr für Neugeborene
+        label("Neugeborene und Babys", W * 0.05, H * 0.14, since(t, EV.baby), { align: "left", size: 28, color: ACCENT });
+        label("Abwehrsystem noch schwach", W * 0.05, H * 0.26, since(t, EV.abwehr), { align: "left", size: 24 });
+        label("Ansteckung kann lebensbedrohlich sein", W * 0.05, H * 0.38, since(t, EV.gefahr), { align: "left", size: 26, color: "#ffffff", bg: ACCENT, fg: "#ffffff" });
+        break;
+      case "typen":
         label("Typ 1: meist Lippenherpes", P(370, 0)[0], H * 0.13, since(t, EV.typ1), { color: "#c8682a", size: 26 });
         label("Typ 2: meist Genitalherpes", P(995, 0)[0], H * 0.13, since(t, EV.typ2), { color: BLUE, size: 26 });
         break;
-      case 8:
+      case "arzt":
         label("Übertragung beim Sex", W * 0.05, H * 0.58, since(t, EV.sex), { align: "left", size: 26 });
         label("Kondome verringern das Risiko", W * 0.05, H * 0.68, since(t, EV.kondom), { align: "left", size: 26, color: "#2e9d5b" });
         label("Bei Beschwerden: zur Ärztin oder zum Arzt", W * 0.05, H * 0.78, since(t, EV.arzt), { align: "left", size: 26, color: BLUE });
         break;
-      case 9:   // Zusammenfassung
-        var sk = clamp((t - SHOTS[9][0]) / 0.4, 0, 1);
+      case "fazit":   // Zusammenfassung
+        var sk = clamp((t - s[0]) / 0.4, 0, 1);
         if (sk > 0) {
           ctx.save(); ctx.globalAlpha = sk * 0.95; ctx.fillStyle = "#ffffff"; rrect(W * 0.08, H * 0.08, W * 0.84, H * 0.36, 24); ctx.fill(); ctx.strokeStyle = INK; ctx.lineWidth = 3; ctx.stroke(); ctx.restore();
           ctx.save(); ctx.globalAlpha = sk; ctx.fillStyle = INK; ctx.font = "900 34px " + FONT; ctx.textAlign = "left"; ctx.fillText("Das Wichtigste", W * 0.11, H * 0.14); ctx.restore();
@@ -214,19 +240,20 @@
   function chapterAt(t) { var k = ""; A.LINES.forEach(function (L) { if (t >= L.t - 0.4) k = L.kap; }); return k; }
   function subAt(t) { var s = ""; SUBS.forEach(function (x) { if (t >= x[0] && t < x[1]) s = x[2]; }); return s; }
 
-  var current = { shot: 0, said: "", kapitel: "" }, still = 25.5;
+  var current = { shot: 0, said: "", kapitel: "" }, still = 20;
   function renderAt(t) {
     t = clamp(t, 0, A.DURATION);
     ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.fillStyle = "#f4f1ea"; ctx.fillRect(0, 0, W, H);
     var si = shotAt(t), s = SHOTS[si], k = ease((t - s[0]) / (s[1] - s[0]));
     if (s[2] === "tipps") tips(t);
+    else if (s[5] === "aufbau") { var c = keyCam(t, AUFBAU_CAM); drawImage(IM.h2, c[0], c[1], c[2]); }
     else drawImage(IM[s[2]], lerp(s[3][0], s[4][0], k), lerp(s[3][1], s[4][1], k), lerp(s[3][2], s[4][2], k));
     overlays(si, t);
     // weiche Überblendung an jedem Schnitt
     SHOTS.forEach(function (x, i) { if (!i) return; var d = Math.abs(t - x[0]); if (d < 0.18) { ctx.fillStyle = "rgba(244,241,234," + (1 - d / 0.18) * 0.9 + ")"; ctx.fillRect(0, 0, W, H); } });
     // Kapitelmarke
     var kap = chapterAt(t);
-    if (kap && si !== 6 && si !== 9) { ctx.save(); ctx.font = "800 22px " + FONT; var w = ctx.measureText(kap).width + 36; rrect(W - w - 24, 20, w, 40, 20); ctx.fillStyle = BLUE; ctx.fill(); ctx.fillStyle = "#fff"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(kap, W - w / 2 - 24, 41); ctx.restore(); }
+    if (kap && s[2] !== "tipps" && s[5] !== "fazit") { ctx.save(); ctx.font = "800 22px " + FONT; var w = ctx.measureText(kap).width + 36; rrect(W - w - 24, 20, w, 40, 20); ctx.fillStyle = BLUE; ctx.fill(); ctx.fillStyle = "#fff"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(kap, W - w / 2 - 24, 41); ctx.restore(); }
     // Untertitel
     var said = subAt(t);
     if (said) {
@@ -268,7 +295,7 @@
   requestAnimationFrame(frame);
 
   window.herpes = {
-    renderAt: renderAt, SHOTS: SHOTS, EV: EV, SUBS: SUBS, at: at, get state() { return current; }, get frames() { return frames; }, get running() { return running; },
+    renderAt: renderAt, SHOTS: SHOTS, shotName: function (t) { return SHOTS[shotAt(t)][5]; }, EV: EV, SUBS: SUBS, at: at, get state() { return current; }, get frames() { return frames; }, get running() { return running; },
     get ready() { return loaded === NAMES.length; },
     setTime: function (t) { withSound = false; if (A.playing) A.stop(); offset = clock - t; }, duration: function () { return A.DURATION; }
   };

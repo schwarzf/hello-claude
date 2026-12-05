@@ -1,5 +1,5 @@
 /**
- * HerpesMusik – Ton für das Erklärvideo „Herpes – einfach erklärt“ (~67 s).
+ * HerpesMusik – Ton für das Erklärvideo „Herpes – einfach erklärt“ (~1:42 min).
  * Sprecher: Gemini-Stimme „Puck“ in sachlichem Erklärstil, vorab erzeugt als
  * audio/herpes-sprecher.mp3. Live per Web Audio dazu: eine ruhige, freundliche
  * Hintergrundmusik (weiche Flächen, gezupfte Arpeggios in C-Dur), die unter
@@ -11,16 +11,21 @@
   var VOICE = "audio/herpes-sprecher.mp3";
   // Timing der Sprecherspur (aus der Aufnahme gemessen), dazu das Kapitel
   var LINES = [
-    { t: 0.8, d: 4.94, kap: "Was ist Herpes?", text: "Herpes ist eine sehr häufige Virusinfektion. Typisch sind juckende Bläschen an der Lippe." },
-    { t: 6.29, d: 5.13, kap: "Der Erreger", text: "Auslöser ist das Herpes-simplex-Virus. Die meisten Erwachsenen tragen es in sich." },
-    { t: 11.97, d: 9.32, kap: "Ansteckung", text: "Es wird durch direkten Kontakt übertragen, zum Beispiel beim Küssen oder über gemeinsame Gläser und Lippenpflegestifte. Besonders ansteckend ist die Flüssigkeit in den Bläschen." },
-    { t: 21.84, d: 6.67, kap: "Im Körper", text: "Danach wandert das Virus in einen Nervenknoten und bleibt dort lebenslang, in einer Art Ruhezustand." },
-    { t: 29.06, d: 8.92, kap: "Ausbruch", text: "Stress, Fieber oder starke Sonne können es wecken. Dann wandert es zurück zur Lippe, und neue Bläschen entstehen. Nach ein bis zwei Wochen heilen sie ab." },
-    { t: 38.53, d: 9.45, kap: "Was hilft?", text: "Das hilft: früh eine Creme aus der Apotheke, Bläschen nicht berühren, Hände waschen, nichts teilen und keine Babys küssen." },
-    { t: 48.53, d: 9.48, kap: "Genitalherpes", text: "Ein naher Verwandter, meist Typ zwei, verursacht Genitalherpes. Er wird beim Sex übertragen; Kondome verringern das Risiko. Bei Beschwerden: zum Arzt." },
-    { t: 58.56, d: 6.47, kap: "Das Wichtigste", text: "Herpes ist häufig, nicht heilbar, aber gut behandelbar. Und es ist kein Grund, sich zu schämen." }
+    { t: 0.9, d: 4.94, kap: "Was ist Herpes?", text: "Herpes ist eine sehr häufige Virusinfektion. Typisch sind juckende Bläschen an der Lippe." },
+    { t: 6.44, d: 5.13, kap: "Der Erreger", text: "Auslöser ist das Herpes-simplex-Virus. Die meisten Erwachsenen tragen es in sich." },
+    { t: 12.17, d: 13.11, kap: "Aufbau des Virus", text: "Wie ist das Virus aufgebaut? Es ist winzig, viel kleiner als eine Zelle. Innen liegt sein Erbgut, die DNA. Darum sitzt eine Eiweißkapsel mit zwanzig Flächen. Außen schützt eine Hülle mit Stacheln." },
+    { t: 25.78, d: 7.59, kap: "Aufbau des Virus", text: "Mit diesen Stacheln dockt das Virus an unsere Zellen an. Allein kann es sich nicht vermehren: Es bringt die Zelle dazu, neue Viren herzustellen." },
+    { t: 34.07, d: 9.32, kap: "Ansteckung", text: "Es wird durch direkten Kontakt übertragen, zum Beispiel beim Küssen oder über gemeinsame Gläser und Lippenpflegestifte. Besonders ansteckend ist die Flüssigkeit in den Bläschen." },
+    { t: 43.99, d: 6.67, kap: "Im Körper", text: "Danach wandert das Virus in einen Nervenknoten und bleibt dort lebenslang, in einer Art Ruhezustand." },
+    { t: 51.26, d: 8.92, kap: "Ausbruch", text: "Stress, Fieber oder starke Sonne können es wecken. Dann wandert es zurück zur Lippe, und neue Bläschen entstehen. Nach ein bis zwei Wochen heilen sie ab." },
+    { t: 61.08, d: 9.88, kap: "Gefahr für Babys", text: "Besonders gefährlich ist Herpes für Neugeborene und Babys. Ihr Abwehrsystem ist noch schwach. Eine Ansteckung kann lebensbedrohlich sein, im schlimmsten Fall sogar tödlich." },
+    { t: 71.66, d: 9.45, kap: "Was hilft?", text: "Das hilft: früh eine Creme aus der Apotheke, Bläschen nicht berühren, Hände waschen, nichts teilen und keine Babys küssen." },
+    { t: 81.71, d: 9.48, kap: "Genitalherpes", text: "Ein naher Verwandter, meist Typ zwei, verursacht Genitalherpes. Er wird beim Sex übertragen; Kondome verringern das Risiko. Bei Beschwerden: zum Arzt." },
+    { t: 91.99, d: 1.23, kap: "Das Wichtigste", text: "Herpes ist häufig." },
+    { t: 94.07, d: 2.68, kap: "Das Wichtigste", text: "Es ist nicht heilbar, aber gut behandelbar." },
+    { t: 97.6, d: 1.84, kap: "Das Wichtigste", text: "Und es ist kein Grund, sich zu schämen." }
   ];
-  var DURATION = 67.2, BPM = 92, BEAT = 60 / BPM, BAR = 4 * BEAT;
+  var DURATION = 101.6, BPM = 92, BEAT = 60 / BPM, BAR = 4 * BEAT;
   var CLICKS = [];   // Zeiten, zu denen Beschriftungen erscheinen (füllt herpes.js)
 
   function midiToFreq(m) { return 440 * Math.pow(2, (m - 69) / 12); }

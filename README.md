@@ -177,25 +177,30 @@ Spieluhr, zögerlich mit Tür-Knarren, romantisch mit Harfe und Streichern.
 ## Herpes – einfach erklärt 🦠
 
 `herpes.html` (von der Taskliste verlinkt, auch als Video im Release
-„videos“) ist ein sachliches Erklärvideo (gut 1 Minute) für die 8. Klasse
-Realschule, in acht Kapiteln:
+„videos“) ist ein sachliches Erklärvideo (gut 1½ Minuten) für die 8. Klasse
+Realschule – eine Präsentation Biologie von Helena Schwarz – in zehn Kapiteln:
 
 1. **Was ist Herpes?** – eine sehr häufige Virusinfektion, typisch sind
    juckende Bläschen an der Lippe
-2. **Der Erreger** – das Herpes-simplex-Virus mit Hülle, Eiweißkapsel und
-   Erbgut; die meisten Erwachsenen tragen es in sich
-3. **Ansteckung** – Küssen, gemeinsame Gläser, Lippenpflegestifte; am
+2. **Der Erreger** – das Herpes-simplex-Virus; die meisten Erwachsenen tragen
+   es in sich
+3. **Aufbau des Virus** – winzig (etwa 0,0002 mm); innen das Erbgut (DNA),
+   darum eine Eiweißkapsel mit 20 Flächen, außen eine Hülle mit Stacheln; mit
+   den Stacheln dockt es an Zellen an und lässt die Zelle neue Viren bauen
+4. **Ansteckung** – Küssen, gemeinsame Gläser, Lippenpflegestifte; am
    ansteckendsten ist die Flüssigkeit in den Bläschen
-4. **Im Körper** – das Virus wandert (als roter Punkt) den Nerv entlang in
+5. **Im Körper** – das Virus wandert (als roter Punkt) den Nerv entlang in
    einen Nervenknoten und ruht dort lebenslang
-5. **Ausbruch** – Stress, Fieber oder Sonne wecken es, es wandert zurück zur
+6. **Ausbruch** – Stress, Fieber oder Sonne wecken es, es wandert zurück zur
    Lippe; Heilung in etwa 1 bis 2 Wochen
-6. **Was hilft?** – Creme aus der Apotheke, nicht berühren, Hände waschen,
+7. **Gefahr für Babys** – das Abwehrsystem ist noch schwach, eine Ansteckung
+   kann lebensbedrohlich sein, im schlimmsten Fall tödlich
+8. **Was hilft?** – Creme aus der Apotheke, nicht berühren, Hände waschen,
    nichts teilen, keine Babys küssen
-7. **Genitalherpes** – meist Typ 2, Übertragung beim Sex, Kondome verringern
+9. **Genitalherpes** – meist Typ 2, Übertragung beim Sex, Kondome verringern
    das Risiko, bei Beschwerden zur Ärztin oder zum Arzt
-8. **Das Wichtigste** – häufig, nicht heilbar, aber gut behandelbar, kein
-   Grund, sich zu schämen
+10. **Das Wichtigste** – drei einzelne Sätze mit Pausen: häufig; nicht
+    heilbar, aber gut behandelbar; kein Grund, sich zu schämen
 
 Die Bilder sind Schulbuch-Illustrationen einer Bild-KI (Gemini, `img/herpes/`);
 Beschriftungen, Zeigelinien, der wandernde Virus-Punkt, Symbole, Kapitelmarken
@@ -538,7 +543,7 @@ python3 -m http.server 8000
 - **Unit-Tests** für den Demo-Sound in `js/demo-musik.js` (Tonart, Songaufbau, Bassanteil, Pegel)
 - **Unit-Tests** für den Katzen-Demo-Sound in `js/katzendemo-musik.js` (Tonart, Band-Ereignisse, Bassanteil, Pegel)
 - **Unit-Tests** für den Katzenfrieden-Sound in `js/frieden-musik.js` (Ablauf, Tempo-Steigerung, Zeittabelle, Bassanteil, Pegel)
-- **Unit-Tests** für „Herpes – einfach erklärt“ (`js/herpes-musik.js`): acht Sätze mit Kapiteln, keine Überlappung, Ducking, Pegel; der UI-Test prüft die zwölf Bilder, alle Einstellungen, die Reihenfolge der Beschriftungen, die Untertitel und den roten Virus-Punkt
+- **Unit-Tests** für „Herpes – einfach erklärt“ (`js/herpes-musik.js`): zehn Kapitel, Pausen im Fazit, keine Überlappung, Ducking, Pegel; der UI-Test prüft die vierzehn Bilder, alle Einstellungen, den Aufbau in gesprochener Reihenfolge, die Untertitel, den roten Virus-Punkt und die Autorin auf dem Titel
 - **Unit-Tests** für „Der Jäger und seine Beute“ (`js/jaeger-musik.js`): Sprecher-Timing, Ducking, Stille vor der Gurke und lauter Schreck; der UI-Test prüft die sechs KI-Bilder, alle Einstellungen, Untertitel, Kinobalken und Abspann
 - **Unit-Tests** für MIAU.AI (`js/miauai-musik.js`): Musik-Epochen Piepser → Tracker → modern, Miau-Motiv, Drums, Pegel; der UI-Test prüft alle Teile, die drei Entrausch-Epochen, die leuchtende Punktwolke, Pixel → Voxel → glatt und die 3D-Katze
 - **Unit-Tests** für den Werkzeugkasten `js/toon/toon.js` (Zeitleiste, IK, Gelenk-Gerüst, Lauf-Zyklus, Comic-Filter, Farbverlauf-Palette)
