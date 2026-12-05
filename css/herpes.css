@@ -1,0 +1,8 @@
+/* Herpes – einfach erklärt: ruhiges Schulbuch-Layout */
+:root { --accent: #2f6fb0; }
+body { background: #e9eef3; color: #1f2a36; }
+header h1 { font-family: "Nunito", "Segoe UI", Arial, sans-serif; font-weight: 900; color: #1f2a36; text-shadow: none; letter-spacing: 0; }
+header p, header a { color: #1f2a36; }
+.screen { border-color: #2f6fb0; background: #f4f1ea; }
+.screen canvas { image-rendering: auto; }
+.start button, .start p { font-family: "Nunito", "Segoe UI", Arial, sans-serif; }

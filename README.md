@@ -174,6 +174,36 @@ Musik (`js/geschichte-musik.js`): eigene Komposition mit eigenem Tempo und
 eigener Stimmung pro Szene – leicht (96 BPM), spannend (120 BPM), ruhig mit
 Spieluhr, zögerlich mit Tür-Knarren, romantisch mit Harfe und Streichern.
 
+## Herpes – einfach erklärt 🦠
+
+`herpes.html` (von der Taskliste verlinkt, auch als Video im Release
+„videos“) ist ein sachliches Erklärvideo (gut 1 Minute) für die 8. Klasse
+Realschule, in acht Kapiteln:
+
+1. **Was ist Herpes?** – eine sehr häufige Virusinfektion, typisch sind
+   juckende Bläschen an der Lippe
+2. **Der Erreger** – das Herpes-simplex-Virus mit Hülle, Eiweißkapsel und
+   Erbgut; die meisten Erwachsenen tragen es in sich
+3. **Ansteckung** – Küssen, gemeinsame Gläser, Lippenpflegestifte; am
+   ansteckendsten ist die Flüssigkeit in den Bläschen
+4. **Im Körper** – das Virus wandert (als roter Punkt) den Nerv entlang in
+   einen Nervenknoten und ruht dort lebenslang
+5. **Ausbruch** – Stress, Fieber oder Sonne wecken es, es wandert zurück zur
+   Lippe; Heilung in etwa 1 bis 2 Wochen
+6. **Was hilft?** – Creme aus der Apotheke, nicht berühren, Hände waschen,
+   nichts teilen, keine Babys küssen
+7. **Genitalherpes** – meist Typ 2, Übertragung beim Sex, Kondome verringern
+   das Risiko, bei Beschwerden zur Ärztin oder zum Arzt
+8. **Das Wichtigste** – häufig, nicht heilbar, aber gut behandelbar, kein
+   Grund, sich zu schämen
+
+Die Bilder sind Schulbuch-Illustrationen einer Bild-KI (Gemini, `img/herpes/`);
+Beschriftungen, Zeigelinien, der wandernde Virus-Punkt, Symbole, Kapitelmarken
+und Untertitel kommen per Code (`js/herpes.js`) und erscheinen genau dann,
+wenn das Wort gesprochen wird. Sprecher: Gemini-Stimme „Puck“ in sachlichem
+Erklärstil (`audio/herpes-sprecher.mp3`); dazu leise Hintergrundmusik
+(`js/herpes-musik.js`), die unter der Stimme deutlich leiser wird.
+
 ## Der Jäger und seine Beute 🥒
 
 `jaeger.html` (von der Taskliste verlinkt, auch als Video im Release
@@ -508,6 +538,7 @@ python3 -m http.server 8000
 - **Unit-Tests** für den Demo-Sound in `js/demo-musik.js` (Tonart, Songaufbau, Bassanteil, Pegel)
 - **Unit-Tests** für den Katzen-Demo-Sound in `js/katzendemo-musik.js` (Tonart, Band-Ereignisse, Bassanteil, Pegel)
 - **Unit-Tests** für den Katzenfrieden-Sound in `js/frieden-musik.js` (Ablauf, Tempo-Steigerung, Zeittabelle, Bassanteil, Pegel)
+- **Unit-Tests** für „Herpes – einfach erklärt“ (`js/herpes-musik.js`): acht Sätze mit Kapiteln, keine Überlappung, Ducking, Pegel; der UI-Test prüft die zwölf Bilder, alle Einstellungen, die Reihenfolge der Beschriftungen, die Untertitel und den roten Virus-Punkt
 - **Unit-Tests** für „Der Jäger und seine Beute“ (`js/jaeger-musik.js`): Sprecher-Timing, Ducking, Stille vor der Gurke und lauter Schreck; der UI-Test prüft die sechs KI-Bilder, alle Einstellungen, Untertitel, Kinobalken und Abspann
 - **Unit-Tests** für MIAU.AI (`js/miauai-musik.js`): Musik-Epochen Piepser → Tracker → modern, Miau-Motiv, Drums, Pegel; der UI-Test prüft alle Teile, die drei Entrausch-Epochen, die leuchtende Punktwolke, Pixel → Voxel → glatt und die 3D-Katze
 - **Unit-Tests** für den Werkzeugkasten `js/toon/toon.js` (Zeitleiste, IK, Gelenk-Gerüst, Lauf-Zyklus, Comic-Filter, Farbverlauf-Palette)
@@ -547,6 +578,7 @@ CSS oder JS die Nummer in allen HTML-Dateien erhöhen.
 | `demo.html` | Amiga-Demo |
 | `katzendemo.html` | Katzen-Demo |
 | `katzenfrieden.html` | Demo „Katzenfrieden“ |
+| `herpes.html` | Erklärvideo „Herpes – einfach erklärt“ (`js/herpes.js`, `js/herpes-musik.js`, `css/herpes.css`, `img/herpes/`, `audio/herpes-sprecher.mp3`) |
 | `jaeger.html` | Kurzfilm „Der Jäger und seine Beute“ (`js/jaeger.js`, `js/jaeger-musik.js`, `css/jaeger.css`, `img/jaeger/`, `audio/jaeger-sprecher.mp3`) |
 | `miauai.html` | Demo „MIAU.AI“ (`js/miauai.js`, `js/miauai-musik.js`, `css/miauai.css`) |
 | `js/toon/toon.js` | Zeichentrick-Werkzeugkasten (Zeitleiste, Kamera, Gelenk-Figuren, Cel-Zeichnung, Filter, Comic-Text) |

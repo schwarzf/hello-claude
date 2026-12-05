@@ -219,6 +219,9 @@ a.promo-demo:hover, a.promo-demo:focus-visible { background: #262b5e; }
 a.promo-demo .promo-text strong { color: #ff9b3a; }
 a.promo-demo img { image-rendering: pixelated; border: 2px solid var(--ink); border-radius: 6px; }
 a.promo-katzendemo { background: #0b0630; }
+a.promo-herpes { background: linear-gradient(100deg, #1f4f86, #2f6fb0, #7fb2e0); }
+a.promo-herpes .promo-text strong { color: #ffffff; }
+a.promo-herpes .promo-text span { color: #eaf3fc; }
 a.promo-jaeger { background: linear-gradient(100deg, #2a1a08, #7a5222, #d9a24a); }
 a.promo-jaeger .promo-text strong { color: #fff4dc; text-shadow: 2px 2px 0 #2a1a08; }
 a.promo-jaeger .promo-text span { color: #fff0d6; }

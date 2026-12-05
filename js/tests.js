@@ -822,6 +822,19 @@
       assert(epi.indexOf(6) >= 0 && epi.indexOf(5) < 0, "Epilog in D-Dur (fis statt f)");
       assert(K.song.sfx.some(function (e) { return e.type === "miau" && e.t >= startOf("enthuellung"); }), "die Täterin miaut");
     }],
+    ["Herpes erklärt: acht Sätze, Kapitel, Musik unter der Stimme leiser", function () {
+      var A = HerpesMusik;
+      assert(A.DURATION > 55 && A.DURATION < 75, "etwa eine Minute: " + A.DURATION);
+      assertEqual(A.LINES.map(function (L) { return L.kap; }), ["Was ist Herpes?", "Der Erreger", "Ansteckung", "Im Körper", "Ausbruch", "Was hilft?", "Genitalherpes", "Das Wichtigste"]);
+      A.LINES.forEach(function (L, i) { if (i) assert(L.t >= A.LINES[i - 1].t + A.LINES[i - 1].d, "Sätze überlappen nicht: " + i); });
+      assert(A.LINES[7].t + A.LINES[7].d < A.DURATION, "der letzte Satz endet vor dem Schluss");
+      assertEqual([A.duckAt(3), A.duckAt(6.04)], [0.35, 1], "Musik unter der Stimme leiser");
+      assert(A.LINES.some(function (L) { return L.text.indexOf("Kondome") >= 0; }) && A.LINES[7].text.indexOf("schämen") >= 0, "Schutz und Botschaft sind drin");
+      return A.render(2, 22050, 1).then(function (buf) {
+        var d = buf.getChannelData(0), peak = 0, s = 0; for (var i = 0; i < d.length; i++) { peak = Math.max(peak, Math.abs(d[i])); s += d[i] * d[i]; }
+        assert(Math.sqrt(s / d.length) > 0.02 && peak <= 0.95, "Ton hörbar und begrenzt: " + Math.sqrt(s / d.length).toFixed(3) + " / " + peak.toFixed(2));
+      });
+    }],
     ["Der Jäger und seine Beute: Sprecher-Timing, Stille vor der Gurke, Schreck", function () {
       var A = JaegerMusik;
       assert(A.DURATION > 18 && A.DURATION < 25, "gut 20 Sekunden: " + A.DURATION);
@@ -991,10 +1004,11 @@
         assert(w.document.querySelector('a[href="regenkatze.html"]'), "Link zu Die Katze im Regen fehlt");
         assert(w.document.querySelector('a[href="miauai.html"]'), "Link zu MIAU.AI fehlt");
         assert(w.document.querySelector('a[href="jaeger.html"]'), "Link zu Der Jäger und seine Beute fehlt");
+        assert(w.document.querySelector('a[href="herpes.html"]'), "Link zu Herpes – einfach erklärt fehlt");
       });
     }],
     ["Jede Demo mit festem Ablauf verlinkt ihr Video im Release", function () {
-      var pages = ["demo", "katzendemo", "katzenfrieden", "zweikatzen", "andi", "neon", "singularity", "habanera", "rave", "roadtrip", "drachen", "morgenlicht", "regenkatze", "miauai", "jaeger"];
+      var pages = ["demo", "katzendemo", "katzenfrieden", "zweikatzen", "andi", "neon", "singularity", "habanera", "rave", "roadtrip", "drachen", "morgenlicht", "regenkatze", "miauai", "jaeger", "herpes"];
       return Promise.all(pages.map(function (p) {
         return fetch(p + ".html").then(function (r) { return r.text(); }).then(function (html) {
           assert(html.indexOf('href="https://github.com/schwarzf/hello-claude/releases/download/videos/' + p + '.mp4"') >= 0, p + ".html verlinkt sein Video nicht");
@@ -1320,6 +1334,29 @@
           j.renderAt(A.DURATION - 0.2); var e = c.getImageData(0, 0, 1280, 720).data, bright = 0;
           for (i = 0; i < e.length; i += 16) if (e[i] > 200 && e[i + 1] > 190) bright++;
           assert(bright > 300, "Abspann-Titel sichtbar: " + bright);
+        });
+      });
+    }],
+    ["Herpes erklärt: zwölf Bilder, zehn Einstellungen, Beschriftungen zum gesprochenen Wort", function () {
+      return loadApp("herpes.html").then(function (w) {
+        var doc = w.document, h = w.herpes, A = w.HerpesMusik, c = doc.getElementById("demo").getContext("2d");
+        return new Promise(function (ok) { var n = 0; (function wait() { if (h.ready || n++ > 100) ok(); else setTimeout(wait, 100); })(); }).then(function () {
+          assert(h.ready, "alle zwölf KI-Bilder geladen");
+          doc.getElementById("play-silent").click();
+          assert(doc.getElementById("start").hidden && h.running, "Video läuft");
+          assertEqual(h.SHOTS.map(function (s) { return h.renderAt((s[0] + s[1]) / 2); }), [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], "zehn Einstellungen");
+          // Beschriftungen kommen in der Reihenfolge, in der sie gesagt werden
+          var e = h.EV; assert(e.kuss < e.glas && e.glas < e.stift && e.stress < e.fieber && e.fieber < e.sonne && e.typ1 < e.typ2, "Reihenfolge der Beschriftungen");
+          assert(A.CLICKS.length >= 20, "Klicks für die Beschriftungen: " + A.CLICKS.length);
+          // Untertitel: lückenlos innerhalb eines Satzes, keine zu kurzen Stücke
+          h.SUBS.forEach(function (x) { assert(x[2].length >= 14 && x[1] > x[0], "Untertitel: " + x[2]); });
+          h.renderAt(e.zurueck + 0.5); assertEqual(h.state.kapitel, "Ausbruch");
+          h.renderAt(at3()); function at3() { return A.LINES[3].t + 1; } assertEqual(h.state.kapitel, "Im Körper");
+          // das Virus leuchtet rot auf dem Nerv
+          h.renderAt(e.ruhe); var d = c.getImageData(0, 0, 1280, 720).data, red = 0;
+          for (var i = 0; i < d.length; i += 4) if (d[i] > 190 && d[i + 1] < 110 && d[i + 2] < 110) red++;
+          assert(red > 80, "roter Virus-Punkt sichtbar: " + red);
+          assertEqual(h.renderAt(A.DURATION - 0.2), 9);
         });
       });
     }],
