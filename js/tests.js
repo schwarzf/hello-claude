@@ -822,26 +822,23 @@
       assert(epi.indexOf(6) >= 0 && epi.indexOf(5) < 0, "Epilog in D-Dur (fis statt f)");
       assert(K.song.sfx.some(function (e) { return e.type === "miau" && e.t >= startOf("enthuellung"); }), "die Täterin miaut");
     }],
-    ["OVERDRIVE: 150 BPM, zwei Drops mit harten Kicks, Countdown, Pause vor dem Drop", function () {
+    ["OVERDRIVE: Lyria-Track mit Analyse – Abschnitte, Schläge, Kicks in den Drops, Ton", function () {
       var O = OverdriveMusik;
-      assertEqual(O.BPM, 150);
+      assert(O.BPM >= 148 && O.BPM <= 154, "Hardstyle-Tempo: " + O.BPM);
       assertEqual(O.SECTIONS.map(function (s) { return s.name; }), ["intro", "aufbau", "drop1", "break", "aufbau2", "drop2", "outro"]);
-      assert(O.DURATION > 100 && O.DURATION < 120, "knapp zwei Minuten: " + O.DURATION);
-      ["drop1", "drop2"].forEach(function (d) {
-        var a = O.sectionStart(d), e = a + 16 * O.BAR - 0.01;
-        var hard = O.song.kick.filter(function (k) { return k.hard && k.t >= a - 0.01 && k.t < e; }).length;
-        assertEqual(hard, 64, d + ": harter Kick auf jedem Schlag");
-        assert(O.song.screech.some(function (n) { return n.t >= a && n.t < e; }), d + " hat Screeches");
-        // im letzten Schlag vor dem Drop schweigt die Kick, dafür zählt der Countdown
-        assert(!O.song.kick.some(function (k) { return k.t > a - O.BEAT * 1.01 && k.t < a - 0.01; }), "Pause vor " + d);
-        assertEqual(O.song.count.filter(function (c) { return c.t < a && c.t > a - O.BAR * 1.01; }).map(function (c) { return c.n; }), [3, 2, 1], "Countdown vor " + d);
-        assert(O.at(a + 0.01).drop && O.at(a + 0.01).kick > 0.9, "Drop-Einsatz");
-      });
-      assert(!O.song.kick.some(function (k) { var b = O.sectionStart("break"); return k.t >= b && k.t < b + 8 * O.BAR - 0.01; }), "Break ohne Kick");
-      return O.render(1.6, 22050, O.sectionStart("drop1")).then(function (buf) {
+      assert(O.DURATION > 110 && O.DURATION < 130, "gut zwei Minuten: " + O.DURATION);
+      O.BEATS.forEach(function (b, i) { if (i) assert(b > O.BEATS[i - 1] && b - O.BEATS[i - 1] < 0.6, "Schläge aufsteigend und dicht: " + i); });
+      function kicksIn(n) { var s = O.SECTIONS.filter(function (x) { return x.name === n; })[0]; return O.KICKS.filter(function (k) { return k >= s.start && k < s.end; }).length; }
+      assert(kicksIn("drop1") >= 25 && kicksIn("drop2") >= 25, "viele Kicks in den Drops: " + kicksIn("drop1") + " / " + kicksIn("drop2"));
+      assert(kicksIn("break") <= 3, "Break fast ohne Kick");
+      var d1 = O.sectionStart("drop1"), mid = O.sectionStart("break") + 5;
+      assert(O.at(d1 + 2).energy > O.at(mid).energy, "im Drop lauter als im Break");
+      assert(O.at(d1 + 0.01).drop && !O.at(mid).drop, "Drop erkannt");
+      assertEqual(O.spec(d1 + 1).length, 16, "Spektrum mit 16 Bändern");
+      return O.render(1.6, 22050, d1).then(function (buf) {
         var d = buf.getChannelData(0), peak = 0, s = 0; for (var i = 0; i < d.length; i++) { peak = Math.max(peak, Math.abs(d[i])); s += d[i] * d[i]; }
         var rms = Math.sqrt(s / d.length);
-        assert(rms > 0.15 && peak <= 0.99, "Drop laut, aber begrenzt: " + rms.toFixed(3) + " / " + peak.toFixed(2));
+        assert(rms > 0.1 && peak <= 1.0, "Drop laut: " + rms.toFixed(3) + " / " + peak.toFixed(2));
       });
     }],
     ["Herpes erklärt: dreizehn Sätze, Kapitel, Musik unter der Stimme leiser", function () {
@@ -1393,24 +1390,27 @@
         });
       });
     }],
-    ["OVERDRIVE: Warnhinweis, alle Szenen, Countdown, Drop-Wörter, dunkler Neon-Look", function () {
+    ["OVERDRIVE: Warnhinweis, alle Szenen, nur das Logo als Text, dunkler Neon-Look", function () {
       return loadApp("overdrive.html").then(function (w) {
         var doc = w.document, od = w.overdrive, O = w.OverdriveMusik;
         assert(doc.getElementById("start").textContent.indexOf("Lichtwechsel") >= 0, "Warnhinweis auf dem Startbildschirm");
         doc.getElementById("play-silent").click();
         assert(doc.getElementById("start").hidden && od.running, "Demo läuft");
         if (!od.ok) { assert(!doc.getElementById("fail").hidden, "Hinweis ohne WebGL2"); return; }
-        var scenes = ["intro", "aufbau", "drop1", "break", "aufbau2", "drop2", "outro"].map(function (n) { od.renderAt(O.sectionStart(n) + 3); return od.state.scene; });
+        var names = ["intro", "aufbau", "drop1", "break", "aufbau2", "drop2", "outro"];
+        var scenes = names.map(function (n) { od.renderAt(O.sectionStart(n) + 3); return od.state.scene; });
         assertEqual(scenes, [0, 1, 2, 3, 4, 5, 6], "jede Phase hat ihre Szene");
-        od.renderAt(O.sectionStart("drop1") - O.BEAT * 2 + 0.1); assertEqual(od.state.count, 1, "Countdown vor dem Drop");
-        od.renderAt(O.sectionStart("drop1") + 0.5); assertEqual(od.state.word, "LAUTER!");
-        od.renderAt(O.sectionStart("drop2") + 0.5); assertEqual(od.state.word, "NOCH MAL!");
-        // der Tunnel ist dunkel mit leuchtenden Linien, nicht grau
-        od.renderAt(O.sectionStart("drop1") + 4.3);
-        var d = doc.getElementById("demo").getContext("2d").getImageData(0, 0, 1280, 720).data, dark = 0, bright = 0, n = 0, top = 0;
-        for (var i = 0; i < d.length; i += 4 * 97) { var l = (d[i] + d[i + 1] + d[i + 2]) / 3, mx = Math.max(d[i], d[i + 1], d[i + 2]); top = Math.max(top, mx); if (l < 60) dark++; if (mx > 150) bright++; n++; }
-        assert(dark / n > 0.4 && bright / n > 0.02, "dunkler Hintergrund, helle Linien: " + (dark / n).toFixed(2) + " / " + (bright / n).toFixed(2) + " max " + top + " ok " + od.ok);
-        assert(doc.getElementById("part").textContent.length > 0, "Abschnitt wird angezeigt");
+        // keine Schlagwörter mehr – höchstens das Logo
+        for (var t = 0; t < O.DURATION; t += 0.5) { od.renderAt(t); assert(od.state.word === "" || od.state.word === "OVERDRIVE", "Text bei " + t + ": " + od.state.word); }
+        return fetch("js/overdrive.js").then(function (r) { return r.text(); }).then(function (js) {
+          ["BEREIT", "LAUTER", "HÄNDE", "SCHNELLER", "VOLLGAS"].forEach(function (x) { assert(js.indexOf(x) < 0, x + " ist raus"); });
+          // der Tunnel ist dunkel mit leuchtenden Linien, nicht grau
+          od.renderAt(O.sectionStart("drop1") + 4.3);
+          var d = doc.getElementById("demo").getContext("2d").getImageData(0, 0, 1280, 720).data, dark = 0, bright = 0, n = 0;
+          for (var i = 0; i < d.length; i += 4 * 97) { var l = (d[i] + d[i + 1] + d[i + 2]) / 3, mx = Math.max(d[i], d[i + 1], d[i + 2]); if (l < 60) dark++; if (mx > 150) bright++; n++; }
+          assert(dark / n > 0.4 && bright / n > 0.02, "dunkler Hintergrund, helle Linien: " + (dark / n).toFixed(2) + " / " + (bright / n).toFixed(2));
+          assert(doc.getElementById("part").textContent.length > 0, "Abschnitt wird angezeigt");
+        });
       });
     }],
     ["SINGULARITY: Shader laufen, alle Szenen zeichnen, am Ende ist es weiß", function () {

@@ -129,8 +129,6 @@
   var travelTable = (function () { var tb = [], tr = 0, dt = 1 / 30; for (var t = 0; t <= M.DURATION + 1; t += dt) { tb.push(tr); var a = M.at(t), sp = SPEED[a.section] * (a.section === "aufbau" || a.section === "aufbau2" ? 0.5 + a.progress * 1.5 : 1) * (a.section === "outro" ? 1 - a.progress * 0.8 : 1); tr += sp * dt * (1 + a.kick * 0.8); } return tb; })();
   function travel(t) { var i = clamp(t * 30, 0, travelTable.length - 1.001), f = i - Math.floor(i); return lerp(travelTable[Math.floor(i)], travelTable[Math.floor(i) + 1], f); }
 
-  // Schlagwörter im Drop (je 4 Takte eins) und im Break
-  var WORDS = { drop1: ["LAUTER!", "HÄRTER!", "SCHNELLER!", "OVERDRIVE"], drop2: ["NOCH MAL!", "HÄNDE HOCH!", "VOLLGAS!", "OVERDRIVE"] };
 
   function glitchText(str, x, y, size, t, amt, color) {
     octx.save(); octx.font = "900 " + size + "px " + FONT; octx.textAlign = "center"; octx.textBaseline = "middle";
@@ -148,9 +146,10 @@
     octx.restore();
   }
   function spectrum(a, t) {
-    var n = 48, bw = W / n;
+    var sp = M.spec(t), n = 48, bw = W / n;
     for (var i = 0; i < n; i++) {
-      var f = i / n, v = (0.25 + 0.75 * Math.pow(1 - f, 1.5) * a.kick) * (0.5 + 0.5 * hash(i * 3 + Math.floor(t * 12))) * a.energy;
+      var f = i / n, x = f * (sp.length - 1), j = Math.floor(x), v = lerp(sp[j], sp[Math.min(sp.length - 1, j + 1)], x - j);
+      v = Math.pow(v, 1.6) * (0.8 + 0.4 * a.kick);
       var h = v * H * 0.22; octx.fillStyle = "hsla(" + (330 + f * 200) % 360 + ",100%,60%,0.55)"; octx.fillRect(i * bw + 2, H - h, bw - 4, h);
     }
   }
@@ -166,8 +165,7 @@
     if (drop) { var s = a.kick * 0.012; shake = [(hash(Math.floor(t * 60)) - 0.5) * s, (hash(Math.floor(t * 60) + 9) - 0.5) * s]; glitch = a.kick > 0.5 ? 0.6 : (a.beat === 3 && a.inBar % 0.25 > 0.15 ? 0.4 : 0); }
     if (sec === "aufbau" || sec === "aufbau2") { glitch = a.progress > 0.85 ? 0.5 : 0; zoom += a.progress * 0.05; }
     if (sec === "intro") fade = clamp(t / 2.5, 0, 1);
-    if (sec === "ende") fade = clamp(1 - (t - (M.T0 + M.BARS * M.BAR)) / 1.5, 0, 1);
-    if (sec === "outro") fade = 1 - a.progress * 0.5;
+    if (sec === "outro") fade = Math.min(1 - a.progress * 0.5, clamp((M.DURATION - t) / 1.5, 0, 1));
     var hueV = sec === "drop2" ? (a.bar * 0.13) % 1 : -1;
 
     if (ok) {
@@ -182,22 +180,14 @@
       octx.drawImage(glc, 0, 0, W, H);
     } else { octx.fillStyle = "#05030a"; octx.fillRect(0, 0, W, H); }
 
-    // ---------- 2D-Ebene ----------
+    // ---------- 2D-Ebene: nur das Logo am Anfang und am Ende, im Drop das Spektrum ----------
     var word = "";
     if (sec === "intro" && a.barInSection >= 4) {   // Logo baut sich auf
       var lk = clamp((a.barInSection - 4 + a.inBar) / 2, 0, 1);
-      glitchText("OVERDRIVE", W / 2, H * 0.46, 120, t, 1 - lk * 0.85, "#ffffff");
-      if (a.barInSection >= 6) { octx.save(); octx.globalAlpha = clamp((a.barInSection - 6 + a.inBar), 0, 1); octx.font = "700 30px " + FONT; octx.textAlign = "center"; octx.fillStyle = "#9fe8ff"; octx.fillText("150 BPM · HARDSTYLE", W / 2, H * 0.6); octx.restore(); }
+      glitchText("OVERDRIVE", W / 2, H * 0.5, 120, t, 1 - lk * 0.85, "#ffffff"); word = "OVERDRIVE";
     }
-    if ((sec === "aufbau" || sec === "aufbau2") && a.barInSection >= 4 && a.barInSection < 7) { word = sec === "aufbau" ? "BEREIT?" : "NOCH EINMAL!"; glitchText(word, W / 2, H * 0.5, 84 + a.progress * 30, t, 0.3 + a.progress * 0.4); }
-    if (a.count) { word = String(a.count); var ck = (t - M.T0) / M.BEAT % 1, sz = 260 * (1.3 - ease(ck) * 0.3); octx.save(); octx.globalAlpha = 1 - ck * 0.6; glitchText(word, W / 2, H * 0.5, sz, t, 0.4); octx.restore(); }
-    if (drop) {
-      var wi = Math.floor(a.barInSection / 4), wk = (a.barInSection % 4 + a.inBar);
-      if (wk < 1.25) { word = WORDS[sec][wi]; var sc = wk < 0.15 ? lerp(2.2, 1, ease(wk / 0.15)) : 1; octx.save(); octx.globalAlpha = clamp((1.25 - wk) / 0.3, 0, 1); octx.translate(W / 2, H * 0.5); octx.scale(sc, sc); glitchText(word, 0, 0, 120, t, 0.2 + a.kick * 0.6); octx.restore(); }
-      spectrum(a, t);
-    }
-    if (sec === "break") { var bk = a.barInSection; var line = bk < 4 ? "atmen …" : "… und jetzt?"; octx.save(); octx.globalAlpha = 0.85 * Math.sin(clamp((bk % 4 + a.inBar) / 4, 0, 1) * Math.PI); octx.font = "400 44px " + FONT; octx.textAlign = "center"; octx.fillStyle = "#ffe1b0"; octx.fillText(line, W / 2, H * 0.52); octx.restore(); word = line; }
-    if (sec === "outro" || sec === "ende") { var ek = sec === "ende" ? 1 : a.progress; glitchText("OVERDRIVE", W / 2, H * 0.46, 120, t, 0.15 * (1 - ek)); octx.save(); octx.globalAlpha = ek; octx.font = "700 26px " + FONT; octx.textAlign = "center"; octx.fillStyle = "#9fe8ff"; octx.fillText("Danke fürs Mitfeiern!", W / 2, H * 0.6); octx.restore(); if (sec === "ende") { octx.fillStyle = "rgba(0,0,0," + (1 - fade) + ")"; octx.fillRect(0, 0, W, H); } }
+    if (drop) spectrum(a, t);
+    if (sec === "outro") { glitchText("OVERDRIVE", W / 2, H * 0.5, 120, t, 0.15 * (1 - a.progress)); word = "OVERDRIVE"; }
     current = { section: sec, scene: scene, word: word, count: a.count, flash: flash, kick: a.kick };
     return sec;
   }
@@ -215,7 +205,7 @@
     showPart();
   }
   var PARTS = { intro: "INTRO", aufbau: "AUFBAU", drop1: "DROP 1", "break": "BREAK", aufbau2: "AUFBAU 2", drop2: "DROP 2", outro: "OUTRO", ende: "ENDE" };
-  function showPart() { var part = document.getElementById("part"); if (part) part.textContent = (PARTS[current.section] || "") + " · 150 BPM"; }
+  function showPart() { var part = document.getElementById("part"); if (part) part.textContent = (PARTS[current.section] || "") + " · " + M.BPM + " BPM"; }
   function begin(sound) { withSound = sound; if (M.playing) M.stop(); if (sound) M.start(); offset = clock; running = true; if (startEl) startEl.hidden = true; showPart(); }
   if (startEl) {
     ["pointerdown", "touchend"].forEach(function (type) { document.getElementById("play").addEventListener(type, function () { if (window.Musik) Musik.unlock(); }); });

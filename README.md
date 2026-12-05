@@ -177,24 +177,22 @@ Spieluhr, zögerlich mit Tür-Knarren, romantisch mit Harfe und Streichern.
 ## OVERDRIVE 🔊
 
 `overdrive.html` (von der Taskliste verlinkt, auch als Video im Release
-„videos“) ist eine möglichst effekthascherische Hardstyle-Demo, knapp zwei
-Minuten lang. Musik (`js/overdrive-musik.js`) ist eine eigene Komposition mit
-150 BPM in fis-Moll (Fis-Moll – D – A – E), komplett per Web Audio erzeugt:
+„videos“) ist eine möglichst effekthascherische Hardstyle-Demo, gut zwei
+Minuten lang. Die Musik (`audio/overdrive.mp3`) ist ein Hardstyle-Track mit
+gut 150 BPM von Googles Musik-KI **Lyria 3.5**: Intro, Aufbau, Drop 1, Break,
+Aufbau 2, Drop 2, Outro.
 
-- **Intro** – Pads und Warp-Streifen, der Titel glitcht herein
-- **Aufbau** – weiche Kick, Snare-Wirbel, Riser, „BEREIT?“, Countdown 3-2-1 mit
-  einem Schlag Pause vor dem Drop
-- **Drop 1** – verzerrte Hardstyle-Kick mit Reverse-Bass, Clap, Screeches,
-  Supersaw-Lead; Neon-Tunnel, „LAUTER! HÄRTER! SCHNELLER!“
-- **Break** – nur Supersaw-Akkorde und Aurora, „atmen …“
-- **Aufbau 2** – Wirbel, der sich immer schneller zusammenzieht
-- **Drop 2** – Kaleidoskop-Tunnel mit Laserfächer, „NOCH MAL! HÄNDE HOCH! VOLLGAS!“
-- **Outro** – „Danke fürs Mitfeiern!“
+Damit die Grafik genau im Takt bleibt, wurde der Track einmal mit Python
+(librosa) analysiert; das Ergebnis steckt in `js/overdrive-musik.js`: alle
+Schläge, jede Bass-Kick mit Stärke, die Abschnitte, die Lautstärke und ein
+Spektrum mit 16 Bändern (je 20 Werte pro Sekunde).
 
-Die Grafik (`js/overdrive.js`) sind zwei WebGL2-Shader: einer für die Szenen,
-einer für Effekte im Takt (Farbsäume, Glitch-Streifen, Wackeln, Zoom auf
-die Kick, Scanlines). Weiße Blitze gibt es höchstens alle zwei Takte (unter
-drei pro Sekunde), und der Startbildschirm warnt vor schnellen Lichtwechseln
+Die Grafik (`js/overdrive.js`) sind zwei WebGL2-Shader, eine Szene pro
+Abschnitt (Warp-Streifen, Waben-Kaleidoskop, Neon-Tunnel, Aurora, Wirbel,
+Kaleidoskop-Tunnel mit Laserfächer) und Effekte auf jede Kick: Farbsäume,
+Glitch-Streifen, Wackeln, Zoom, Scanlines; im Drop dazu das echte Spektrum.
+Als Text gibt es nur das Logo am Anfang und am Ende. Weiße Blitze höchstens
+alle zwei Takte, und der Startbildschirm warnt vor schnellen Lichtwechseln
 und lauten Bässen.
 
 ## Herpes – einfach erklärt 🦠
@@ -566,7 +564,7 @@ python3 -m http.server 8000
 - **Unit-Tests** für den Demo-Sound in `js/demo-musik.js` (Tonart, Songaufbau, Bassanteil, Pegel)
 - **Unit-Tests** für den Katzen-Demo-Sound in `js/katzendemo-musik.js` (Tonart, Band-Ereignisse, Bassanteil, Pegel)
 - **Unit-Tests** für den Katzenfrieden-Sound in `js/frieden-musik.js` (Ablauf, Tempo-Steigerung, Zeittabelle, Bassanteil, Pegel)
-- **Unit-Tests** für OVERDRIVE (`js/overdrive-musik.js`): 150 BPM, Ablauf, harte Kick auf jedem Schlag in beiden Drops, Pause und Countdown vor dem Drop, Break ohne Kick, Pegel; der UI-Test prüft Warnhinweis, alle Szenen, Countdown, Drop-Wörter und den dunklen Neon-Look
+- **Unit-Tests** für OVERDRIVE (`js/overdrive-musik.js`): Tempo, Abschnitte, Schläge, Kicks in den Drops, Break ohne Kick, Spektrum, Ton des Lyria-Tracks; der UI-Test prüft Warnhinweis, alle Szenen, dass außer dem Logo kein Text erscheint, und den dunklen Neon-Look
 - **Unit-Tests** für „Herpes – einfach erklärt“ (`js/herpes-musik.js`): zehn Kapitel, Pausen im Fazit, keine Überlappung, Ducking, Pegel; der UI-Test prüft die vierzehn Bilder, alle Einstellungen, den Aufbau in gesprochener Reihenfolge, die Untertitel, den roten Virus-Punkt und die Autorin auf dem Titel
 - **Unit-Tests** für „Der Jäger und seine Beute“ (`js/jaeger-musik.js`): Sprecher-Timing, Ducking, Stille vor der Gurke und lauter Schreck; der UI-Test prüft die sechs KI-Bilder, alle Einstellungen, Untertitel, Kinobalken und Abspann
 - **Unit-Tests** für MIAU.AI (`js/miauai-musik.js`): Musik-Epochen Piepser → Tracker → modern, Miau-Motiv, Drums, Pegel; der UI-Test prüft alle Teile, die drei Entrausch-Epochen, die leuchtende Punktwolke, Pixel → Voxel → glatt und die 3D-Katze
@@ -607,7 +605,7 @@ CSS oder JS die Nummer in allen HTML-Dateien erhöhen.
 | `demo.html` | Amiga-Demo |
 | `katzendemo.html` | Katzen-Demo |
 | `katzenfrieden.html` | Demo „Katzenfrieden“ |
-| `overdrive.html` | Hardstyle-Demo OVERDRIVE (`js/overdrive.js`, `js/overdrive-musik.js`, `css/overdrive.css`) |
+| `overdrive.html` | Hardstyle-Demo OVERDRIVE (`js/overdrive.js`, `js/overdrive-musik.js`, `css/overdrive.css`, `audio/overdrive.mp3`) |
 | `herpes.html` | Erklärvideo „Herpes – einfach erklärt“ (`js/herpes.js`, `js/herpes-musik.js`, `css/herpes.css`, `img/herpes/`, `audio/herpes-sprecher.mp3`) |
 | `jaeger.html` | Kurzfilm „Der Jäger und seine Beute“ (`js/jaeger.js`, `js/jaeger-musik.js`, `css/jaeger.css`, `img/jaeger/`, `audio/jaeger-sprecher.mp3`) |
 | `miauai.html` | Demo „MIAU.AI“ (`js/miauai.js`, `js/miauai-musik.js`, `css/miauai.css`) |
