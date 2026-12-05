@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LICHTJAHRE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Raleway:wght@200;400;700&display=swap">
+  <link rel="stylesheet" href="css/demo.css?v=20261205203108">
+  <link rel="stylesheet" href="css/lichtjahre.css?v=20261205203108">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>LICHTJAHRE</h1>
+      <p>Eine Reise von der Nacht in den Sonnenaufgang: Laternen über dem Meer, Kristallberge über den Wolken, Polarlicht am Bergsee und ein Feuervogel – alles echtes 3D im Shader, im Takt eines emotionalen Hardstyle-Tracks von Googles Musik-KI Lyria. Gut 3 Minuten. · <a href="https://github.com/schwarzf/hello-claude/releases/download/videos/lichtjahre.mp4">🎬 Als Video ansehen</a> · <a href="index.html">Zu den Dino-Tasks</a></p>
+    </header>
+
+    <div class="screen" id="screen">
+      <canvas id="demo" width="1280" height="720"></canvas>
+      <div class="fail" id="fail" hidden><strong>Keine Grafik möglich</strong><span></span></div>
+      <div class="start" id="start">
+        <p class="logo">LICHTJAHRE</p>
+        <button type="button" id="play">▶ STARTEN</button>
+        <button type="button" id="play-silent" class="secondary">OHNE TON</button>
+        <p class="hint">⚠️ Achtung: Lichtwechsel und laute Bässe. Lautstärke vorher herunterdrehen. Am besten mit Kopfhörern und im Vollbild.</p>
+      </div>
+    </div>
+
+    <div class="bar">
+      <button type="button" id="btn-full">⛶ VOLLBILD</button>
+      <span id="part" aria-live="polite"></span>
+    </div>
+  </main>
+
+  <script src="js/musik.js?v=20261205203108"></script>
+  <script src="js/lichtjahre-musik.js?v=20261205203108"></script>
+  <script src="js/lichtjahre.js?v=20261205203108"></script>
+</body>
+</html>

@@ -219,6 +219,9 @@ a.promo-demo:hover, a.promo-demo:focus-visible { background: #262b5e; }
 a.promo-demo .promo-text strong { color: #ff9b3a; }
 a.promo-demo img { image-rendering: pixelated; border: 2px solid var(--ink); border-radius: 6px; }
 a.promo-katzendemo { background: #0b0630; }
+a.promo-lichtjahre { background: linear-gradient(100deg, #0b1230, #5a2a55, #ff9a5a); box-shadow: 0 0 18px rgba(255, 154, 90, 0.4); }
+a.promo-lichtjahre .promo-text strong { color: #fff6ea; letter-spacing: 0.12em; font-weight: 400; }
+a.promo-lichtjahre .promo-text span { color: #ffe6d2; }
 a.promo-overdrive { background: linear-gradient(100deg, #0a0210, #6a0a2a, #ff2050); box-shadow: 0 0 18px rgba(255, 32, 80, 0.45); }
 a.promo-overdrive .promo-text strong { color: #ffffff; text-shadow: -2px 0 0 #ff2050, 2px 0 0 #20e0ff; letter-spacing: 0.05em; }
 a.promo-overdrive .promo-text span { color: #ffd6e0; }

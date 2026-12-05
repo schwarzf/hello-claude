@@ -822,6 +822,24 @@
       assert(epi.indexOf(6) >= 0 && epi.indexOf(5) < 0, "Epilog in D-Dur (fis statt f)");
       assert(K.song.sfx.some(function (e) { return e.type === "miau" && e.t >= startOf("enthuellung"); }), "die Täterin miaut");
     }],
+    ["LICHTJAHRE: Lyria-Track mit Analyse – Abschnitte, Kicks, Melodietöne, Ton", function () {
+      var L = LichtjahreMusik;
+      assert(L.BPM >= 148 && L.BPM <= 154, "Hardstyle-Tempo: " + L.BPM);
+      assertEqual(L.SECTIONS.map(function (s) { return s.name; }), ["intro", "aufbau", "drop1", "break", "aufbau2", "drop2", "outro"]);
+      assert(L.DURATION > 170 && L.DURATION < 200, "gut drei Minuten: " + L.DURATION);
+      function inSec(arr, n) { var s = L.SECTIONS.filter(function (x) { return x.name === n; })[0]; return arr.filter(function (k) { return k >= s.start && k < s.end; }).length; }
+      assert(inSec(L.KICKS, "drop1") >= 20 && inSec(L.KICKS, "drop2") >= 20, "Kicks in den Drops");
+      assert(inSec(L.KICKS, "break") <= 5 && inSec(L.KICKS, "intro") === 0, "Intro und Breakdown ohne Kick");
+      var mt = L.MELODY.map(function (m) { return m[0]; });
+      assert(L.MELODY.length > 200 && inSec(mt, "intro") > 10 && inSec(mt, "break") > 20, "Melodietöne überall erkannt: " + L.MELODY.length);
+      L.MELODY.forEach(function (m) { assert(m[1] >= 0 && m[1] < 12 && m[2] > 0 && m[2] <= 1, "Melodieton gültig"); });
+      var n = L.notes(60, 62); assert(n.length > 0 && n.every(function (x) { return x[0] >= 60 && x[0] < 62; }), "notes(a, b)");
+      var a = L.at(L.sectionStart("drop1") + 3); assert(a.drop && a.note && a.note.since >= 0, "Zustand mit letztem Melodieton");
+      return L.render(1.6, 22050, L.sectionStart("drop2") + 4).then(function (buf) {
+        var d = buf.getChannelData(0), peak = 0, s = 0; for (var i = 0; i < d.length; i++) { peak = Math.max(peak, Math.abs(d[i])); s += d[i] * d[i]; }
+        assert(Math.sqrt(s / d.length) > 0.08 && peak <= 1.1, "Drop hörbar, nicht übersteuert: " + Math.sqrt(s / d.length).toFixed(3) + " / " + peak.toFixed(2));
+      });
+    }],
     ["OVERDRIVE: Lyria-Track mit Analyse – Abschnitte, Schläge, Kicks in den Drops, Ton", function () {
       var O = OverdriveMusik;
       assert(O.BPM >= 148 && O.BPM <= 154, "Hardstyle-Tempo: " + O.BPM);
@@ -1029,10 +1047,11 @@
         assert(w.document.querySelector('a[href="jaeger.html"]'), "Link zu Der Jäger und seine Beute fehlt");
         assert(w.document.querySelector('a[href="herpes.html"]'), "Link zu Herpes – einfach erklärt fehlt");
         assert(w.document.querySelector('a[href="overdrive.html"]'), "Link zu OVERDRIVE fehlt");
+        assert(w.document.querySelector('a[href="lichtjahre.html"]'), "Link zu LICHTJAHRE fehlt");
       });
     }],
     ["Jede Demo mit festem Ablauf verlinkt ihr Video im Release", function () {
-      var pages = ["demo", "katzendemo", "katzenfrieden", "zweikatzen", "andi", "neon", "singularity", "habanera", "rave", "roadtrip", "drachen", "morgenlicht", "regenkatze", "miauai", "jaeger", "herpes", "overdrive"];
+      var pages = ["demo", "katzendemo", "katzenfrieden", "zweikatzen", "andi", "neon", "singularity", "habanera", "rave", "roadtrip", "drachen", "morgenlicht", "regenkatze", "miauai", "jaeger", "herpes", "overdrive", "lichtjahre"];
       return Promise.all(pages.map(function (p) {
         return fetch(p + ".html").then(function (r) { return r.text(); }).then(function (html) {
           assert(html.indexOf('href="https://github.com/schwarzf/hello-claude/releases/download/videos/' + p + '.mp4"') >= 0, p + ".html verlinkt sein Video nicht");
@@ -1388,6 +1407,29 @@
           // Titel mit Autorin auf der ersten Einblendung
           return fetch("js/herpes.js").then(function (r) { return r.text(); }).then(function (js) { assert(js.indexOf("von Helena Schwarz · Präsentation Biologie") >= 0, "Autorin auf der Titeleinblendung"); });
         });
+      });
+    }],
+    ["LICHTJAHRE: alle Szenen, Laternen zur Melodie, Feuervogel, nur das Logo als Text", function () {
+      return loadApp("lichtjahre.html").then(function (w) {
+        var doc = w.document, lj = w.lichtjahre, L = w.LichtjahreMusik;
+        assert(doc.getElementById("start").textContent.indexOf("Lichtwechsel") >= 0, "Warnhinweis");
+        doc.getElementById("play-silent").click();
+        assert(doc.getElementById("start").hidden && lj.running, "Demo läuft");
+        if (!lj.ok) { assert(!doc.getElementById("fail").hidden, "Hinweis ohne WebGL2"); return; }
+        var sc = ["intro", "aufbau", "drop1", "break", "aufbau2", "drop2", "outro"].map(function (n) { lj.renderAt(L.sectionStart(n) + 4); return lj.state.scene; });
+        assertEqual(sc, [0, 0, 1, 2, 2, 3, 1], "Meer, Wolken, Bergsee, Gold, Wolken");
+        lj.renderAt(15); assert(lj.state.lights >= 3, "Laternen steigen zur Melodie auf: " + lj.state.lights);
+        lj.renderAt(L.sectionStart("break") + 10); assert(lj.state.lights >= 1, "Glühwürmchen am See");
+        for (var t = 0; t < L.DURATION; t += 1) { lj.renderAt(t); assert(lj.state.word === "" || lj.state.word === "LICHTJAHRE", "nur das Logo: " + lj.state.word); }
+        // Feuervogel: im Drop 2 viele helle, warme Punkte in der oberen Bildhälfte
+        lj.renderAt(L.sectionStart("drop2") + 12);
+        var d = doc.getElementById("demo").getContext("2d").getImageData(0, 0, 1280, 720).data;
+        var bright = 0, n = 0; for (var i = 0; i < 1280 * 360 * 4; i += 4 * 53) { if (d[i] > 200 && d[i + 2] < 200) bright++; n++; }
+        assert(bright / n > 0.03, "warmes Licht im Himmel: " + (bright / n).toFixed(3));
+        // Nacht am Meer ist dunkel, Drop 2 hell
+        function mean(tt) { lj.renderAt(tt); var e = doc.getElementById("demo").getContext("2d").getImageData(0, 0, 1280, 720).data, m = 0, k = 0; for (var j = 0; j < e.length; j += 4 * 97) { m += e[j] + e[j + 1] + e[j + 2]; k++; } return m / k / 3; }
+        assert(mean(12) < 40 && mean(L.sectionStart("drop2") + 8) > 90, "dunkle Nacht, goldener Höhepunkt");
+        assert(doc.getElementById("part").textContent.length > 0, "Szenenname wird angezeigt");
       });
     }],
     ["OVERDRIVE: Warnhinweis, alle Szenen, nur das Logo als Text, dunkler Neon-Look", function () {

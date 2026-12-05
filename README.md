@@ -174,6 +174,37 @@ Musik (`js/geschichte-musik.js`): eigene Komposition mit eigenem Tempo und
 eigener Stimmung pro Szene – leicht (96 BPM), spannend (120 BPM), ruhig mit
 Spieluhr, zögerlich mit Tür-Knarren, romantisch mit Harfe und Streichern.
 
+## LICHTJAHRE 🌅
+
+`lichtjahre.html` (von der Taskliste verlinkt, auch als Video im Release
+„videos“) ist eine gut drei Minuten lange WebGL-Demo – eine Reise von der
+Nacht in den Sonnenaufgang, ganz ohne Tunnel. Die Musik
+(`audio/lichtjahre.mp3`) ist ein emotionaler Hardstyle-Track von Googles
+Musik-KI **Lyria 3.5** mit Klavier-Intro, zwei Drops und langem Breakdown.
+
+Wie bei OVERDRIVE wurde der Track einmal analysiert (Python/librosa); in
+`js/lichtjahre-musik.js` stecken Schläge, Kicks, Abschnitte, Lautstärke,
+Spektrum und zusätzlich **jeder Melodieton** (Zeit, Tonklasse, Stärke).
+
+Die Szenen (`js/lichtjahre.js`) sind echte 3D-Landschaften im Shader:
+
+1. **Nacht am Meer** – spiegelndes Wasser, Sterne, ein Licht am Horizont;
+   zu jedem Melodieton steigt eine Laterne aus dem Wasser
+2. **Aufsteigen** – die Kamera steigt mit hunderten Laternen bis in die Wolken
+3. **Über den Wolken** – Wolkenmeer im Abendrot, Kristallberge leuchten bei
+   jedem Kick, Lichtsäulen aus dem Himmel
+4. **Polarlicht** – Bergsee mit Polarlicht, das zur Melodie aufleuchtet,
+   Glühwürmchen auf jeden Ton
+5. **Die Sonne kommt** – das Polarlicht verblasst, Sonnenstrahlen über den Bergen
+6. **Feuervogel** – goldener Himmel, eine Kristallblüte öffnet sich im Takt,
+   davor ein Vogel aus 900 Lichtpunkten: ein Flügelschlag je zwei Schläge,
+   Funken aus den Flügelspitzen auf jeden Melodieton
+7. **Ausklang** – der Vogel zerfällt in Funken, die Sterne kommen zurück
+
+Als Text gibt es nur das Logo am Anfang und am Ende. Weiße Blitze nur beim
+Einsetzen der Drops und höchstens alle zwei Takte; der Startbildschirm warnt
+vor Lichtwechseln und lauten Bässen.
+
 ## OVERDRIVE 🔊
 
 `overdrive.html` (von der Taskliste verlinkt, auch als Video im Release
@@ -564,6 +595,7 @@ python3 -m http.server 8000
 - **Unit-Tests** für den Demo-Sound in `js/demo-musik.js` (Tonart, Songaufbau, Bassanteil, Pegel)
 - **Unit-Tests** für den Katzen-Demo-Sound in `js/katzendemo-musik.js` (Tonart, Band-Ereignisse, Bassanteil, Pegel)
 - **Unit-Tests** für den Katzenfrieden-Sound in `js/frieden-musik.js` (Ablauf, Tempo-Steigerung, Zeittabelle, Bassanteil, Pegel)
+- **Unit-Tests** für LICHTJAHRE (`js/lichtjahre-musik.js`): Tempo, Abschnitte, Kicks nur in den Drops, Melodietöne, Ton des Lyria-Tracks; der UI-Test prüft alle Szenen, Laternen und Glühwürmchen zur Melodie, den Feuervogel, Helligkeit von Nacht und Höhepunkt und dass außer dem Logo kein Text erscheint
 - **Unit-Tests** für OVERDRIVE (`js/overdrive-musik.js`): Tempo, Abschnitte, Schläge, Kicks in den Drops, Break ohne Kick, Spektrum, Ton des Lyria-Tracks; der UI-Test prüft Warnhinweis, alle Szenen, dass außer dem Logo kein Text erscheint, und den dunklen Neon-Look
 - **Unit-Tests** für „Herpes – einfach erklärt“ (`js/herpes-musik.js`): zehn Kapitel, Pausen im Fazit, keine Überlappung, Ducking, Pegel; der UI-Test prüft die vierzehn Bilder, alle Einstellungen, den Aufbau in gesprochener Reihenfolge, die Untertitel, den roten Virus-Punkt und die Autorin auf dem Titel
 - **Unit-Tests** für „Der Jäger und seine Beute“ (`js/jaeger-musik.js`): Sprecher-Timing, Ducking, Stille vor der Gurke und lauter Schreck; der UI-Test prüft die sechs KI-Bilder, alle Einstellungen, Untertitel, Kinobalken und Abspann
@@ -605,6 +637,7 @@ CSS oder JS die Nummer in allen HTML-Dateien erhöhen.
 | `demo.html` | Amiga-Demo |
 | `katzendemo.html` | Katzen-Demo |
 | `katzenfrieden.html` | Demo „Katzenfrieden“ |
+| `lichtjahre.html` | WebGL-Demo LICHTJAHRE (`js/lichtjahre.js`, `js/lichtjahre-musik.js`, `css/lichtjahre.css`, `audio/lichtjahre.mp3`) |
 | `overdrive.html` | Hardstyle-Demo OVERDRIVE (`js/overdrive.js`, `js/overdrive-musik.js`, `css/overdrive.css`, `audio/overdrive.mp3`) |
 | `herpes.html` | Erklärvideo „Herpes – einfach erklärt“ (`js/herpes.js`, `js/herpes-musik.js`, `css/herpes.css`, `img/herpes/`, `audio/herpes-sprecher.mp3`) |
 | `jaeger.html` | Kurzfilm „Der Jäger und seine Beute“ (`js/jaeger.js`, `js/jaeger-musik.js`, `css/jaeger.css`, `img/jaeger/`, `audio/jaeger-sprecher.mp3`) |
