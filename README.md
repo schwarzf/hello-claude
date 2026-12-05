@@ -180,7 +180,9 @@ Spieluhr, zögerlich mit Tür-Knarren, romantisch mit Harfe und Streichern.
 „videos“) ist eine gut drei Minuten lange WebGL-Demo – eine Reise von der
 Nacht in den Sonnenaufgang, ganz ohne Tunnel. Die Musik
 (`audio/lichtjahre.mp3`) ist ein emotionaler Hardstyle-Track von Googles
-Musik-KI **Lyria 3.5** mit Klavier-Intro, zwei Drops und langem Breakdown.
+Musik-KI **Lyria 3.5** mit Klavier-Intro, zwei Drops und langem Breakdown; nachträglich etwas
+wärmer abgemischt (weniger Härte in den Höhen, natürlicher Hall), damit er
+weniger synthetisch klingt.
 
 Wie bei OVERDRIVE wurde der Track einmal analysiert (Python/librosa); in
 `js/lichtjahre-musik.js` stecken Schläge, Kicks, Abschnitte, Lautstärke,
@@ -191,15 +193,16 @@ Die Szenen (`js/lichtjahre.js`) sind echte 3D-Landschaften im Shader:
 1. **Nacht am Meer** – spiegelndes Wasser, Sterne, ein Licht am Horizont;
    zu jedem Melodieton steigt eine Laterne aus dem Wasser
 2. **Aufsteigen** – die Kamera steigt mit hunderten Laternen bis in die Wolken
-3. **Über den Wolken** – Wolkenmeer im Abendrot, Kristallberge leuchten bei
-   jedem Kick, Lichtsäulen aus dem Himmel
+3. **Über den Wolken** – ziehendes Wolkenmeer im Abendrot mit treibendem
+   Dunst, Lichtsäulen aus dem Himmel pulsieren bei jedem Kick
 4. **Polarlicht** – Bergsee mit Polarlicht, das zur Melodie aufleuchtet,
    Glühwürmchen auf jeden Ton
 5. **Die Sonne kommt** – das Polarlicht verblasst, Sonnenstrahlen über den Bergen
-6. **Feuervogel** – goldener Himmel, eine Kristallblüte öffnet sich im Takt,
-   davor ein Vogel aus 900 Lichtpunkten: ein Flügelschlag je zwei Schläge,
-   Funken aus den Flügelspitzen auf jeden Melodieton
-7. **Ausklang** – der Vogel zerfällt in Funken, die Sterne kommen zurück
+6. **Feuervogel** – goldener Himmel; ein Vogel aus 900 Lichtpunkten fliegt
+   kurz durchs Bild (ein Flügelschlag je zwei Schläge, Funken aus den
+   Flügelspitzen auf jeden Melodieton) und steigt dann nach oben weg –
+   danach regnen Lichtfunken zur Melodie
+7. **Ausklang** – Sonnenuntergang über dem Wolkenmeer, das Logo erscheint
 
 Als Text gibt es nur das Logo am Anfang und am Ende. Weiße Blitze nur beim
 Einsetzen der Drops und höchstens alle zwei Takte; der Startbildschirm warnt

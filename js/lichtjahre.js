@@ -6,13 +6,13 @@
  *   Intro    – Nacht am Meer: spiegelndes Wasser, Sterne, ein Licht am Horizont;
  *              zu jedem Melodieton steigt eine Laterne aus dem Wasser
  *   Aufbau   – die Kamera steigt mit hunderten Laternen in die Wolken
- *   Drop 1   – über den Wolken im Abendrot: Kristallberge leuchten bei jedem Kick,
- *              Lichtsäulen aus dem Himmel
+ *   Drop 1   – über den Wolken im Abendrot: ziehender Nebel, Lichtsäulen aus
+ *              dem Himmel pulsieren bei jedem Kick
  *   Break    – Bergsee mit Polarlicht, das zur Melodie tanzt, und Glühwürmchen
  *   Aufbau 2 – das Polarlicht verblasst, die Sonne geht hinter den Bergen auf
- *   Drop 2   – goldener Himmel, eine Kristallblüte (3D-Fraktal) pulsiert im Takt,
- *              davor fliegt ein Feuervogel aus Partikeln
- *   Outro    – der Vogel zerfällt in Funken, Sonnenuntergang, die Sterne kommen
+ *   Drop 2   – goldener Himmel: ein Feuervogel aus Partikeln fliegt kurz durchs
+ *              Bild und steigt nach oben weg, danach regnet es Lichtfunken zur Melodie
+ *   Outro    – Sonnenuntergang über dem Wolkenmeer, die Sterne kommen
  * Text gibt es nur als Logo am Anfang und am Ende. Weiße Blitze nur beim
  * Einsetzen der Drops und höchstens alle zwei Takte (unter drei pro Sekunde).
  * Jedes Bild ist eine reine Funktion der Zeit (renderAt).
@@ -76,42 +76,17 @@
     "  c=mix(vec3(.004,.01,.02),rc,clamp(fr*1.4+.15,0.,1.));c=mix(c,uHor,1.-exp(-t*.004));}",
     " c+=lights(ro,rd,30000.);",
     " c=mix(c,vec3(1.,.86,.78),smoothstep(.96,1.,uP1)*.85);return c;}",   // Wolkendecke kurz vor dem Drop
-    // Szene 1/3: Wolkenmeer mit Kristallen oder Kristallblüte
+    // Szene 1/3: Wolkenmeer mit ziehendem Nebel und Lichtsäulen
     "float cloudH(vec2 p){return fbm(p*.03+vec2(uTime*.01,0.))*6.;}",
-    "float crystal(vec3 p){vec2 id=floor(p.xz/34.);vec2 q=mod(p.xz,34.)-17.;float h=h21(id);if(h<.35)return 9.;",
-    " vec2 off=(vec2(h21(id+1.),h21(id+2.))-.5)*14.;q-=off;q=rot(h*6.)*q;float hh=8.+h*22.;",
-    " vec3 r=vec3(q.x,p.y+hh*.3,q.y);float d=(abs(r.x)*1.3+abs(r.z)*.9+abs(r.y-hh*.45)*(4./hh)*hh*.12)*.577-hh*.12;",   // gestreckter Doppelkegel
-    " d=max(d,-r.y);return d;}",
-    // Kristallblüte: zwei Ringe aus Kristall-Blütenblättern um einen leuchtenden Kern
-    "float octa(vec3 q,vec3 r){return (dot(abs(q)/r,vec3(1))-1.)*min(min(r.x,r.y),r.z)*.577;}",
-    "float ring(vec3 p,float n,float len,float tilt,float w){float a=atan(p.z,p.x),r=length(p.xz),seg=2.*PI/n;a=mod(a+seg*.5,seg)-seg*.5;",
-    " vec3 q=vec3(cos(a)*r,p.y,sin(a)*r);q.xy=rot(-tilt)*q.xy;return octa(q-vec3(len*.5,0.,0.),vec3(len*.5,w*.35,w));}",
-    "float bloomSD(vec3 p){p.xz=rot(uTime*.1)*p.xz;float op=uP2*(.85+uKick*.15);",
-    " float d=ring(p,8.,1.,mix(1.45,.42,op),.18);vec3 p2=p;p2.xz=rot(PI/8.)*p2.xz;d=min(d,ring(p2-vec3(0.,.05,0.),8.,.72,mix(1.5,.9,op),.15));",
-    " vec3 p3=p;p3.xz=rot(-uTime*.2)*p3.xz;d=min(d,ring(p3-vec3(0.,.12,0.),5.,.42,mix(1.5,1.25,op),.12));return min(d,octa(p-vec3(0.,.15,0.),vec3(.16,.3,.16)));}",
     "vec3 clouds(vec3 ro,vec3 rd,int mode){vec3 c=sky(rd);",
-    // Lichtsäulen aus dem Himmel (Drop 1)
-    " if(mode==1){for(int k=0;k<6;k++){float fk=float(k);vec3 bp=vec3((fk-2.5)*55.+sin(uTime*.2+fk)*10.,0.,ro.z+120.+fk*12.);vec3 ld=normalize(vec3(sin(fk*1.7)*.25,1.,0.));",
+    // Lichtsäulen aus dem Himmel (Drops)
+    " if(mode==1||mode==3){for(int k=0;k<6;k++){float fk=float(k);vec3 bp=vec3((fk-2.5)*55.+sin(uTime*.2+fk)*10.,0.,ro.z+120.+fk*12.);vec3 ld=normalize(vec3(sin(fk*1.7)*.25,1.,0.));",
     "  vec3 nn=normalize(cross(rd,ld));float d=abs(dot(bp-ro,nn));float z=dot(bp-ro,rd);if(z>0.&&rd.y>-.05)c+=mix(uSunC,vec3(.6,.8,1.),.5)*.9/(d*.7+1.)*(.15+uKick*.9)*uP2*smoothstep(-.05,.1,rd.y);}}",
     " float tb=-1.;if(rd.y<0.){tb=(cloudH(ro.xz)*.0-ro.y)/rd.y;}",
-    " if(rd.y<0.){vec3 p=ro+rd*tb;float hgt=cloudH(p.xz);float sh=fbm(p.xz*.05+uTime*.02);float lit=clamp(smoothstep(.25,.75,sh)*.8+hgt*.04+.1,0.,1.);",
+    " if(rd.y<0.){vec3 p=ro+rd*tb;float hgt=cloudH(p.xz);vec2 fl=vec2(uTime*.9,uTime*.35);float sh=fbm(p.xz*.05+fl*.05+fbm(p.xz*.018-fl*.02)*1.6);float lit=clamp(smoothstep(.25,.75,sh)*.8+hgt*.04+.1,0.,1.);",
     "  vec3 cc=mix(uTop*.5+uHor*.15,uSunC*1.1+uHor*.3,lit);cc+=uSunC*pow(max(dot(reflect(rd,vec3(0,1,0)),uSun),0.),12.)*.35;",
     "  c=mix(cc,uHor,1.-exp(-tb*.0025));}",
-    // Kristalle (Drop 1)
-    " if(mode==1&&uP2>0.){float t=.5;float tmax=rd.y<0.?tb:260.;if(rd.y>.25)tmax=0.;float glow=0.;",
-    "  for(int i=0;i<56;i++){if(t>tmax)break;vec3 p=ro+rd*t;float d=crystal(p);glow+=exp(-d*.6)*.015;if(d<.02){",
-    "   float e=.05;vec3 n=normalize(vec3(crystal(p+vec3(e,0,0))-d,crystal(p+vec3(0,e,0))-d,crystal(p+vec3(0,0,e))-d));",
-    "   float fr=pow(1.-max(dot(-rd,n),0.),2.);float hy=clamp(p.y/22.,0.,1.);vec3 cc=sky(reflect(rd,n))*(.25+.7*fr)+mix(vec3(.25,.32,.8),vec3(.6,.45,.9),hy)*(.15+uKick*.7+uNote*.3)+uSunC*pow(max(dot(n,uSun),0.),4.)*.5;",
-    "   cc*=uP2;c=mix(c,cc,uP2);break;}t+=max(d*.8,.05);}",
-    "  c+=vec3(.45,.6,1.)*glow*(.3+uKick*1.2)*uP2;}",
-    // Kristallblüte (Drop 2)
-    " if(mode==3){vec3 C=vec3(0.,3.,ro.z+230.);float sc=62.;vec3 oc=ro-C;float b=dot(oc,rd),cc2=dot(oc,oc)-sc*sc*1.2;float hd=b*b-cc2;",
-    "  if(hd>0.){float t=max(-b-sqrt(hd),0.);float glow=0.;",
-    "   for(int i=0;i<64;i++){vec3 q=(ro+rd*t-C)/sc;float d=bloomSD(q)*sc;glow+=exp(-max(d,0.)*.5)*.02;if(d<.02){",
-    "    float e=.004;vec3 n=normalize(vec3(bloomSD(q+vec3(e,0,0))-bloomSD(q-vec3(e,0,0)),bloomSD(q+vec3(0,e,0))-bloomSD(q-vec3(0,e,0)),bloomSD(q+vec3(0,0,e))-bloomSD(q-vec3(0,0,e))));",
-    "    float fr=pow(1.-max(dot(-rd,n),0.),2.),hy=clamp(length(q.xz),0.,1.);vec3 col=sky(reflect(rd,n))*(.3+.8*fr)+mix(vec3(1.,.8,.45),vec3(1.,.3,.5),hy)*(.55+uKick*.8+uNote*.4)+vec3(1.,.7,.5)*fr*.6;",
-    "    c=mix(c,col,uP2);break;}t+=d*.8;if(t>-b+sqrt(hd))break;}",
-    "   c+=vec3(1.,.55,.35)*glow*(.25+uKick*.8)*uP2;}}",
+    " float tm=(3.5-ro.y)/rd.y;if(rd.y<0.&&tm>0.){vec2 mp=(ro+rd*tm).xz;float m=smoothstep(.45,.85,fbm(mp*.025+vec2(uTime*.12,-uTime*.04)));c=mix(c,mix(uHor,uSunC,.35)*1.05,m*.35*exp(-tm*.002));}",
     " return c;}",
     // Szene 2: Bergsee mit Polarlicht, Sonnenaufgang
     "float ridge(float a,float s){return (fbm(vec2(a*s,s*3.))-.35)*.22+abs(sin(a*s*.7))*.02;}",
@@ -125,7 +100,8 @@
     " return c;}",
     "vec3 lake(vec3 ro,vec3 rd){vec3 c;if(rd.y>=0.){c=lakeSky(rd,ro);}",
     " else{float t=-ro.y/rd.y;vec3 p=ro+rd*t;vec2 w=vec2(noise(p.xz*1.5+uTime*.3),noise(p.xz*1.5-uTime*.25))-.5;vec3 r=reflect(rd,normalize(vec3(w.x*.06,1.,w.y*.06)));",
-    "  c=lakeSky(r,ro)*.75+lights(p,r,6000.)*.6;c=mix(c,uHor*.5,1.-exp(-t*.01));}",
+    "  c=lakeSky(r,ro)*.75+lights(p,r,6000.)*.6;c=mix(c,uHor*.5,1.-exp(-t*.01));",
+    "  float m=smoothstep(.4,.9,fbm(p.xz*.12+vec2(uTime*.18,uTime*.05)));c=mix(c,mix(uHor,uSunC,uP1*.5)*.9+vec3(.03,.04,.06),m*.3*smoothstep(80.,5.,t));}",
     " c+=lights(ro,rd,25000.);",
     // Sonnenstrahlen beim Aufgang
     " float sd=dot(rd,uSun);if(uP1>0.&&sd>0.){vec3 sp=normalize(rd-uSun*sd);float ang=atan(dot(sp,cross(uSun,vec3(0,1,0))),sp.y);float ray=pow(noise(vec2(ang*9.,uTime*.3)),3.);",
@@ -236,9 +212,10 @@
     var c = document.createElement("canvas"); c.width = c.height = 32; var g = c.getContext("2d"); g.drawImage(SPRITE, 0, 0);
     g.globalCompositeOperation = "source-in"; g.fillStyle = "hsl(" + k + ",100%,62%)"; g.fillRect(0, 0, 32, 32); return (TINT[k] = c);
   }
-  function bird(a, t, dissolve, alpha) {
+  var BIRD_UP = 9, BIRD_GONE = 14;   // Sekunden nach Beginn von Drop 2
+  function bird(a, t, dissolve, alpha, T) {
     if (alpha <= 0) return;
-    var cx = W * 0.44 + Math.sin(t * 0.23) * W * 0.08, cy = H * 0.3 + Math.sin(t * 0.41) * 18;
+    var up = ease((T - BIRD_UP) / (BIRD_GONE - BIRD_UP)), cx = W * 0.44 + Math.sin(t * 0.23) * W * 0.08 + up * W * 0.08, cy = H * 0.3 + Math.sin(t * 0.41) * 18 - up * up * H * 0.95;
     // ein Flügelschlag je zwei Schläge, Abschlag auf die Kick
     var ph = ((Math.floor((a.bar * 4 + a.beat) / 2) % 2 === 0 ? 0 : 1) + ((a.beat % 2) + a.beatPhase) / 2) * Math.PI;
     var flap = Math.cos(ph * 2) * (0.85 + a.kick * 0.25), span = 330 * (1 + a.kick * 0.04);
@@ -275,6 +252,20 @@
     octx.restore();
   }
 
+  /** Lichtfunken regnen vom Himmel, je Melodieton sechs */
+  function sparkRain(t, alpha) {
+    if (alpha <= 0) return;
+    octx.save(); octx.globalCompositeOperation = "lighter";
+    M.notes(Math.max(0, t - 5), t + 0.001).forEach(function (n) {
+      var ag = t - n[0];
+      for (var k = 0; k < 6; k++) {
+        var id = n[3] * 6 + k, x = hash(id) * W + Math.sin(ag * 1.5 + id) * 30, y = -20 + ag * (60 + hash(id + 3) * 70) + hash(id + 5) * H * 0.35;
+        var s = 10 + hash(id + 7) * 12, al = alpha * n[2] * clamp(ag / 0.3, 0, 1) * clamp(1 - ag / 5, 0, 1) * (0.7 + 0.3 * Math.sin(ag * 7 + id));
+        octx.globalAlpha = clamp(al, 0, 1); octx.drawImage(tinted(25 + hash(id + 9) * 30), x - s / 2, y - s / 2, s, s);
+      }
+    });
+    octx.restore();
+  }
   function logo(alpha, glow) {
     if (alpha <= 0) return;
     octx.save(); octx.globalAlpha = clamp(alpha, 0, 1); octx.textAlign = "center"; octx.textBaseline = "middle";
@@ -325,8 +316,8 @@
 
     // ---------- 2D: Feuervogel und Logo ----------
     var word = "";
-    if (sec === "drop2") bird(a, t, 0, ease((T - 1) / 1.5) * fade);
-    if (sec === "outro") bird(a, t, ease(T / 5), clamp(1 - T / 5, 0, 1));
+    if (sec === "drop2" && T < BIRD_GONE) bird(a, t, 0, ease((T - 1) / 1.5) * fade, T);
+    if (sec === "drop2" && T > BIRD_UP) sparkRain(t, ease((T - BIRD_UP) / 3) * fade);
     var la = 0;
     if (sec === "intro") la = clamp((t - 7) / 3, 0, 1) * clamp((24 - t) / 2.5, 0, 1);
     if (sec === "outro") la = ease((T - 4) / 3) * fade;

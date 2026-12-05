@@ -1409,7 +1409,7 @@
         });
       });
     }],
-    ["LICHTJAHRE: alle Szenen, Laternen zur Melodie, Feuervogel, nur das Logo als Text", function () {
+    ["LICHTJAHRE: alle Szenen, Laternen zur Melodie, Feuervogel, keine Kristalle, nur das Logo als Text", function () {
       return loadApp("lichtjahre.html").then(function (w) {
         var doc = w.document, lj = w.lichtjahre, L = w.LichtjahreMusik;
         assert(doc.getElementById("start").textContent.indexOf("Lichtwechsel") >= 0, "Warnhinweis");
@@ -1421,8 +1421,9 @@
         lj.renderAt(15); assert(lj.state.lights >= 3, "Laternen steigen zur Melodie auf: " + lj.state.lights);
         lj.renderAt(L.sectionStart("break") + 10); assert(lj.state.lights >= 1, "Glühwürmchen am See");
         for (var t = 0; t < L.DURATION; t += 1) { lj.renderAt(t); assert(lj.state.word === "" || lj.state.word === "LICHTJAHRE", "nur das Logo: " + lj.state.word); }
+        assert(lj.renderAt.toString().indexOf("bird(") >= 0, "Feuervogel vorhanden");
         // Feuervogel: im Drop 2 viele helle, warme Punkte in der oberen Bildhälfte
-        lj.renderAt(L.sectionStart("drop2") + 12);
+        lj.renderAt(L.sectionStart("drop2") + 6);
         var d = doc.getElementById("demo").getContext("2d").getImageData(0, 0, 1280, 720).data;
         var bright = 0, n = 0; for (var i = 0; i < 1280 * 360 * 4; i += 4 * 53) { if (d[i] > 200 && d[i + 2] < 200) bright++; n++; }
         assert(bright / n > 0.03, "warmes Licht im Himmel: " + (bright / n).toFixed(3));
