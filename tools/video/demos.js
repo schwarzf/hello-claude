@@ -18,6 +18,7 @@ module.exports = {
   mondverkauf:   { page: "mondverkauf.html", canvas: "demo", size: [1280, 720], dur: "MondMusik.DURATION", frame: "mondverkauf.renderAt(t)", audio: "MondMusik.render(DUR, 44100, 0)" },
   jaeger:        { page: "jaeger.html", canvas: "demo", size: [1280, 720], ready: "window.jaeger && jaeger.ready", dur: "JaegerMusik.DURATION", frame: "jaeger.renderAt(t)", audio: "JaegerMusik.render(DUR, 44100, 0)" },
   herpes:        { page: "herpes.html", canvas: "demo", size: [1280, 720], ready: "window.herpes && herpes.ready", dur: "HerpesMusik.DURATION", frame: "herpes.renderAt(t)", audio: "HerpesMusik.render(DUR, 44100, 0)" },
+  overdrive:     { page: "overdrive.html", canvas: "demo", size: [1280, 720], teile: 3, dur: "OverdriveMusik.DURATION", frame: "overdrive.renderAt(t)", audio: "OverdriveMusik.render(DUR, 44100, 0)" },
   morgenlicht:   { page: "morgenlicht.html", canvas: "demo", size: [1280, 720], dur: "MorgenlichtMusik.DURATION", frame: "morgenlicht.renderAt(t)", audio: "MorgenlichtMusik.render(DUR, 44100, 0)" },
   regenkatze:    { page: "regenkatze.html", canvas: "demo", dur: "RegenkatzeMusik.DURATION + 1", frame: "regenkatze.renderAt(t)", audio: "RegenkatzeMusik.render(DUR, 44100, 0)" },
   drachen:       { page: "drachen.html", canvas: "demo", pixel: true, dur: "DrachenMusik.DURATION + 1.5", frame: "drachen.renderAt(t)", audio: "DrachenMusik.render(DUR, 44100, 0)" },

@@ -174,6 +174,29 @@ Musik (`js/geschichte-musik.js`): eigene Komposition mit eigenem Tempo und
 eigener Stimmung pro Szene – leicht (96 BPM), spannend (120 BPM), ruhig mit
 Spieluhr, zögerlich mit Tür-Knarren, romantisch mit Harfe und Streichern.
 
+## OVERDRIVE 🔊
+
+`overdrive.html` (von der Taskliste verlinkt, auch als Video im Release
+„videos“) ist eine möglichst effekthascherische Hardstyle-Demo, knapp zwei
+Minuten lang. Musik (`js/overdrive-musik.js`) ist eine eigene Komposition mit
+150 BPM in fis-Moll (Fis-Moll – D – A – E), komplett per Web Audio erzeugt:
+
+- **Intro** – Pads und Warp-Streifen, der Titel glitcht herein
+- **Aufbau** – weiche Kick, Snare-Wirbel, Riser, „BEREIT?“, Countdown 3-2-1 mit
+  einem Schlag Pause vor dem Drop
+- **Drop 1** – verzerrte Hardstyle-Kick mit Reverse-Bass, Clap, Screeches,
+  Supersaw-Lead; Neon-Tunnel, „LAUTER! HÄRTER! SCHNELLER!“
+- **Break** – nur Supersaw-Akkorde und Aurora, „atmen …“
+- **Aufbau 2** – Wirbel, der sich immer schneller zusammenzieht
+- **Drop 2** – Kaleidoskop-Tunnel mit Laserfächer, „NOCH MAL! HÄNDE HOCH! VOLLGAS!“
+- **Outro** – „Danke fürs Mitfeiern!“
+
+Die Grafik (`js/overdrive.js`) sind zwei WebGL2-Shader: einer für die Szenen,
+einer für Effekte im Takt (Farbsäume, Glitch-Streifen, Wackeln, Zoom auf
+die Kick, Scanlines). Weiße Blitze gibt es höchstens alle zwei Takte (unter
+drei pro Sekunde), und der Startbildschirm warnt vor schnellen Lichtwechseln
+und lauten Bässen.
+
 ## Herpes – einfach erklärt 🦠
 
 `herpes.html` (von der Taskliste verlinkt, auch als Video im Release
@@ -543,6 +566,7 @@ python3 -m http.server 8000
 - **Unit-Tests** für den Demo-Sound in `js/demo-musik.js` (Tonart, Songaufbau, Bassanteil, Pegel)
 - **Unit-Tests** für den Katzen-Demo-Sound in `js/katzendemo-musik.js` (Tonart, Band-Ereignisse, Bassanteil, Pegel)
 - **Unit-Tests** für den Katzenfrieden-Sound in `js/frieden-musik.js` (Ablauf, Tempo-Steigerung, Zeittabelle, Bassanteil, Pegel)
+- **Unit-Tests** für OVERDRIVE (`js/overdrive-musik.js`): 150 BPM, Ablauf, harte Kick auf jedem Schlag in beiden Drops, Pause und Countdown vor dem Drop, Break ohne Kick, Pegel; der UI-Test prüft Warnhinweis, alle Szenen, Countdown, Drop-Wörter und den dunklen Neon-Look
 - **Unit-Tests** für „Herpes – einfach erklärt“ (`js/herpes-musik.js`): zehn Kapitel, Pausen im Fazit, keine Überlappung, Ducking, Pegel; der UI-Test prüft die vierzehn Bilder, alle Einstellungen, den Aufbau in gesprochener Reihenfolge, die Untertitel, den roten Virus-Punkt und die Autorin auf dem Titel
 - **Unit-Tests** für „Der Jäger und seine Beute“ (`js/jaeger-musik.js`): Sprecher-Timing, Ducking, Stille vor der Gurke und lauter Schreck; der UI-Test prüft die sechs KI-Bilder, alle Einstellungen, Untertitel, Kinobalken und Abspann
 - **Unit-Tests** für MIAU.AI (`js/miauai-musik.js`): Musik-Epochen Piepser → Tracker → modern, Miau-Motiv, Drums, Pegel; der UI-Test prüft alle Teile, die drei Entrausch-Epochen, die leuchtende Punktwolke, Pixel → Voxel → glatt und die 3D-Katze
@@ -583,6 +607,7 @@ CSS oder JS die Nummer in allen HTML-Dateien erhöhen.
 | `demo.html` | Amiga-Demo |
 | `katzendemo.html` | Katzen-Demo |
 | `katzenfrieden.html` | Demo „Katzenfrieden“ |
+| `overdrive.html` | Hardstyle-Demo OVERDRIVE (`js/overdrive.js`, `js/overdrive-musik.js`, `css/overdrive.css`) |
 | `herpes.html` | Erklärvideo „Herpes – einfach erklärt“ (`js/herpes.js`, `js/herpes-musik.js`, `css/herpes.css`, `img/herpes/`, `audio/herpes-sprecher.mp3`) |
 | `jaeger.html` | Kurzfilm „Der Jäger und seine Beute“ (`js/jaeger.js`, `js/jaeger-musik.js`, `css/jaeger.css`, `img/jaeger/`, `audio/jaeger-sprecher.mp3`) |
 | `miauai.html` | Demo „MIAU.AI“ (`js/miauai.js`, `js/miauai-musik.js`, `css/miauai.css`) |

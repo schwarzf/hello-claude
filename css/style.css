@@ -219,6 +219,9 @@ a.promo-demo:hover, a.promo-demo:focus-visible { background: #262b5e; }
 a.promo-demo .promo-text strong { color: #ff9b3a; }
 a.promo-demo img { image-rendering: pixelated; border: 2px solid var(--ink); border-radius: 6px; }
 a.promo-katzendemo { background: #0b0630; }
+a.promo-overdrive { background: linear-gradient(100deg, #0a0210, #6a0a2a, #ff2050); box-shadow: 0 0 18px rgba(255, 32, 80, 0.45); }
+a.promo-overdrive .promo-text strong { color: #ffffff; text-shadow: -2px 0 0 #ff2050, 2px 0 0 #20e0ff; letter-spacing: 0.05em; }
+a.promo-overdrive .promo-text span { color: #ffd6e0; }
 a.promo-herpes { background: linear-gradient(100deg, #1f4f86, #2f6fb0, #7fb2e0); }
 a.promo-herpes .promo-text strong { color: #ffffff; }
 a.promo-herpes .promo-text span { color: #eaf3fc; }

@@ -1,0 +1,10 @@
+/* OVERDRIVE: schwarz, Neon-Rot und Türkis */
+:root { --accent: #ff2050; }
+body { background: #030208 radial-gradient(ellipse at top, #2a0418 0%, #030208 65%) no-repeat; }
+header h1 { font-family: "Orbitron", "Arial Black", sans-serif; font-weight: 900; color: #ffffff; text-shadow: -3px 0 0 #ff2050, 3px 0 0 #20e0ff, 0 0 24px rgba(255, 32, 80, 0.6); letter-spacing: 0.06em; }
+.screen { border-color: #2a0418; background: #000; box-shadow: 0 0 0 2px #000, 0 0 44px rgba(255, 32, 80, 0.35); }
+.screen canvas { image-rendering: auto; }
+.start .logo { font-family: "Orbitron", "Arial Black", sans-serif; font-weight: 900; font-size: clamp(1.6rem, 6vw, 3rem); color: #fff; text-shadow: -3px 0 0 #ff2050, 3px 0 0 #20e0ff; margin: 0 0 0.5em; }
+.start button { font-family: "Orbitron", "Arial Black", sans-serif; }
+.fail { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.5em; background: rgba(0, 0, 0, 0.94); color: #fff; text-align: center; padding: 1em; z-index: 2; pointer-events: none; }
+.fail[hidden] { display: none; }
