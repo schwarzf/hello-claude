@@ -174,6 +174,34 @@ Musik (`js/geschichte-musik.js`): eigene Komposition mit eigenem Tempo und
 eigener Stimmung pro Szene – leicht (96 BPM), spannend (120 BPM), ruhig mit
 Spieluhr, zögerlich mit Tür-Knarren, romantisch mit Harfe und Streichern.
 
+## SYNÄSTHESIE 🌈
+
+`synaesthesie.html` (von der Taskliste verlinkt, auch als Video im Release
+„videos“) ist eine gut zwei Minuten lange psychedelische WebGL-Demo im Stil
+der Plakate aus den späten 60ern – Musik, die man sieht. Die Musik
+(`audio/synaesthesie.mp3`) ist rauer, fröhlicher Hardstyle von Googles
+Musik-KI **Lyria 3.5**; die Analyse in `js/synaesthesie-musik.js` liefert
+Schläge, Kicks, Abschnitte, Lautstärke, Spektrum und alle Melodietöne.
+
+Die Szenen (`js/synaesthesie.js`), alles neue Formen:
+
+1. **Flüssige Farben** – schillernde Farbschlieren wie Öl auf Wasser; jeder
+   Melodieton wirft einen Farbtropfen, der Ringe zieht
+2. **Gyroid** – ein durchscheinendes, schillerndes Gitter aus einer
+   mathematischen Minimalfläche, das sich ständig verbiegt
+3. **Superformen** – drei 3D-Wesen aus der Superformel (Gielis), neue Gestalt
+   in jedem Takt; bei jedem Kick quetschen sie sich zusammen
+4. **Endlos-Spirale** – ein Mandala, das sich als Spirale unendlich in sich
+   selbst hineinzoomt (Droste-Effekt), mit Op-Art-Mustern
+5. **Wachsende Muster** – Turing-Muster wachsen von der Mitte aus
+6. **Fraktal-Kathedrale** – eine Mandelbox mit Regenbogenfarben, Farbschatten
+   und Kaleidoskop bei jedem Kick
+7. **Ausklang** – zurück in flüssige Farben, das Logo erscheint
+
+Als Text gibt es nur das Logo (wackelnde Regenbogen-Buchstaben). Weiße Blitze
+nur beim Einsetzen der Drops, Farbwechsel sind fließend; der Startbildschirm
+warnt vor schnellen Farb- und Lichtwechseln.
+
 ## LICHTJAHRE 🌅
 
 `lichtjahre.html` (von der Taskliste verlinkt, auch als Video im Release
@@ -598,6 +626,7 @@ python3 -m http.server 8000
 - **Unit-Tests** für den Demo-Sound in `js/demo-musik.js` (Tonart, Songaufbau, Bassanteil, Pegel)
 - **Unit-Tests** für den Katzen-Demo-Sound in `js/katzendemo-musik.js` (Tonart, Band-Ereignisse, Bassanteil, Pegel)
 - **Unit-Tests** für den Katzenfrieden-Sound in `js/frieden-musik.js` (Ablauf, Tempo-Steigerung, Zeittabelle, Bassanteil, Pegel)
+- **Unit-Tests** für SYNÄSTHESIE (`js/synaesthesie-musik.js`): Tempo, Abschnitte, Kicks in den Drops, Melodietöne, Ton; der UI-Test prüft alle Szenen, Farbtropfen zur Melodie, Gestaltwechsel der Superformen, das Kaleidoskop auf der Kick, viele Farbtöne und dass außer dem Logo kein Text erscheint
 - **Unit-Tests** für LICHTJAHRE (`js/lichtjahre-musik.js`): Tempo, Abschnitte, Kicks nur in den Drops, Melodietöne, Ton des Lyria-Tracks; der UI-Test prüft alle Szenen, Laternen und Glühwürmchen zur Melodie, den Feuervogel, Helligkeit von Nacht und Höhepunkt und dass außer dem Logo kein Text erscheint
 - **Unit-Tests** für OVERDRIVE (`js/overdrive-musik.js`): Tempo, Abschnitte, Schläge, Kicks in den Drops, Break ohne Kick, Spektrum, Ton des Lyria-Tracks; der UI-Test prüft Warnhinweis, alle Szenen, dass außer dem Logo kein Text erscheint, und den dunklen Neon-Look
 - **Unit-Tests** für „Herpes – einfach erklärt“ (`js/herpes-musik.js`): zehn Kapitel, Pausen im Fazit, keine Überlappung, Ducking, Pegel; der UI-Test prüft die vierzehn Bilder, alle Einstellungen, den Aufbau in gesprochener Reihenfolge, die Untertitel, den roten Virus-Punkt und die Autorin auf dem Titel
@@ -640,6 +669,7 @@ CSS oder JS die Nummer in allen HTML-Dateien erhöhen.
 | `demo.html` | Amiga-Demo |
 | `katzendemo.html` | Katzen-Demo |
 | `katzenfrieden.html` | Demo „Katzenfrieden“ |
+| `synaesthesie.html` | Psychedelische Demo SYNÄSTHESIE (`js/synaesthesie.js`, `js/synaesthesie-musik.js`, `css/synaesthesie.css`, `audio/synaesthesie.mp3`) |
 | `lichtjahre.html` | WebGL-Demo LICHTJAHRE (`js/lichtjahre.js`, `js/lichtjahre-musik.js`, `css/lichtjahre.css`, `audio/lichtjahre.mp3`) |
 | `overdrive.html` | Hardstyle-Demo OVERDRIVE (`js/overdrive.js`, `js/overdrive-musik.js`, `css/overdrive.css`, `audio/overdrive.mp3`) |
 | `herpes.html` | Erklärvideo „Herpes – einfach erklärt“ (`js/herpes.js`, `js/herpes-musik.js`, `css/herpes.css`, `img/herpes/`, `audio/herpes-sprecher.mp3`) |

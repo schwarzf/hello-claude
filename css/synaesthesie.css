@@ -1,0 +1,9 @@
+/* SYNÄSTHESIE: Regenbogen, Violett und Pink wie ein 60er-Plakat */
+:root { --accent: #ff5fd2; }
+body { background: #12041c linear-gradient(135deg, #2a0640 0%, #12041c 45%, #062a33 100%) no-repeat; background-attachment: fixed; }
+header h1 { font-family: "Shrikhand", "Cooper Black", Georgia, serif; font-weight: 400; letter-spacing: 0.02em; background: linear-gradient(90deg, #ff4d6d, #ffb703, #3ae374, #34b4ff, #c77dff, #ff4d6d); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.screen { border-color: #3a0c55; background: #000; box-shadow: 0 0 0 2px #000, 0 0 50px rgba(199, 125, 255, 0.35); }
+.start .logo { font-family: "Shrikhand", "Cooper Black", Georgia, serif; font-size: clamp(1.8rem, 7vw, 3.4rem); margin: 0 0 0.4em; background: linear-gradient(90deg, #ff4d6d, #ffb703, #3ae374, #34b4ff, #c77dff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.start button { font-family: "Raleway", "Helvetica Neue", sans-serif; font-weight: 700; letter-spacing: 0.08em; }
+.fail { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.5em; background: rgba(0, 0, 0, 0.94); color: #fff; text-align: center; padding: 1em; z-index: 2; pointer-events: none; }
+.fail[hidden] { display: none; }

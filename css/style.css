@@ -219,6 +219,9 @@ a.promo-demo:hover, a.promo-demo:focus-visible { background: #262b5e; }
 a.promo-demo .promo-text strong { color: #ff9b3a; }
 a.promo-demo img { image-rendering: pixelated; border: 2px solid var(--ink); border-radius: 6px; }
 a.promo-katzendemo { background: #0b0630; }
+a.promo-synaesthesie { background: linear-gradient(100deg, #ff4d6d, #ffb703 25%, #3ae374 50%, #34b4ff 75%, #c77dff); }
+a.promo-synaesthesie .promo-text strong { color: #ffffff; text-shadow: 0 2px 0 rgba(60, 0, 80, 0.7); }
+a.promo-synaesthesie .promo-text span { color: #ffffff; text-shadow: 0 1px 2px rgba(40, 0, 60, 0.8); }
 a.promo-lichtjahre { background: linear-gradient(100deg, #0b1230, #5a2a55, #ff9a5a); box-shadow: 0 0 18px rgba(255, 154, 90, 0.4); }
 a.promo-lichtjahre .promo-text strong { color: #fff6ea; letter-spacing: 0.12em; font-weight: 400; }
 a.promo-lichtjahre .promo-text span { color: #ffe6d2; }

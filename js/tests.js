@@ -822,6 +822,20 @@
       assert(epi.indexOf(6) >= 0 && epi.indexOf(5) < 0, "Epilog in D-Dur (fis statt f)");
       assert(K.song.sfx.some(function (e) { return e.type === "miau" && e.t >= startOf("enthuellung"); }), "die Täterin miaut");
     }],
+    ["SYNÄSTHESIE: Lyria-Track mit Analyse – Abschnitte, Kicks, Melodietöne, Ton", function () {
+      var S = SynaesthesieMusik;
+      assert(S.BPM >= 148 && S.BPM <= 158, "Hardstyle-Tempo: " + S.BPM);
+      assertEqual(S.SECTIONS.map(function (s) { return s.name; }), ["intro", "aufbau", "drop1", "break", "aufbau2", "drop2", "outro"]);
+      assert(S.DURATION > 120 && S.DURATION < 150, "gut zwei Minuten: " + S.DURATION);
+      function inSec(arr, n) { var s = S.SECTIONS.filter(function (x) { return x.name === n; })[0]; return arr.filter(function (k) { return k >= s.start && k < s.end; }).length; }
+      assert(inSec(S.KICKS, "drop1") >= 30 && inSec(S.KICKS, "drop2") >= 30, "viele harte Kicks in den Drops");
+      assert(inSec(S.KICKS, "break") <= 3 && inSec(S.KICKS, "intro") <= 2, "Intro und Break fast ohne Kick");
+      assert(S.MELODY.length > 150, "Melodietöne erkannt: " + S.MELODY.length);
+      return S.render(1.6, 22050, S.sectionStart("drop1") + 4).then(function (buf) {
+        var d = buf.getChannelData(0), peak = 0, s = 0; for (var i = 0; i < d.length; i++) { peak = Math.max(peak, Math.abs(d[i])); s += d[i] * d[i]; }
+        assert(Math.sqrt(s / d.length) > 0.1 && peak <= 1.1, "Drop laut: " + Math.sqrt(s / d.length).toFixed(3) + " / " + peak.toFixed(2));
+      });
+    }],
     ["LICHTJAHRE: Lyria-Track mit Analyse – Abschnitte, Kicks, Melodietöne, Ton", function () {
       var L = LichtjahreMusik;
       assert(L.BPM >= 148 && L.BPM <= 154, "Hardstyle-Tempo: " + L.BPM);
@@ -1048,10 +1062,11 @@
         assert(w.document.querySelector('a[href="herpes.html"]'), "Link zu Herpes – einfach erklärt fehlt");
         assert(w.document.querySelector('a[href="overdrive.html"]'), "Link zu OVERDRIVE fehlt");
         assert(w.document.querySelector('a[href="lichtjahre.html"]'), "Link zu LICHTJAHRE fehlt");
+        assert(w.document.querySelector('a[href="synaesthesie.html"]'), "Link zu SYNÄSTHESIE fehlt");
       });
     }],
     ["Jede Demo mit festem Ablauf verlinkt ihr Video im Release", function () {
-      var pages = ["demo", "katzendemo", "katzenfrieden", "zweikatzen", "andi", "neon", "singularity", "habanera", "rave", "roadtrip", "drachen", "morgenlicht", "regenkatze", "miauai", "jaeger", "herpes", "overdrive", "lichtjahre"];
+      var pages = ["demo", "katzendemo", "katzenfrieden", "zweikatzen", "andi", "neon", "singularity", "habanera", "rave", "roadtrip", "drachen", "morgenlicht", "regenkatze", "miauai", "jaeger", "herpes", "overdrive", "lichtjahre", "synaesthesie"];
       return Promise.all(pages.map(function (p) {
         return fetch(p + ".html").then(function (r) { return r.text(); }).then(function (html) {
           assert(html.indexOf('href="https://github.com/schwarzf/hello-claude/releases/download/videos/' + p + '.mp4"') >= 0, p + ".html verlinkt sein Video nicht");
@@ -1407,6 +1422,28 @@
           // Titel mit Autorin auf der ersten Einblendung
           return fetch("js/herpes.js").then(function (r) { return r.text(); }).then(function (js) { assert(js.indexOf("von Helena Schwarz · Präsentation Biologie") >= 0, "Autorin auf der Titeleinblendung"); });
         });
+      });
+    }],
+    ["SYNÄSTHESIE: sechs Szenen, Farbtropfen zur Melodie, Gestaltwechsel, Kaleidoskop im Drop 2, nur das Logo", function () {
+      return loadApp("synaesthesie.html").then(function (w) {
+        var doc = w.document, sy = w.synaesthesie, S = w.SynaesthesieMusik;
+        assert(doc.getElementById("start").textContent.indexOf("Lichtwechsel") >= 0, "Warnhinweis");
+        doc.getElementById("play-silent").click();
+        assert(doc.getElementById("start").hidden && sy.running, "Demo läuft");
+        if (!sy.ok) { assert(!doc.getElementById("fail").hidden, "Hinweis ohne WebGL2"); return; }
+        var sc = ["intro", "aufbau", "drop1", "break", "aufbau2", "drop2", "outro"].map(function (n) { sy.renderAt(S.sectionStart(n) + 2); return sy.state.scene; });
+        assertEqual(sc, [0, 1, 2, 3, 4, 5, 0], "alle Szenen");
+        sy.renderAt(10); assert(sy.state.drops >= 1, "Farbtropfen zur Melodie: " + sy.state.drops);
+        var d1 = S.sectionStart("drop1"), shapes = {};
+        for (var b = 0; b < 16; b++) { sy.renderAt(d1 + b * S.BAR + 0.2); shapes[sy.state.shape] = 1; }
+        assert(Object.keys(shapes).length >= 4, "Superformen wechseln die Gestalt: " + Object.keys(shapes).length);
+        var k = S.KICKS.filter(function (x) { return x > S.sectionStart("drop2") + 2; })[0];
+        sy.renderAt(k + 0.01); assert(sy.state.kal > 0.5, "Kaleidoskop auf der Kick"); sy.renderAt(k + 0.3); assert(sy.state.kal < 0.2, "und wieder weg");
+        for (var t = 0; t < S.DURATION; t += 1) { sy.renderAt(t); assert(sy.state.word === "" || sy.state.word === "SYNÄSTHESIE", "nur das Logo: " + sy.state.word); }
+        // bunt: im Drop 1 viele verschiedene Farbtöne
+        sy.renderAt(d1 + 8); var px = doc.getElementById("demo").getContext("2d").getImageData(0, 0, 1280, 720).data, hues = {};
+        for (var i = 0; i < px.length; i += 4 * 211) { var r = px[i], g = px[i + 1], bb = px[i + 2], mx = Math.max(r, g, bb), mn = Math.min(r, g, bb); if (mx - mn > 40) hues[Math.round(Math.atan2(Math.sqrt(3) * (g - bb), 2 * r - g - bb) * 3)] = 1; }
+        assert(Object.keys(hues).length >= 10, "viele Farbtöne: " + Object.keys(hues).length);
       });
     }],
     ["LICHTJAHRE: alle Szenen, Laternen zur Melodie, Feuervogel, keine Kristalle, nur das Logo als Text", function () {
