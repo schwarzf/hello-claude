@@ -219,6 +219,9 @@ a.promo-demo:hover, a.promo-demo:focus-visible { background: #262b5e; }
 a.promo-demo .promo-text strong { color: #ff9b3a; }
 a.promo-demo img { image-rendering: pixelated; border: 2px solid var(--ink); border-radius: 6px; }
 a.promo-katzendemo { background: #0b0630; }
+a.promo-fraktalsturm { background: linear-gradient(100deg, #111111, #e21b1b 35%, #ffd400 65%, #2a6bff); }
+a.promo-fraktalsturm .promo-text strong { color: #ffffff; text-shadow: 3px 3px 0 #111111; }
+a.promo-fraktalsturm .promo-text span { color: #ffffff; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9); }
 a.promo-kernschmelze { background: linear-gradient(100deg, #120403, #7a1004 40%, #ff3b1a 70%, #3cff00); }
 a.promo-kernschmelze .promo-text strong { color: #ffffff; text-shadow: -2px 0 #ff1a00, 2px 0 #3cff00; }
 a.promo-kernschmelze .promo-text span { color: #ffffff; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9); }

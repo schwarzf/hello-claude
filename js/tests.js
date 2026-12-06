@@ -822,6 +822,21 @@
       assert(epi.indexOf(6) >= 0 && epi.indexOf(5) < 0, "Epilog in D-Dur (fis statt f)");
       assert(K.song.sfx.some(function (e) { return e.type === "miau" && e.t >= startOf("enthuellung"); }), "die Täterin miaut");
     }],
+    ["FRAKTALSTURM: Hardstyle-Punk-Track von Lyria mit Analyse – Tempo, Abschnitte, Kicks, Melodietöne, Ton", function () {
+      var F = FraktalsturmMusik;
+      assert(F.BPM >= 145 && F.BPM <= 160, "Hardstyle-Tempo: " + F.BPM);
+      assertEqual(F.SECTIONS.map(function (s) { return s.name; }), ["intro", "aufbau", "drop1", "break", "drop2", "anti", "finale", "outro"]);
+      assert(F.DURATION > 165 && F.DURATION < 200, "3 Minuten: " + F.DURATION);
+      function inSec(arr, n) { var s = F.SECTIONS.filter(function (x) { return x.name === n; })[0]; return arr.filter(function (k) { return k >= s.start && k < s.end; }).length; }
+      assert(inSec(F.KICKS, "drop1") >= 30 && inSec(F.KICKS, "drop2") >= 20 && inSec(F.KICKS, "finale") >= 70, "viele Kicks in den Drops");
+      assert(inSec(F.KICKS, "break") <= 8 && inSec(F.KICKS, "outro") <= 2, "Break und Outro fast ohne Kick");
+      assert(F.at(F.sectionStart("finale") + 1).drop && F.at(F.sectionStart("anti") + 1).hard && !F.at(F.sectionStart("break") + 1).hard, "drop/hard je Abschnitt");
+      assert(F.MELODY.length > 250, "Melodietöne erkannt: " + F.MELODY.length);
+      return F.render(1.6, 22050, F.sectionStart("finale") + 6).then(function (buf) {
+        var d = buf.getChannelData(0), peak = 0, s = 0; for (var i = 0; i < d.length; i++) { peak = Math.max(peak, Math.abs(d[i])); s += d[i] * d[i]; }
+        assert(Math.sqrt(s / d.length) > 0.1 && peak <= 1.1, "Finale laut: " + Math.sqrt(s / d.length).toFixed(3) + " / " + peak.toFixed(2));
+      });
+    }],
     ["KERNSCHMELZE: Hardcore-Track von Lyria mit Analyse – Tempo, Abschnitte, Kicks, Melodietöne, Ton", function () {
       var K = KernschmelzeMusik;
       assert(K.BPM >= 165 && K.BPM <= 180, "Hardcore-Tempo: " + K.BPM);
@@ -1079,10 +1094,11 @@
         assert(w.document.querySelector('a[href="lichtjahre.html"]'), "Link zu LICHTJAHRE fehlt");
         assert(w.document.querySelector('a[href="synaesthesie.html"]'), "Link zu SYNÄSTHESIE fehlt");
         assert(w.document.querySelector('a[href="kernschmelze.html"]'), "Link zu KERNSCHMELZE fehlt");
+        assert(w.document.querySelector('a[href="fraktalsturm.html"]'), "Link zu FRAKTALSTURM fehlt");
       });
     }],
     ["Jede Demo mit festem Ablauf verlinkt ihr Video im Release", function () {
-      var pages = ["demo", "katzendemo", "katzenfrieden", "zweikatzen", "andi", "neon", "singularity", "habanera", "rave", "roadtrip", "drachen", "morgenlicht", "regenkatze", "miauai", "jaeger", "herpes", "overdrive", "lichtjahre", "synaesthesie", "kernschmelze"];
+      var pages = ["demo", "katzendemo", "katzenfrieden", "zweikatzen", "andi", "neon", "singularity", "habanera", "rave", "roadtrip", "drachen", "morgenlicht", "regenkatze", "miauai", "jaeger", "herpes", "overdrive", "lichtjahre", "synaesthesie", "kernschmelze", "fraktalsturm"];
       return Promise.all(pages.map(function (p) {
         return fetch(p + ".html").then(function (r) { return r.text(); }).then(function (html) {
           assert(html.indexOf('href="https://github.com/schwarzf/hello-claude/releases/download/videos/' + p + '.mp4"') >= 0, p + ".html verlinkt sein Video nicht");
@@ -1438,6 +1454,31 @@
           // Titel mit Autorin auf der ersten Einblendung
           return fetch("js/herpes.js").then(function (r) { return r.text(); }).then(function (js) { assert(js.indexOf("von Helena Schwarz · Präsentation Biologie") >= 0, "Autorin auf der Titeleinblendung"); });
         });
+      });
+    }],
+    ["FRAKTALSTURM: sieben Fraktale, Tauchfahrt, Julia zur Melodie, Mandelbulb pumpt, Faltung auf der Kick, Kopierer-Look, nur das Logo", function () {
+      return loadApp("fraktalsturm.html").then(function (w) {
+        var doc = w.document, fs = w.fraktalsturm, F = w.FraktalsturmMusik;
+        assert(doc.getElementById("start").textContent.indexOf("Farbwechsel") >= 0, "Warnhinweis");
+        doc.getElementById("play-silent").click();
+        assert(doc.getElementById("start").hidden && fs.running, "Demo läuft");
+        if (!fs.ok) { assert(!doc.getElementById("fail").hidden, "Hinweis ohne WebGL2"); return; }
+        var names = ["intro", "aufbau", "drop1", "break", "drop2", "anti", "finale", "outro"];
+        assertEqual(names.map(function (n) { fs.renderAt(F.sectionStart(n) + 2); return fs.state.scene; }), [0, 1, 2, 3, 4, 5, 6, 7], "alle Szenen");
+        fs.renderAt(3); var z0 = fs.state.zoom; fs.renderAt(F.sectionStart("aufbau") - 1); assert(fs.state.zoom < z0 / 100, "Tauchfahrt in die Mandelbrot-Menge");
+        fs.renderAt(F.DURATION - 1); assert(fs.state.zoom > 0.5, "und wieder heraus");
+        var n = F.notes(F.sectionStart("aufbau") + 1, F.sectionStart("drop1"))[0];
+        fs.renderAt(n[0] - 0.01); var j0 = fs.state.julia; fs.renderAt(n[0] + 0.3); var j1 = fs.state.julia;
+        assert(Math.hypot(j1[0] - j0[0], j1[1] - j0[1]) > 0.02, "Julia-Menge verwandelt sich mit dem Melodieton");
+        var k = F.KICKS.filter(function (x, i) { return x > F.sectionStart("drop1") + 2 && F.KICKS[i + 1] - x > 0.3; })[0];
+        fs.renderAt(k + 0.01); var p1 = fs.state.pow; fs.renderAt(k + 0.28); assert(p1 > fs.state.pow + 0.3, "Mandelbulb pumpt auf der Kick");
+        k = F.KICKS.filter(function (x) { return x > F.sectionStart("drop2") + 2; })[0];
+        fs.renderAt(k - 0.01); var f0 = fs.state.folds; fs.renderAt(k + 0.15); var f1 = fs.state.folds;
+        assert(Math.abs(f1[0] - f0[0]) + Math.abs(f1[1] - f0[1]) > 0.02, "Sierpinski faltet sich auf der Kick neu");
+        var a = F.sectionStart("anti"), xb = 0; for (var t = a; t < a + 8; t += 0.4) { fs.renderAt(t); xb += fs.state.xerox; }
+        assert(xb > 3 && xb < 18, "Kopierer-Look taktweise im Anti-Climax: " + xb);
+        for (t = 0; t < F.DURATION; t += 0.5) { fs.renderAt(t); assert(fs.state.word === "" || fs.state.word === "FRAKTALSTURM", "nur das Logo: " + fs.state.word); if (fs.state.flash > 0.05) assert(F.at(t).drop, "Blitz nur im Drop"); }
+        fs.renderAt(8); assert(fs.state.word === "FRAKTALSTURM", "Logo im Intro");
       });
     }],
     ["KERNSCHMELZE: acht Szenen, Blitze zur Melodie, Glitch, Farbumkehr selten, nur das Logo", function () {
