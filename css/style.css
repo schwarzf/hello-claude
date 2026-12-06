@@ -381,4 +381,5 @@ ul.results li.pass::before { content: "🦖 "; }
 ul.results li.fail::before { content: "💥 "; }
 ul.results li.skip { color: var(--mittel); }
 ul.results li.skip::before { content: "🥚 "; }
+ul.results li .ms { color: var(--muted, #888); font-size: 0.85em; }
 ul.results li .msg { display: block; color: var(--danger); font-family: monospace; font-size: 0.85em; }

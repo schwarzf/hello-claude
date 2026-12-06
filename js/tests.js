@@ -990,7 +990,7 @@
   function loadApp(page) {
     return new Promise(function (resolve) {
       frame.onload = function () { resolve(frame.contentWindow); };
-      frame.src = (page || "index.html") + "?t=" + Date.now();
+      frame.src = (page || "index.html") + "?t=" + Date.now() + "&test=1";   // Demos rendern dann klein
     });
   }
 
@@ -1489,12 +1489,14 @@
         var a = O.sectionStart("aufbau"), f = O.sectionStart("finale");
         ob.renderAt(a + 1); var s0 = ob.state.tess; ob.renderAt(a + 2); var s1 = ob.state.tess; ob.renderAt(f - 2); var s2 = ob.state.tess; ob.renderAt(f - 1);
         assert(ob.state.tess - s2 > (s1 - s0) * 3, "der Tesserakt dreht sich immer schneller");
-        for (var t = 0; t < O.DURATION; t += 1.5) {
+        ob.dry = true;   // nur Zustand prüfen, nicht zeichnen
+        for (var t = 0; t < O.DURATION; t += 0.5) {
           ob.renderAt(t); var st = ob.state;
           if (st.section !== "finale") assert(st.amber === 0, "Bernstein nur im Finale");
           if (st.flash > 0.01) assert(st.section === "drop1", "Blitz nur beim Drop");
           if (st.word) assert(/^[A-Z ]+$/.test(st.word), "nur englische Großbuchstaben: " + st.word);
         }
+        ob.dry = false;
         ob.renderAt(O.sectionStart("finale") + 10); assert(ob.state.amber > 0.9, "Bernstein im Finale");
         ob.renderAt(10); assert(ob.state.word === "ORBIT", "Titel im Intro");
         ob.renderAt(O.sectionStart("drop1") - 0.3); var px = doc.getElementById("demo").getContext("2d").getImageData(0, 0, 1280, 720).data, sum = 0;
@@ -1523,7 +1525,9 @@
         assert(Math.abs(f1[0] - f0[0]) + Math.abs(f1[1] - f0[1]) > 0.02, "Sierpinski faltet sich auf der Kick neu");
         var a = F.sectionStart("anti"), xb = 0; for (var t = a; t < a + 8; t += 0.4) { fs.renderAt(t); xb += fs.state.xerox; }
         assert(xb > 3 && xb < 18, "Kopierer-Look taktweise im Anti-Climax: " + xb);
+        fs.dry = true;   // nur Zustand prüfen, nicht zeichnen
         for (t = 0; t < F.DURATION; t += 0.5) { fs.renderAt(t); assert(fs.state.word === "" || fs.state.word === "FRAKTALSTURM", "nur das Logo: " + fs.state.word); if (fs.state.flash > 0.05) assert(F.at(t).drop, "Blitz nur im Drop"); }
+        fs.dry = false;
         fs.renderAt(8); assert(fs.state.word === "FRAKTALSTURM", "Logo im Intro");
       });
     }],
@@ -1545,12 +1549,14 @@
         ks.renderAt(k + 0.01); assert(ks.state.kal > 0.3, "Kaleidoskop auf der Kick im Finale"); ks.renderAt(k + 0.25); assert(ks.state.kal < 0.2, "und wieder weg");
         // Farbumkehr: nie in zwei aufeinanderfolgenden Takten; Blitze nur am Beginn der Drops
         var invBars = [], flashes = 0;
+        ks.dry = true;   // nur Zustand prüfen, nicht zeichnen
         for (t = 0; t < K.DURATION; t += 0.05) {
           ks.renderAt(t); var a = K.at(t);
           if (ks.state.inv > 0 && invBars.indexOf(a.bar) < 0) invBars.push(a.bar);
           if (ks.state.flash > 0.05) { flashes++; assert(a.drop && t - K.sectionStart(a.section) < 1, "Blitz nur beim Drop-Einsatz: " + t.toFixed(2)); }
           assert(ks.state.word === "" || ks.state.word === "KERNSCHMELZE", "nur das Logo: " + ks.state.word);
         }
+        ks.dry = false;
         assert(invBars.length >= 5 && flashes > 0, "Farbumkehr im Finale: " + invBars.length);
         for (var i = 1; i < invBars.length; i++) assert(invBars[i] - invBars[i - 1] >= 2, "Farbumkehr höchstens alle zwei Takte");
         ks.renderAt(K.sectionStart("intro") + 6); assert(ks.state.word === "KERNSCHMELZE", "Logo im Intro");
@@ -1571,7 +1577,9 @@
         assert(Object.keys(shapes).length >= 4, "Superformen wechseln die Gestalt: " + Object.keys(shapes).length);
         var k = S.KICKS.filter(function (x) { return x > S.sectionStart("drop2") + 2; })[0];
         sy.renderAt(k + 0.01); assert(sy.state.kal > 0.5, "Kaleidoskop auf der Kick"); sy.renderAt(k + 0.3); assert(sy.state.kal < 0.2, "und wieder weg");
+        sy.dry = true;   // nur Zustand prüfen, nicht zeichnen
         for (var t = 0; t < S.DURATION; t += 1) { sy.renderAt(t); assert(sy.state.word === "" || sy.state.word === "SYNÄSTHESIE", "nur das Logo: " + sy.state.word); }
+        sy.dry = false;
         // bunt: im Drop 1 viele verschiedene Farbtöne
         sy.renderAt(d1 + 8); var px = doc.getElementById("demo").getContext("2d").getImageData(0, 0, 1280, 720).data, hues = {};
         for (var i = 0; i < px.length; i += 4 * 211) { var r = px[i], g = px[i + 1], bb = px[i + 2], mx = Math.max(r, g, bb), mn = Math.min(r, g, bb); if (mx - mn > 40) hues[Math.round(Math.atan2(Math.sqrt(3) * (g - bb), 2 * r - g - bb) * 3)] = 1; }
@@ -1589,7 +1597,9 @@
         assertEqual(sc, [0, 0, 1, 2, 2, 3, 1], "Meer, Wolken, Bergsee, Gold, Wolken");
         lj.renderAt(15); assert(lj.state.lights >= 3, "Laternen steigen zur Melodie auf: " + lj.state.lights);
         lj.renderAt(L.sectionStart("break") + 10); assert(lj.state.lights >= 1, "Glühwürmchen am See");
+        lj.dry = true;   // nur Zustand prüfen, nicht zeichnen
         for (var t = 0; t < L.DURATION; t += 1) { lj.renderAt(t); assert(lj.state.word === "" || lj.state.word === "LICHTJAHRE", "nur das Logo: " + lj.state.word); }
+        lj.dry = false;
         assert(lj.renderAt.toString().indexOf("bird(") >= 0, "Feuervogel vorhanden");
         // Feuervogel: im Drop 2 viele helle, warme Punkte in der oberen Bildhälfte
         lj.renderAt(L.sectionStart("drop2") + 6);
@@ -1613,7 +1623,9 @@
         var scenes = names.map(function (n) { od.renderAt(O.sectionStart(n) + 3); return od.state.scene; });
         assertEqual(scenes, [0, 1, 2, 3, 4, 5, 6], "jede Phase hat ihre Szene");
         // keine Schlagwörter mehr – höchstens das Logo
+        od.dry = true;   // nur Zustand prüfen, nicht zeichnen
         for (var t = 0; t < O.DURATION; t += 0.5) { od.renderAt(t); assert(od.state.word === "" || od.state.word === "OVERDRIVE", "Text bei " + t + ": " + od.state.word); }
+        od.dry = false;
         return fetch("js/overdrive.js").then(function (r) { return r.text(); }).then(function (js) {
           ["BEREIT", "LAUTER", "HÄNDE", "SCHNELLER", "VOLLGAS"].forEach(function (x) { assert(js.indexOf(x) < 0, x + " ist raus"); });
           // der Tunnel ist dunkel mit leuchtenden Linien, nicht grau
@@ -1694,10 +1706,16 @@
 
   // ---------- Runner ----------
 
-  function report(listEl, name, error) {
+  function report(listEl, name, error, ms) {
     var li = document.createElement("li");
     li.className = error ? "fail" : "pass";
     li.textContent = name;
+    if (ms >= 0) {
+      var time = document.createElement("span");
+      time.className = "ms";
+      time.textContent = " · " + (ms < 1000 ? Math.round(ms) + " ms" : (ms / 1000).toFixed(1) + " s");
+      li.appendChild(time);
+    }
     if (error) {
       var msg = document.createElement("span");
       msg.className = "msg";
@@ -1717,6 +1735,21 @@
     else localStorage.setItem(TEST_KEY, savedTasks);
   }
 
+  /**
+   * Auswahl über die Adresse:
+   *   test.html?nur=orbit      – nur Tests, deren Name „orbit“ enthält (ä = ae usw.)
+   *   test.html?teil=2/4       – zweites von vier Paketen (für parallele Läufe);
+   *                              die schnellen Unit-Tests laufen nur im ersten Paket
+   */
+  var params = new URLSearchParams(location.search);
+  function plain(s) { return s.toLowerCase().replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss"); }
+  var only = params.get("nur") ? plain(params.get("nur")) : "";
+  var part = (params.get("teil") || "1/1").split("/").map(Number);
+  if (!(part[1] >= 1 && part[0] >= 1 && part[0] <= part[1])) part = [1, 1];
+  function chosen(t) { return !only || plain(t[0]).indexOf(only) >= 0; }
+  /** langsame Tests (Musik und Oberfläche) reihum auf die Pakete verteilen */
+  function share(list, offset) { return list.filter(function (t, i) { return (i + offset) % part[1] === part[0] - 1; }); }
+
   function run() {
     var unitList = document.getElementById("unit-results");
     var morphList = document.getElementById("morph-results");
@@ -1725,65 +1758,61 @@
     var musicList = document.getElementById("music-results");
     var uiList = document.getElementById("ui-results");
     var summary = document.getElementById("summary");
-    unitList.innerHTML = "";
-    morphList.innerHTML = "";
-    faceList.innerHTML = "";
-    gameList.innerHTML = "";
-    musicList.innerHTML = "";
-    uiList.innerHTML = "";
+    [unitList, morphList, faceList, gameList, musicList, uiList].forEach(function (l) { l.innerHTML = ""; });
     summary.className = "test-summary";
     summary.textContent = "Tests laufen …";
-    var passed = 0, failed = 0;
+    var passed = 0, failed = 0, times = [], started = Date.now();
+    function record(list, t, ms, e) { if (e) failed++; else passed++; times.push([t[0], Math.round(ms)]); report(list, t[0], e, ms); }
 
-    unitTests.forEach(function (t) {
-      try { t[1](); passed++; report(unitList, t[0]); }
-      catch (e) { failed++; report(unitList, t[0], e); }
+    var first = part[0] === 1;
+    [[unitTests, unitList], [morphTests, morphList], [faceTests, faceList], [gameTests, gameList]].forEach(function (g) {
+      if (!first) return;
+      g[0].filter(chosen).forEach(function (t) {
+        var t0 = performance.now();
+        try { t[1](); record(g[1], t, performance.now() - t0); }
+        catch (e) { record(g[1], t, performance.now() - t0, e); }
+      });
     });
-    morphTests.forEach(function (t) {
-      try { t[1](); passed++; report(morphList, t[0]); }
-      catch (e) { failed++; report(morphList, t[0], e); }
-    });
-    faceTests.forEach(function (t) {
-      try { t[1](); passed++; report(faceList, t[0]); }
-      catch (e) { failed++; report(faceList, t[0], e); }
-    });
-    gameTests.forEach(function (t) {
-      try { t[1](); passed++; report(gameList, t[0]); }
-      catch (e) { failed++; report(gameList, t[0], e); }
-    });
+    // UI-Tests ohne eigenes loadApp bauen auf der Taskliste ihrer Vorgänger auf → bleiben zusammen im ersten Paket
+    var uiAll = uiTests.filter(chosen), own = function (t) { return String(t[1]).indexOf("loadApp(") >= 0; };
+    var music = share(musicTests.filter(chosen), 0);
+    var ui = (first ? uiAll.filter(function (t) { return !own(t); }) : []).concat(share(uiAll.filter(own), music.length ? 1 : 0));
+    ui.sort(function (x, y) { return uiAll.indexOf(x) - uiAll.indexOf(y); });
+    function sequence(list, listEl, arg) {
+      return list.reduce(function (p, t) {
+        return p.then(function () {
+          var t0 = performance.now();
+          return Promise.resolve().then(function () { return t[1](arg ? arg() : undefined); })
+            .then(function () { record(listEl, t, performance.now() - t0); },
+                  function (e) { record(listEl, t, performance.now() - t0, e); });
+        });
+      }, Promise.resolve());
+    }
 
     // UI-Tests nutzen den echten localStorage → vorher sichern, danach wiederherstellen.
     backupStorage();
-    return musicTests.reduce(function (p, t) {
-      return p.then(function () { return t[1](); })
-        .then(function () { passed++; report(musicList, t[0]); },
-              function (e) { failed++; report(musicList, t[0], e); });
-    }, Promise.resolve()).then(function () {
-      return loadApp();
-    }).then(function (win) {
-      try {
-        win.document.getElementById("task-list");
-      } catch (e) {
-        // Chrome/Edge blockieren den Zugriff auf iframes bei file://-URLs.
-        var li = document.createElement("li");
-        li.className = "skip";
-        li.textContent = "UI-Tests übersprungen: Der Browser erlaubt keinen Zugriff auf das iframe (file://). " +
-          "Bitte die Seite über einen lokalen Webserver öffnen, z. B. „python3 -m http.server“ → http://localhost:8000/test.html";
-        uiList.appendChild(li);
-        return;
-      }
-      return uiTests.reduce(function (p, t) {
-        return p.then(function () {
-          return Promise.resolve().then(function () { return t[1](frame.contentWindow || win); })
-            .then(function () { passed++; report(uiList, t[0]); },
-                  function (e) { failed++; report(uiList, t[0], e); });
-        });
-      }, Promise.resolve());
+    return sequence(music, musicList).then(function () {
+      if (!ui.length) return;
+      return loadApp().then(function (win) {
+        try {
+          win.document.getElementById("task-list");
+        } catch (e) {
+          // Chrome/Edge blockieren den Zugriff auf iframes bei file://-URLs.
+          var li = document.createElement("li");
+          li.className = "skip";
+          li.textContent = "UI-Tests übersprungen: Der Browser erlaubt keinen Zugriff auf das iframe (file://). " +
+            "Bitte die Seite über einen lokalen Webserver öffnen, z. B. „python3 -m http.server“ → http://localhost:8000/test.html";
+          uiList.appendChild(li);
+          return;
+        }
+        return sequence(ui, uiList, function () { return frame.contentWindow || win; });
+      });
     }).then(function () {
       restoreStorage();
+      var label = (only ? " · nur „" + params.get("nur") + "“" : "") + (part[1] > 1 ? " · Teil " + part[0] + "/" + part[1] : "");
       summary.className = "test-summary " + (failed ? "fail" : "pass");
-      summary.textContent = passed + " bestanden, " + failed + " fehlgeschlagen";
-      window.testResults = { passed: passed, failed: failed };
+      summary.textContent = passed + " bestanden, " + failed + " fehlgeschlagen" + label + " · " + Math.round((Date.now() - started) / 1000) + " s";
+      window.testResults = { passed: passed, failed: failed, times: times };
     });
   }
 

@@ -24,6 +24,7 @@
   if (!out || !M) return;
   var octx = out.getContext("2d"), W = out.width, H = out.height;
   var GW = 1280, GH = 720;
+  if (/[?&]test=1/.test(location.search)) { GW = 320; GH = 180; }   // Tests: kleine Shader-Auflösung, gleiche Logik
   var glc = document.createElement("canvas"); glc.width = GW; glc.height = GH;
   var gl = glc.getContext("webgl2", { antialias: false, alpha: false, preserveDrawingBuffer: true });
   var FONT = '"Syncopate", "IBM Plex Mono", sans-serif';
@@ -185,6 +186,7 @@
   }
 
   var current = { section: "intro", scene: 0, word: "", flash: 0, kick: 0, orb: 0, rings: 1, amber: 0, sel: 0, julia: [0, 0], tess: 0 };
+  var dry = false;   // nur Zustand berechnen, nichts zeichnen (für schnelle Tests)
   function renderAt(t) {
     t = clamp(t, 0, M.DURATION);
     var a = M.at(t), sec = a.section, scene = SCENES[sec], p = a.progress, T = t - M.sectionStart(sec);
@@ -200,7 +202,7 @@
     if (sec === "horizont" && t > M.sectionStart("drop1") - 1.6) fade = clamp((M.sectionStart("drop1") - t) / 1.2, 0, 1);   // Stille vor dem Drop: Schwarz
     fade = Math.min(fade, clamp((M.DURATION - t) / 3, 0, 1));
 
-    if (ok) {
+    if (ok && !dry) {
       gl.bindFramebuffer(gl.FRAMEBUFFER, fbo); gl.viewport(0, 0, GW, GH); gl.useProgram(progScene.p); var u = progScene.u;
       gl.uniform2f(u.uRes, GW, GH); gl.uniform2fv(u.uC, C); gl.uniform1f(u.uTime, t); gl.uniform1f(u.uKick, k); gl.uniform1f(u.uProg, p);
       gl.uniform1f(u.uOrb, orb); gl.uniform1f(u.uMass, mass); gl.uniform1f(u.uZ, Z); gl.uniform1f(u.uA, A); gl.uniform1f(u.uAmber, amber);
@@ -212,7 +214,7 @@
       gl.uniform1f(u.uTime, t); gl.uniform1f(u.uFlash, flash); gl.uniform1f(u.uFade, fade); gl.uniform1f(u.uZoom, zoom);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
       octx.drawImage(glc, 0, 0, W, H);
-    } else { octx.fillStyle = "#000"; octx.fillRect(0, 0, W, H); }
+    } else if (!dry) { octx.fillStyle = "#000"; octx.fillRect(0, 0, W, H); }
 
     var word = "";
     WORDS.forEach(function (wd) {
@@ -255,7 +257,7 @@
   requestAnimationFrame(frame);
 
   window.orbit = {
-    renderAt: renderAt, get ok() { return ok; }, get state() { return current; }, get frames() { return frames; }, get running() { return running; },
+    renderAt: renderAt, get dry() { return dry; }, set dry(v) { dry = !!v; }, get ok() { return ok; }, get state() { return current; }, get frames() { return frames; }, get running() { return running; },
     setTime: function (t) { withSound = false; if (M.playing) M.stop(); offset = clock - t; }, duration: function () { return M.DURATION; }
   };
 })();

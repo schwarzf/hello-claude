@@ -21,7 +21,8 @@
   var out = document.getElementById("demo");
   if (!out || !M) return;
   var octx = out.getContext("2d"), W = out.width, H = out.height;
-  var GW = 960, GH = 540;   // Shader-Auflösung (wird hochskaliert)
+  var GW = 960, GH = 540;
+  if (/[?&]test=1/.test(location.search)) { GW = 320; GH = 180; }   // Tests: kleine Shader-Auflösung, gleiche Logik   // Shader-Auflösung (wird hochskaliert)
   var glc = document.createElement("canvas"); glc.width = GW; glc.height = GH;
   var gl = glc.getContext("webgl2", { antialias: false, alpha: false, preserveDrawingBuffer: true });
   var FONT = '"Orbitron", "Arial Black", sans-serif';
@@ -155,6 +156,7 @@
   }
 
   var current = { section: "intro", scene: 0, word: "", count: 0 };
+  var dry = false;   // nur Zustand berechnen, nichts zeichnen (für schnelle Tests)
   function renderAt(t) {
     t = clamp(t, 0, M.DURATION);
     var a = M.at(t), sec = a.section, scene = SCENES[sec];
@@ -168,7 +170,7 @@
     if (sec === "outro") fade = Math.min(1 - a.progress * 0.5, clamp((M.DURATION - t) / 1.5, 0, 1));
     var hueV = sec === "drop2" ? (a.bar * 0.13) % 1 : -1;
 
-    if (ok) {
+    if (ok && !dry) {
       gl.bindFramebuffer(gl.FRAMEBUFFER, fbo); gl.viewport(0, 0, GW, GH); gl.useProgram(progScene.p); var u = progScene.u;
       gl.uniform2f(u.uRes, GW, GH); gl.uniform1f(u.uTime, t); gl.uniform1f(u.uKick, a.kick); gl.uniform1f(u.uProg, a.progress); gl.uniform1f(u.uEnergy, a.energy);
       gl.uniform1f(u.uBar, a.bar); gl.uniform1f(u.uBeat, a.beat + a.beatPhase); gl.uniform1f(u.uTravel, travel(t)); gl.uniform1f(u.uHue, hueV); gl.uniform1i(u.uScene, scene);
@@ -178,7 +180,7 @@
       gl.uniform1f(u.uTime, t); gl.uniform1f(u.uCA, ca); gl.uniform1f(u.uGlitch, glitch); gl.uniform1f(u.uFlash, flash); gl.uniform1f(u.uZoom, zoom); gl.uniform1f(u.uFade, fade);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
       octx.drawImage(glc, 0, 0, W, H);
-    } else { octx.fillStyle = "#05030a"; octx.fillRect(0, 0, W, H); }
+    } else if (!dry) { octx.fillStyle = "#05030a"; octx.fillRect(0, 0, W, H); }
 
     // ---------- 2D-Ebene: nur das Logo am Anfang und am Ende, im Drop das Spektrum ----------
     var word = "";
@@ -223,7 +225,7 @@
   requestAnimationFrame(frame);
 
   window.overdrive = {
-    renderAt: renderAt, get ok() { return ok; }, get state() { return current; }, get frames() { return frames; }, get running() { return running; },
+    renderAt: renderAt, get dry() { return dry; }, set dry(v) { dry = !!v; }, get ok() { return ok; }, get state() { return current; }, get frames() { return frames; }, get running() { return running; },
     setTime: function (t) { withSound = false; if (M.playing) M.stop(); offset = clock - t; }, duration: function () { return M.DURATION; }
   };
 })();

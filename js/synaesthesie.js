@@ -23,6 +23,7 @@
   if (!out || !M) return;
   var octx = out.getContext("2d"), W = out.width, H = out.height;
   var GW = 960, GH = 540;
+  if (/[?&]test=1/.test(location.search)) { GW = 320; GH = 180; }   // Tests: kleine Shader-Auflösung, gleiche Logik
   var glc = document.createElement("canvas"); glc.width = GW; glc.height = GH;
   var gl = glc.getContext("webgl2", { antialias: false, alpha: false, preserveDrawingBuffer: true });
   var FONT = '"Shrikhand", "Cooper Black", Georgia, serif';
@@ -176,6 +177,7 @@
   /** Kamera in der Fraktal-Kathedrale */
   function camBox(t) { var T = t - M.sectionStart("drop2"), a = Math.sin(T * 0.08) * 0.28, d = 2.4 - 0.3 * ease(T / 40), y = Math.sin(T * 0.11) * 0.14; return [[Math.sin(a) * d, y, -Math.cos(a) * d], [0, 0, 0]]; }
   var current = { section: "intro", scene: 0, word: "", flash: 0, kick: 0, shape: 0, drops: 0 };
+  var dry = false;   // nur Zustand berechnen, nichts zeichnen (für schnelle Tests)
   function renderAt(t) {
     t = clamp(t, 0, M.DURATION);
     var a = M.at(t), sec = a.section, scene = SCENES[sec], p = a.progress, T = t - M.sectionStart(sec);
@@ -191,7 +193,7 @@
     if (sec === "intro") fade = ease(t / 2.5);
     fade = Math.min(fade, clamp((M.DURATION - t) / 2, 0, 1));
 
-    if (ok) {
+    if (ok && !dry) {
       gl.bindFramebuffer(gl.FRAMEBUFFER, fbo); gl.viewport(0, 0, GW, GH); gl.useProgram(progScene.p); var u = progScene.u;
       gl.uniform2f(u.uRes, GW, GH); gl.uniform1f(u.uTime, t); gl.uniform1f(u.uKick, a.kick); gl.uniform1f(u.uNote, note); gl.uniform1f(u.uEnergy, a.energy);
       gl.uniform1f(u.uProg, p); gl.uniform1f(u.uBeat, a.beat + a.beatPhase); gl.uniform1f(u.uHue, hue); gl.uniform1f(u.uMorph, morph); gl.uniform1i(u.uScene, scene);
@@ -204,7 +206,7 @@
       gl.uniform1f(u.uKal, kal); gl.uniform1f(u.uEcho, echo); gl.uniform1f(u.uWarp, warp); gl.uniform1f(u.uHue, hue);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
       octx.drawImage(glc, 0, 0, W, H);
-    } else { octx.fillStyle = "#0a0410"; octx.fillRect(0, 0, W, H); }
+    } else if (!dry) { octx.fillStyle = "#0a0410"; octx.fillRect(0, 0, W, H); }
 
     var word = "", la = 0;
     if (sec === "intro") la = clamp((t - 4) / 2, 0, 1) * clamp((M.sectionStart("aufbau") - 0.5 - t) / 1.5, 0, 1);
@@ -245,7 +247,7 @@
   requestAnimationFrame(frame);
 
   window.synaesthesie = {
-    renderAt: renderAt, get ok() { return ok; }, get state() { return current; }, get frames() { return frames; }, get running() { return running; },
+    renderAt: renderAt, get dry() { return dry; }, set dry(v) { dry = !!v; }, get ok() { return ok; }, get state() { return current; }, get frames() { return frames; }, get running() { return running; },
     setTime: function (t) { withSound = false; if (M.playing) M.stop(); offset = clock - t; }, duration: function () { return M.DURATION; }
   };
 })();

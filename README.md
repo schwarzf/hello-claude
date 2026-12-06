@@ -740,6 +740,20 @@ wiederhergestellt. Wird `test.html` direkt als Datei (`file://`) geöffnet,
 blockieren manche Browser den Zugriff auf das iframe – dann laufen nur die
 Unit-Tests und die UI-Tests werden mit einem Hinweis übersprungen.
 
+**Schnell und gezielt testen:**
+
+- `test.html?nur=orbit` führt nur Tests aus, deren Name „orbit“ enthält
+  (Umlaute als ae/oe/ue); `test.html?teil=2/4` nur das zweite von vier Paketen.
+  Jeder Test zeigt seine Dauer.
+- `node tools/test/run.js` (Playwright mit Chromium) startet die Suite headless
+  in vier parallelen Paketen mit eigenem Webserver, listet Fehler und die zehn
+  langsamsten Tests; `--teile 2`, `--nur orbit`. Exit-Code 1 bei Fehlern.
+- Die WebGL-Demos rendern im Test (`?test=1`, setzt `loadApp` automatisch)
+  intern in 320×180 statt 960×540, und lange Prüfschleifen über den ganzen
+  Song schalten mit `demo.dry = true` das Zeichnen ab – sie prüfen nur den
+  Zustand (Szene, Text, Effekte). So läuft die ganze Suite in rund 20 s statt
+  über 10 Minuten.
+
 ## Hinweis zum Zwischenspeicher
 
 GitHub Pages lässt Browser Dateien bis zu 10 Minuten zwischenspeichern. Damit
@@ -781,7 +795,8 @@ CSS oder JS die Nummer in allen HTML-Dateien erhöhen.
 | `zweikatzen.html` | Demo „Zwei Katzen“ |
 | `tools/video/` | Video-Rendering (`render.js`, Liste der Demos in `demos.js`) |
 | `.github/workflows/videos.yml` | Workflow „Demo-Videos“ → Release „videos“ |
-| `test.html` | Testseite |
+| `test.html` | Testseite (`?nur=…`, `?teil=i/n`) |
+| `tools/test/run.js` | Führt die Tests headless in parallelen Paketen aus |
 | `js/taskstore.js` | Datenlogik (Anlegen, Ändern, Filtern, Speichern) |
 | `js/app.js` | Verbindung von Oberfläche und Logik |
 | `js/morph.js` | Morphing-Logik (Delaunay, affine Verzerrung, Überblendung) |
