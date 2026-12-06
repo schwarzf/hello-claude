@@ -244,38 +244,10 @@
     return sec;
   }
 
-  // ---------- Ablauf ----------
-  var running = false, withSound = false, clock = 0, last = null, offset = 0, frames = 0, startEl = document.getElementById("start");
-  function songTime() { var t = withSound ? M.time() : null; return t === null ? clock - offset : t; }
-  function frame(now) {
-    requestAnimationFrame(frame);
-    if (!running) { last = now; return; }
-    clock += last === null ? 0 : Math.min(0.1, (now - last) / 1000); last = now;
-    var t = songTime();
-    if (t > M.DURATION + 0.3) { running = false; if (M.playing) M.stop(); if (startEl) startEl.hidden = false; var p = document.getElementById("play"); if (p) p.textContent = "▶ NOCHMAL"; return; }
-    renderAt(t); frames++;
-    showPart();
-  }
-  var PARTS = { intro: "Reaktorkern", aufbau: "Überhitzung", drop1: "Stampfwerk", rollen: "Zahnräder", "break": "Hochspannung", drop2: "Fraktal-Schmiede", glitch: "Schaltkreis", finale: "Kernschmelze", outro: "Abkühlen" };
-  function showPart() { var part = document.getElementById("part"); if (part) part.textContent = PARTS[current.section] ? PARTS[current.section] + " · " + M.BPM + " BPM" : ""; }
-  function begin(sound) { withSound = sound; if (M.playing) M.stop(); if (sound) M.start(); offset = clock; running = true; if (startEl) startEl.hidden = true; showPart(); }
-  if (startEl) {
-    ["pointerdown", "touchend"].forEach(function (type) { document.getElementById("play").addEventListener(type, function () { if (window.Musik) Musik.unlock(); }); });
-    document.getElementById("play").addEventListener("click", function () { begin(true); });
-    document.getElementById("play-silent").addEventListener("click", function () { begin(false); });
-    document.getElementById("btn-full").addEventListener("click", function () {
-      var el = document.getElementById("screen"), req = el.requestFullscreen || el.webkitRequestFullscreen;
-      if (document.fullscreenElement || document.webkitFullscreenElement) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
-      else if (req) { try { var r = req.call(el); if (r && r.catch) r.catch(function () {}); } catch (e) { /* kein Vollbild */ } }
-    });
-  }
-  var still = M.sectionStart("finale") + 4;
-  if (document.fonts && document.fonts.load) document.fonts.load("112px " + FONT).then(function () { if (!running) renderAt(still); }).catch(function () {});
-  renderAt(still);
-  requestAnimationFrame(frame);
-
-  window.kernschmelze = {
-    renderAt: renderAt, get dry() { return dry; }, set dry(v) { dry = !!v; }, get ok() { return ok; }, get state() { return current; }, get frames() { return frames; }, get running() { return running; },
-    setTime: function (t) { withSound = false; if (M.playing) M.stop(); offset = clock - t; }, duration: function () { return M.DURATION; }
-  };
+  // ---------- Ablauf (gemeinsam: js/demo-runner.js) ----------
+  DemoRunner.run("kernschmelze", {
+    music: M, render: renderAt, state: function () { return current; }, bpm: true, still: M.sectionStart("finale") + 4, fonts: ["112px " + FONT],
+    parts: { intro: "Reaktorkern", aufbau: "Überhitzung", drop1: "Stampfwerk", rollen: "Zahnräder", "break": "Hochspannung", drop2: "Fraktal-Schmiede", glitch: "Schaltkreis", finale: "Kernschmelze", outro: "Abkühlen" },
+    api: { get dry() { return dry; }, set dry(v) { dry = !!v; }, get ok() { return ok; } }
+  });
 })();
