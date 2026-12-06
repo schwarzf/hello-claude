@@ -8,7 +8,9 @@
  *   node tools/video/render.js <demo> <teil.mp4> --teil 2/4     nur Bilder des 2. von 4 Teilen
  *   node tools/video/render.js <demo> <ton.wav> --ton          nur den Ton
  *   node tools/video/render.js --zusammen <demo> <aus.mp4> <ton.wav> <teil1.mp4> …
- *   Optional: --max <Sekunden> (zum Ausprobieren)
+ *   node tools/video/render.js <demo> <ausgabe.mp4> --parallel 4  lokal in 4 Prozessen (Ton + Teile + Zusammensetzen)
+ *   Optional: --max <Sekunden> (zum Ausprobieren), --vorschau (kleine Datei: CRF 27, 128 kbit/s)
+ * Farben sind als BT.709 markiert, damit Safari/iPad sie nicht verschiebt.
  *
  * Läuft im Workflow .github/workflows/videos.yml; lange Demos (Feld „teile“
  * in demos.js) werden dort in mehreren Jobs parallel gerendert.
@@ -61,10 +63,12 @@ function filters(C, dur) {
   const sz = C.size || [W, H];
   let vf = "scale=" + sz[0] + ":" + sz[1] + ":flags=" + (C.pixel ? "neighbor" : "lanczos"), af = "anull";
   if (C.tail) { vf += ",tpad=stop_mode=clone:stop_duration=" + C.tail + ",fade=t=out:st=" + dur + ":d=" + C.tail; af = "afade=t=out:st=" + dur + ":d=" + C.tail; }
-  return { vf: vf + ",format=yuv420p", af };
+  return { vf: vf.replace(/flags=(\w+)/, "flags=$1:out_color_matrix=bt709:out_range=tv") + ",format=yuv420p", af };
 }
-const X264 = ["-c:v", "libx264", "-preset", "slow", "-crf", "18"];
-const AAC = ["-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart"];
+const COLOR = ["-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709", "-color_range", "tv"];
+const VORSCHAU = process.argv.includes("--vorschau");
+const X264 = ["-c:v", "libx264", "-preset", VORSCHAU ? "medium" : "slow", "-crf", VORSCHAU ? "27" : "18"].concat(COLOR);
+const AAC = ["-c:a", "aac", "-b:a", VORSCHAU ? "128k" : "192k", "-movflags", "+faststart"];
 
 async function open(C) {
   const { chromium } = require("playwright");
@@ -126,6 +130,8 @@ async function frames(page, C, skipFrom, from, to, ffArgs) {
 
 async function main() {
   const a = process.argv.slice(2), opt = k => { const i = a.indexOf(k); return i < 0 ? null : a.splice(i, 2)[1]; };
+  if (a.indexOf("--vorschau") >= 0) a.splice(a.indexOf("--vorschau"), 1);
+  const parallel = Number(opt("--parallel") || 0);
   const max = Number(opt("--max") || Infinity), teil = opt("--teil"), nurTon = a.indexOf("--ton") >= 0 && a.splice(a.indexOf("--ton"), 1);
   if (a[0] === "--zusammen") {     // Teile verlustfrei aneinanderhängen und Ton dazu
     const [, name, out, ton, ...teile] = a, C = DEMOS[name], list = path.join(os.tmpdir(), "teile-" + process.pid + ".txt");
@@ -137,6 +143,16 @@ async function main() {
   }
   const name = a[0], C = DEMOS[name], out = path.resolve(a[1] || name + ".mp4");
   if (!C) { console.error("Unbekannte Demo. Möglich: " + Object.keys(DEMOS).join(", ")); process.exit(2); }
+  if (parallel > 1 && !teil && !nurTon) {   // lokal: Ton und Teile gleichzeitig, dann verlustfrei zusammensetzen
+    if (C.tail) throw new Error("Demos mit Ausblenden (tail) werden nicht geteilt – ohne --parallel rendern");
+    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "parallel-")), me = process.argv[1], extra = (max < Infinity ? ["--max", String(max)] : []).concat(VORSCHAU ? ["--vorschau"] : []);
+    const child = args => new Promise((ok, fail) => { const p = spawn(process.execPath, [me].concat(args, extra), { stdio: "inherit" }); p.on("close", c => c === 0 ? ok() : fail(new Error("Teil fehlgeschlagen: " + args.join(" ")))); });
+    const ton = path.join(tmp, "ton.wav"), teile = Array.from({ length: parallel }, (_, i) => path.join(tmp, "teil-" + (i + 1) + ".mp4"));
+    await Promise.all([child([name, ton, "--ton"])].concat(teile.map((t, i) => child([name, t, "--teil", (i + 1) + "/" + parallel]))));
+    await child(["--zusammen", name, out, ton].concat(teile));
+    fs.rmSync(tmp, { recursive: true, force: true });
+    return;
+  }
   const b = await open(C);
   const dur = Math.min(max, await b.page.evaluate(C.dur)), n = Math.ceil(dur * FPS);
   console.log(name + ": " + dur.toFixed(2) + " s, " + n + " Bilder" + (teil ? ", Teil " + teil : ""));
@@ -161,4 +177,5 @@ async function main() {
   console.log("fertig: " + out + " (" + (fs.statSync(out).size / 1e6).toFixed(1) + " MB)");
   if (b.errors.length) { console.error("Fehler auf der Seite:", b.errors); process.exit(1); }
 }
-main().catch(e => { console.error(e); process.exit(1); });
+if (require.main === module) main().catch(e => { console.error(e); process.exit(1); });
+module.exports = { open, DEMOS };

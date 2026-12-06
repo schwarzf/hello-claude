@@ -822,6 +822,18 @@
       assert(epi.indexOf(6) >= 0 && epi.indexOf(5) < 0, "Epilog in D-Dur (fis statt f)");
       assert(K.song.sfx.some(function (e) { return e.type === "miau" && e.t >= startOf("enthuellung"); }), "die Täterin miaut");
     }],
+    ["LyriaTrack: Abschnitte, Schläge, Kick-Puls, Drop/Hart und Liedzeilen aus den Analysedaten", function () {
+      var beats = []; for (var b = 0; b < 40; b++) beats.push(b * 0.5);
+      var L = LyriaTrack.create({ src: "audio/anker.mp3", drop: ["b"], hard: ["c"], lyrics: [[1, 2, "eins"], [3, 4.5, "zwei"]],
+        data: { dur: 20, beats: beats, kicks: [[5, 1], [5.5, 0.5]], sections: [["a", 0], ["b", 5], ["c", 10]], melody: [[6, 9, 0.8]], env: new Array(402).join("z"), spec: [new Array(402).join("0")] } });
+      assertEqual(L.BPM, 120); assertEqual(L.sectionStart("c"), 10);
+      var x = L.at(5.25);
+      assert(x.section === "b" && x.drop && x.hard && Math.abs(x.beatPhase - 0.5) < 1e-6, "Abschnitt b, Drop, halber Schlag");
+      assert(x.kick > 0.05 && x.kick < 1 && L.at(5.01).kick > 0.9, "Kick-Puls klingt ab");
+      assert(!L.at(12).drop && L.at(12).hard && !L.at(1).hard, "hard ohne drop");
+      assertEqual(L.at(3.5).lyric.text, "zwei"); assert(L.at(2.5).lyric === null, "Pause zwischen den Zeilen");
+      assertEqual(L.notes(0, 10).length, 1); assert(Math.abs(L.at(7).energy - 1) < 1e-6, "Energie aus env");
+    }],
     ["ANKER: Lyria-Song „Cut the Rope“ mit Analyse – Tempo, Abschnitte, Liedzeilen, leise Bridge, Ton", function () {
       var A = AnkerMusik;
       assert(A.BPM >= 100 && A.BPM <= 120, "Skacore im halben Tempo: " + A.BPM);

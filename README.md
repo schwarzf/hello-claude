@@ -699,6 +699,29 @@ Sound (`js/neon-musik.js`): eigener Track in e-Moll, 145 BPM – harter Kick,
 rollender Bass, verzerrte Acid-Linie, Supersaw-Lead und -Stabs, Riser und
 Einschläge; ein weicher Begrenzer am Ausgang hält die Spitzen unter 0,9.
 
+## Werkzeuge für neue Demos 🧰
+
+Der Ablauf für eine neue Musik-Demo steht kurz in `CLAUDE.md`. Die Bausteine:
+
+- `tools/audio/lyria.py` – erzeugt ein Musikstück mit Googles Musik-KI Lyria
+  aus einer Prompt-Datei (`--seed` für Varianten)
+- `tools/audio/analyse.py` – `--profil` zeigt Lautstärkeverlauf, Tempo und
+  Vorschläge für Abschnittsgrenzen; sonst schreibt es das fertige Musikmodul
+  `js/<name>-musik.js` (Schläge, Kicks, Melodie, Spektrum, Abschnitte, Liedzeilen)
+- `tools/audio/liedzeilen.py` – lässt zwei Gemini-Modelle den Song anhören und
+  liefert Aufbau und Zeitpunkte der Liedzeilen (gemittelt)
+- `js/lyria-track.js` – gemeinsame Auswertung und Wiedergabe aller Lyria-Tracks
+- `js/demo-runner.js` – gemeinsamer Ablauf: Start mit/ohne Ton, Bildschleife,
+  Vollbild, Anzeige des Teils und die Schnittstelle für Tests und Videos
+- `tools/neu-demo.js` – legt Seite, Stil, Szenen-Gerüst, Karte, Video-Eintrag,
+  Tests und README-Einträge einer neuen Demo an
+- `tools/video/bilder.js` – Kontaktbogen: mehrere Zeitpunkte als ein PNG mit
+  Abschnitt und Zustand (`--abschnitte` = je ein Bild pro Abschnitt)
+- `tools/video/render.js … --parallel 4 --vorschau` – lokal schnell rendern
+  (Ton und Teile gleichzeitig) und eine kleine Vorschau-Datei erzeugen;
+  alle Videos sind als BT.709 markiert, damit die Farben auf iPad/Safari stimmen
+- `tools/stempel.sh` – neuer Cache-Stempel in allen Seiten
+
 ## Videos 🎬
 
 Die Videos liegen **nicht im Repo**, sondern im GitHub-Release
@@ -807,6 +830,13 @@ CSS oder JS die Nummer in allen HTML-Dateien erhöhen.
 | `synaesthesie.html` | Psychedelische Demo SYNÄSTHESIE (`js/synaesthesie.js`, `js/synaesthesie-musik.js`, `css/synaesthesie.css`, `audio/synaesthesie.mp3`) |
 | `kernschmelze.html` | Industrial-Hardcore-Demo KERNSCHMELZE (`js/kernschmelze.js`, `js/kernschmelze-musik.js`, `css/kernschmelze.css`, `audio/kernschmelze.mp3`) |
 | `fraktalsturm.html` | Fraktal-Demo FRAKTALSTURM (`js/fraktalsturm.js`, `js/fraktalsturm-musik.js`, `css/fraktalsturm.css`, `audio/fraktalsturm.mp3`) |
+| `CLAUDE.md` | Kurzanleitung und Regeln für neue Demos |
+| `js/lyria-track.js` | Gemeinsame Auswertung und Wiedergabe der Lyria-Tracks |
+| `js/demo-runner.js` | Gemeinsamer Ablauf der Musik-Demos |
+| `tools/audio/` | `lyria.py`, `analyse.py`, `liedzeilen.py`, `gemini.py` – Musik erzeugen und analysieren |
+| `tools/neu-demo.js` | Gerüst-Generator für neue Demos |
+| `tools/video/bilder.js` | Kontaktbogen einer Demo |
+| `tools/stempel.sh` | Cache-Stempel setzen |
 | `anker.html` | Amiga-Demo ANKER mit Piratenkatzen (`js/anker.js`, `js/anker-musik.js`, `css/anker.css`, `audio/anker.mp3`) |
 | `orbit.html` | Minimalistische Demo ORBIT (`js/orbit.js`, `js/orbit-musik.js`, `css/orbit.css`, `audio/orbit.mp3`) |
 | `lichtjahre.html` | WebGL-Demo LICHTJAHRE (`js/lichtjahre.js`, `js/lichtjahre-musik.js`, `css/lichtjahre.css`, `audio/lichtjahre.mp3`) |
