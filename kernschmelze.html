@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KERNSCHMELZE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Rajdhani:wght@500;700&display=swap">
+  <link rel="stylesheet" href="css/demo.css?v=20261206143252">
+  <link rel="stylesheet" href="css/kernschmelze.css?v=20261206143252">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>KERNSCHMELZE</h1>
+      <p>Industrial-Hardcore mit 172 BPM: ein glühender Reaktorkern, ein Stampfwerk aus Kolben im Takt des Spektrums, Zahnräder, Hochspannungsblitze zu jedem Melodieton, ein auseinanderfliegender Fraktal-Würfel, eine Platine voller Strompulse und am Ende die Kernschmelze – zu einem extrem harten Hardcore-Track von Googles Musik-KI Lyria. 3 Minuten. · <a href="https://github.com/schwarzf/hello-claude/releases/download/videos/kernschmelze.mp4">🎬 Als Video ansehen</a> · <a href="index.html">Zu den Dino-Tasks</a></p>
+    </header>
+
+    <div class="screen" id="screen">
+      <canvas id="demo" width="1280" height="720"></canvas>
+      <div class="fail" id="fail" hidden><strong>Keine Grafik möglich</strong><span></span></div>
+      <div class="start" id="start">
+        <p class="logo">KERNSCHMELZE</p>
+        <button type="button" id="play">▶ STARTEN</button>
+        <button type="button" id="play-silent" class="secondary">OHNE TON</button>
+        <p class="hint">⚠️ Achtung: Stroboskop-artige Licht- und Farbwechsel, Bildstörungen und extrem laute, verzerrte Bässe. Lautstärke vorher herunterdrehen.</p>
+      </div>
+    </div>
+
+    <div class="bar">
+      <button type="button" id="btn-full">⛶ VOLLBILD</button>
+      <span id="part" aria-live="polite"></span>
+    </div>
+  </main>
+
+  <script src="js/musik.js?v=20261206143252"></script>
+  <script src="js/kernschmelze-musik.js?v=20261206143252"></script>
+  <script src="js/kernschmelze.js?v=20261206143252"></script>
+</body>
+</html>

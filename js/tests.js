@@ -822,6 +822,21 @@
       assert(epi.indexOf(6) >= 0 && epi.indexOf(5) < 0, "Epilog in D-Dur (fis statt f)");
       assert(K.song.sfx.some(function (e) { return e.type === "miau" && e.t >= startOf("enthuellung"); }), "die Täterin miaut");
     }],
+    ["KERNSCHMELZE: Hardcore-Track von Lyria mit Analyse – Tempo, Abschnitte, Kicks, Melodietöne, Ton", function () {
+      var K = KernschmelzeMusik;
+      assert(K.BPM >= 165 && K.BPM <= 180, "Hardcore-Tempo: " + K.BPM);
+      assertEqual(K.SECTIONS.map(function (s) { return s.name; }), ["intro", "aufbau", "drop1", "rollen", "break", "drop2", "glitch", "finale", "outro"]);
+      assert(K.DURATION > 170 && K.DURATION < 200, "3 Minuten: " + K.DURATION);
+      function inSec(arr, n) { var s = K.SECTIONS.filter(function (x) { return x.name === n; })[0]; return arr.filter(function (k) { return k >= s.start && k < s.end; }).length; }
+      assert(inSec(K.KICKS, "drop1") >= 40 && inSec(K.KICKS, "drop2") >= 40 && inSec(K.KICKS, "finale") >= 60, "Kick auf fast jedem Schlag in den Drops");
+      assert(inSec(K.KICKS, "break") <= 8 && inSec(K.KICKS, "outro") <= 2, "Break und Outro fast ohne Kick");
+      assert(K.at(K.sectionStart("finale") + 1).drop && K.at(K.sectionStart("glitch") + 1).hard && !K.at(5).hard, "drop/hard je Abschnitt");
+      assert(K.MELODY.length > 300, "Melodietöne erkannt: " + K.MELODY.length);
+      return K.render(1.6, 22050, K.sectionStart("finale") + 6).then(function (buf) {
+        var d = buf.getChannelData(0), peak = 0, s = 0; for (var i = 0; i < d.length; i++) { peak = Math.max(peak, Math.abs(d[i])); s += d[i] * d[i]; }
+        assert(Math.sqrt(s / d.length) > 0.1 && peak <= 1.1, "Finale laut: " + Math.sqrt(s / d.length).toFixed(3) + " / " + peak.toFixed(2));
+      });
+    }],
     ["SYNÄSTHESIE: Lyria-Track mit Analyse – Abschnitte, Kicks, Melodietöne, Ton", function () {
       var S = SynaesthesieMusik;
       assert(S.BPM >= 148 && S.BPM <= 158, "Hardstyle-Tempo: " + S.BPM);
@@ -1063,10 +1078,11 @@
         assert(w.document.querySelector('a[href="overdrive.html"]'), "Link zu OVERDRIVE fehlt");
         assert(w.document.querySelector('a[href="lichtjahre.html"]'), "Link zu LICHTJAHRE fehlt");
         assert(w.document.querySelector('a[href="synaesthesie.html"]'), "Link zu SYNÄSTHESIE fehlt");
+        assert(w.document.querySelector('a[href="kernschmelze.html"]'), "Link zu KERNSCHMELZE fehlt");
       });
     }],
     ["Jede Demo mit festem Ablauf verlinkt ihr Video im Release", function () {
-      var pages = ["demo", "katzendemo", "katzenfrieden", "zweikatzen", "andi", "neon", "singularity", "habanera", "rave", "roadtrip", "drachen", "morgenlicht", "regenkatze", "miauai", "jaeger", "herpes", "overdrive", "lichtjahre", "synaesthesie"];
+      var pages = ["demo", "katzendemo", "katzenfrieden", "zweikatzen", "andi", "neon", "singularity", "habanera", "rave", "roadtrip", "drachen", "morgenlicht", "regenkatze", "miauai", "jaeger", "herpes", "overdrive", "lichtjahre", "synaesthesie", "kernschmelze"];
       return Promise.all(pages.map(function (p) {
         return fetch(p + ".html").then(function (r) { return r.text(); }).then(function (html) {
           assert(html.indexOf('href="https://github.com/schwarzf/hello-claude/releases/download/videos/' + p + '.mp4"') >= 0, p + ".html verlinkt sein Video nicht");
@@ -1422,6 +1438,35 @@
           // Titel mit Autorin auf der ersten Einblendung
           return fetch("js/herpes.js").then(function (r) { return r.text(); }).then(function (js) { assert(js.indexOf("von Helena Schwarz · Präsentation Biologie") >= 0, "Autorin auf der Titeleinblendung"); });
         });
+      });
+    }],
+    ["KERNSCHMELZE: acht Szenen, Blitze zur Melodie, Glitch, Farbumkehr selten, nur das Logo", function () {
+      return loadApp("kernschmelze.html").then(function (w) {
+        var doc = w.document, ks = w.kernschmelze, K = w.KernschmelzeMusik;
+        assert(doc.getElementById("start").textContent.indexOf("Stroboskop") >= 0, "Warnhinweis");
+        doc.getElementById("play-silent").click();
+        assert(doc.getElementById("start").hidden && ks.running, "Demo läuft");
+        if (!ks.ok) { assert(!doc.getElementById("fail").hidden, "Hinweis ohne WebGL2"); return; }
+        var names = ["intro", "aufbau", "drop1", "rollen", "break", "drop2", "glitch", "finale", "outro"];
+        var sc = names.map(function (n) { ks.renderAt(K.sectionStart(n) + 2); return ks.state.scene; });
+        assertEqual(sc, [0, 0, 2, 3, 4, 5, 6, 7, 0], "alle Szenen");
+        ks.renderAt(K.sectionStart("aufbau") + 1); var h1 = ks.state.heat; ks.renderAt(K.sectionStart("drop1") - 0.3); assert(ks.state.heat > h1 + 0.5, "der Kern überhitzt im Aufbau");
+        var b = K.sectionStart("break"), most = 0; for (var t = b; t < b + 8; t += 0.25) { ks.renderAt(t); most = Math.max(most, ks.state.drops); }
+        assert(most >= 2, "Blitze zu den Melodietönen: " + most);
+        ks.renderAt(K.sectionStart("glitch") + 3); assert(ks.state.glitch >= 0.35, "Bildstörungen im Glitch-Teil");
+        var k = K.KICKS.filter(function (x, i) { return x > K.sectionStart("finale") + 2 && K.KICKS[i + 1] - x > 0.3; })[0];
+        ks.renderAt(k + 0.01); assert(ks.state.kal > 0.3, "Kaleidoskop auf der Kick im Finale"); ks.renderAt(k + 0.25); assert(ks.state.kal < 0.2, "und wieder weg");
+        // Farbumkehr: nie in zwei aufeinanderfolgenden Takten; Blitze nur am Beginn der Drops
+        var invBars = [], flashes = 0;
+        for (t = 0; t < K.DURATION; t += 0.05) {
+          ks.renderAt(t); var a = K.at(t);
+          if (ks.state.inv > 0 && invBars.indexOf(a.bar) < 0) invBars.push(a.bar);
+          if (ks.state.flash > 0.05) { flashes++; assert(a.drop && t - K.sectionStart(a.section) < 1, "Blitz nur beim Drop-Einsatz: " + t.toFixed(2)); }
+          assert(ks.state.word === "" || ks.state.word === "KERNSCHMELZE", "nur das Logo: " + ks.state.word);
+        }
+        assert(invBars.length >= 5 && flashes > 0, "Farbumkehr im Finale: " + invBars.length);
+        for (var i = 1; i < invBars.length; i++) assert(invBars[i] - invBars[i - 1] >= 2, "Farbumkehr höchstens alle zwei Takte");
+        ks.renderAt(K.sectionStart("intro") + 6); assert(ks.state.word === "KERNSCHMELZE", "Logo im Intro");
       });
     }],
     ["SYNÄSTHESIE: sechs Szenen, Farbtropfen zur Melodie, Gestaltwechsel, Kaleidoskop im Drop 2, nur das Logo", function () {

@@ -1,0 +1,9 @@
+/* KERNSCHMELZE: Schwarz, Glutrot und Acid-Grün wie in einer Industriehalle */
+:root { --accent: #ff3b1a; }
+body { background: #070303 linear-gradient(160deg, #2a0703 0%, #070303 50%, #0b1a03 100%) no-repeat; background-attachment: fixed; }
+header h1 { font-family: "Black Ops One", Impact, "Arial Black", sans-serif; font-weight: 400; letter-spacing: 0.06em; color: #fff; text-shadow: -3px 0 #ff1a00, 3px 0 #3cff00; }
+.screen { border-color: #3a0a04; background: #000; box-shadow: 0 0 0 2px #000, 0 0 50px rgba(255, 59, 26, 0.35); }
+.start .logo { font-family: "Black Ops One", Impact, "Arial Black", sans-serif; font-size: clamp(1.8rem, 7vw, 3.4rem); margin: 0 0 0.4em; color: #fff; text-shadow: -3px 0 #ff1a00, 3px 0 #3cff00; }
+.start button { font-family: "Rajdhani", "Helvetica Neue", sans-serif; font-weight: 700; letter-spacing: 0.12em; }
+.fail { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.5em; background: rgba(0, 0, 0, 0.94); color: #fff; text-align: center; padding: 1em; z-index: 2; pointer-events: none; }
+.fail[hidden] { display: none; }
