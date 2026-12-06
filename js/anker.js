@@ -277,6 +277,9 @@
   var EXPLO = ["#fff", "#ff8", "#fc4", "#f80", "#c40", "#842", "#555", "#333"];
 
   // ---------- Abschnitte ----------
+  // Abspann: nur die Welt der Demo, keine Technik- oder Herstellernamen
+  var CRED = ["THE MIAUS", "CUT THE ROPE", "", "CAPTAIN", "WHISKERS", "", "CREW", "ALL PAWS ON DECK", "", "NO DOGS WERE HARMED", "", "GREETINGS TO ALL CATS", "ON THE SEVEN SEAS"];
+  var SCROLLER = "AHOY!  THE MIAUS ARE BACK ON THE SEVEN SEAS ...  GREETINGS TO ALL CATS WITH A HORN ...  NO DOGS ON BOARD!  ";
   var SCENES = { intro: 0, strophe1: 1, refrain1: 2, blaeser: 3, strophe2: 4, rufe: 5, refrain2: 6, bridge: 7, aufbau: 8, finale: 9, outro: 10 };
   var SKY = { intro: "night", strophe1: "night", refrain1: "night", blaeser: "night", strophe2: "dusk", rufe: "storm", refrain2: "storm", bridge: "calm", aufbau: "calm", finale: "dawn", outro: "day" };
   var AMP = { intro: 1, strophe1: 1.2, refrain1: 3, blaeser: 2, strophe2: 6, rufe: 9, refrain2: 7, bridge: 0.8, aufbau: 2.5, finale: 3.5, outro: 2 };
@@ -432,7 +435,7 @@
           instrument(R, ["trumpet", "sax", "trombone"][bi], Math.round(bxb), Math.round(byb));
         }
         // Sinus-Scroller
-        var msg = "AHOY!  THE MIAUS ARE BACK ON THE SEVEN SEAS ...  GREETINGS TO ALL CATS WITH A HORN ...  NO DOGS ON BOARD!  ", sx0 = LW - T * 95;
+        var msg = SCROLLER, sx0 = LW - T * 95;
         for (i = 0; i < msg.length; i++) {
           var gx = sx0 + i * 12; if (gx < -12 || gx > LW) continue;
           text(msg[i], gx, 0, function (r) { return FIRE[r * 2]; }, 2, "#000", function (gx2) { return 136 + Math.round(Math.sin(gx2 * 0.035 + t * 4) * 12); });
@@ -557,7 +560,7 @@
           st.slope = shipAt(t, 30 - arrive * 10, base, A, sc, { sails: st.sails, billow: 1, cats: crew(t, a, "play"), captain: { bob: 0 }, windows: true });
           waveLayer(base + 4, A, t, sc, 2, SEAS.day.front, SEAS.day.crest);
           // Abspann
-          var CRED = ["THE MIAUS", "CUT THE ROPE", "", "MUSIC", "GOOGLE LYRIA 3.5", "", "LYRICS + CODE", "CLAUDE", "", "ALL HANDS ON DECK", "", "NO DOGS WERE HARMED", "", "GREETINGS TO ALL CATS", "ON THE SEVEN SEAS"];
+
           var cy0 = 100 - (T - 1) * 13;
           CRED.forEach(function (line, li) { var yy3 = Math.round(cy0 + li * 11); if (line && yy3 > -8 && yy3 < 100) textC(line, yy3, li < 2 ? function (r) { return CHROME[r * 3]; } : "#fff", 1, "#013"); });
           // harte Schläge zum Schluss: Standbild-Blitz
@@ -640,7 +643,7 @@
 
   window.anker = {
     renderAt: renderAt, get dry() { return dry; }, set dry(v) { dry = !!v; }, get state() { return current; }, get frames() { return frames; }, get running() { return running; },
-    get lores() { return lo; }, glyphs: GLYPHS, sprites: SPR,
+    get lores() { return lo; }, glyphs: GLYPHS, credits: CRED, scroller: SCROLLER, sprites: SPR,
     setTime: function (t) { withSound = false; if (M.playing) M.stop(); offset = clock - t; }, duration: function () { return M.DURATION; }
   };
 })();

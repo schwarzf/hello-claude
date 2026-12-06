@@ -1534,6 +1534,7 @@
         an.dry = false;
         assert(light >= 4 && fish > 0 && fw > 0, "Blitze, Fische und Feuerwerk: " + [light, fish, fw]);
         an.renderAt(A.sectionStart("outro") + 5); assert(an.state.credits, "Abspann");
+        an.credits.concat([an.scroller, "A MIAUS PRODUCTION ON THE SEVEN SEAS"]).forEach(function (l) { assert(!/LYRIA|GOOGLE|GEMINI|CLAUDE|ANTHROPIC|KI\b|\bAI\b/i.test(l), "keine Technik- oder Herstellernamen im Video: " + l); });
         an.renderAt(A.DURATION - 1); assert(an.state.guru, "Guru Meditation am Schluss");
       });
     }],
