@@ -23,6 +23,7 @@ module.exports = {
   synaesthesie:  { page: "synaesthesie.html", canvas: "demo", size: [1280, 720], teile: 6, dur: "SynaesthesieMusik.DURATION", frame: "synaesthesie.renderAt(t)", audio: "SynaesthesieMusik.render(DUR, 44100, 0)" },
   kernschmelze:  { page: "kernschmelze.html", canvas: "demo", size: [1280, 720], teile: 6, dur: "KernschmelzeMusik.DURATION", frame: "kernschmelze.renderAt(t)", audio: "KernschmelzeMusik.render(DUR, 44100, 0)" },
   fraktalsturm:  { page: "fraktalsturm.html", canvas: "demo", size: [1280, 720], teile: 6, dur: "FraktalsturmMusik.DURATION", frame: "fraktalsturm.renderAt(t)", audio: "FraktalsturmMusik.render(DUR, 44100, 0)" },
+  anker:         { page: "anker.html", canvas: "demo", size: [1280, 720], teile: 2, dur: "AnkerMusik.DURATION", frame: "anker.renderAt(t)", audio: "AnkerMusik.render(DUR, 44100, 0)" },
   orbit:         { page: "orbit.html", canvas: "demo", size: [1280, 720], teile: 6, dur: "OrbitMusik.DURATION", frame: "orbit.renderAt(t)", audio: "OrbitMusik.render(DUR, 44100, 0)" },
   morgenlicht:   { page: "morgenlicht.html", canvas: "demo", size: [1280, 720], dur: "MorgenlichtMusik.DURATION", frame: "morgenlicht.renderAt(t)", audio: "MorgenlichtMusik.render(DUR, 44100, 0)" },
   regenkatze:    { page: "regenkatze.html", canvas: "demo", dur: "RegenkatzeMusik.DURATION + 1", frame: "regenkatze.renderAt(t)", audio: "RegenkatzeMusik.render(DUR, 44100, 0)" },

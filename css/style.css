@@ -219,6 +219,9 @@ a.promo-demo:hover, a.promo-demo:focus-visible { background: #262b5e; }
 a.promo-demo .promo-text strong { color: #ff9b3a; }
 a.promo-demo img { image-rendering: pixelated; border: 2px solid var(--ink); border-radius: 6px; }
 a.promo-katzendemo { background: #0b0630; }
+a.promo-anker { background: #001133 linear-gradient(180deg, #001133 0%, #0055aa 70%, #ff8800 100%); border: 2px solid #ffaa00; }
+a.promo-anker .promo-text strong { color: #ffaa00; font-family: "Press Start 2P", monospace; font-weight: 400; text-shadow: 2px 2px 0 #000; }
+a.promo-anker .promo-text span { color: #dde6ff; }
 a.promo-orbit { background: #000000 linear-gradient(100deg, #000000 55%, #2a2016 100%); border: 1px solid #2a2a33; }
 a.promo-orbit .promo-text strong { color: #ffffff; font-family: "Syncopate", "IBM Plex Mono", sans-serif; letter-spacing: 0.4em; font-weight: 700; }
 a.promo-orbit .promo-text span { color: #c9ccd6; }

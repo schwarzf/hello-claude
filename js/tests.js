@@ -822,6 +822,24 @@
       assert(epi.indexOf(6) >= 0 && epi.indexOf(5) < 0, "Epilog in D-Dur (fis statt f)");
       assert(K.song.sfx.some(function (e) { return e.type === "miau" && e.t >= startOf("enthuellung"); }), "die Täterin miaut");
     }],
+    ["ANKER: Lyria-Song „Cut the Rope“ mit Analyse – Tempo, Abschnitte, Liedzeilen, leise Bridge, Ton", function () {
+      var A = AnkerMusik;
+      assert(A.BPM >= 100 && A.BPM <= 120, "Skacore im halben Tempo: " + A.BPM);
+      assertEqual(A.SECTIONS.map(function (s) { return s.name; }), ["intro", "strophe1", "refrain1", "blaeser", "strophe2", "rufe", "refrain2", "bridge", "aufbau", "finale", "outro"]);
+      assert(A.DURATION > 160 && A.DURATION < 180, "knapp 3 Minuten: " + A.DURATION);
+      assert(Math.abs(A.sectionStart("refrain1") - 28.3) < 0.5 && Math.abs(A.sectionStart("finale") - 125.3) < 0.5, "Refrain und Finale an der richtigen Stelle");
+      assertEqual(A.LYRICS.length, 19, "alle gesungenen Zeilen");
+      A.LYRICS.forEach(function (l, i) { assert(l[1] > l[0] && (i === 0 || l[0] >= A.LYRICS[i - 1][1]), "Zeilen nacheinander: " + l[2]); });
+      assertEqual(A.at(29).lyric.text, "Cut the rope! Let the ocean have its way!");
+      assert(A.at(50).lyric === null, "Bläser-Zwischenspiel ohne Gesang");
+      assert(A.at(30).drop && A.at(66).hard && !A.at(100).hard, "Refrain laut, Bridge ruhig");
+      var e0 = 0, e1 = 0; for (var t = 0; t < 20; t += 0.5) { e0 += A.at(A.sectionStart("bridge") + 4 + t).energy; e1 += A.at(A.sectionStart("refrain2") + t).energy; }
+      assert(e1 > e0 * 1.5, "die Bridge ist leise: " + (e0 / 40).toFixed(2) + " / " + (e1 / 40).toFixed(2));
+      return A.render(1.6, 22050, A.sectionStart("finale") + 4).then(function (buf) {
+        var d = buf.getChannelData(0), s = 0; for (var i = 0; i < d.length; i++) s += d[i] * d[i];
+        assert(Math.sqrt(s / d.length) > 0.08, "Finale laut: " + Math.sqrt(s / d.length).toFixed(3));
+      });
+    }],
     ["ORBIT: Lyria-Track kippt nach knapp einer Minute – Abschnitte, ruhiger Anfang, Kicks im Drop, Ton", function () {
       var O = OrbitMusik;
       assert(O.BPM >= 145 && O.BPM <= 156, "Hardstyle-Tempo: " + O.BPM);
@@ -1112,10 +1130,11 @@
         assert(w.document.querySelector('a[href="kernschmelze.html"]'), "Link zu KERNSCHMELZE fehlt");
         assert(w.document.querySelector('a[href="fraktalsturm.html"]'), "Link zu FRAKTALSTURM fehlt");
         assert(w.document.querySelector('a[href="orbit.html"]'), "Link zu ORBIT fehlt");
+        assert(w.document.querySelector('a[href="anker.html"]'), "Link zu ANKER fehlt");
       });
     }],
     ["Jede Demo mit festem Ablauf verlinkt ihr Video im Release", function () {
-      var pages = ["demo", "katzendemo", "katzenfrieden", "zweikatzen", "andi", "neon", "singularity", "habanera", "rave", "roadtrip", "drachen", "morgenlicht", "regenkatze", "miauai", "jaeger", "herpes", "overdrive", "lichtjahre", "synaesthesie", "kernschmelze", "fraktalsturm", "orbit"];
+      var pages = ["demo", "katzendemo", "katzenfrieden", "zweikatzen", "andi", "neon", "singularity", "habanera", "rave", "roadtrip", "drachen", "morgenlicht", "regenkatze", "miauai", "jaeger", "herpes", "overdrive", "lichtjahre", "synaesthesie", "kernschmelze", "fraktalsturm", "orbit", "anker"];
       return Promise.all(pages.map(function (p) {
         return fetch(p + ".html").then(function (r) { return r.text(); }).then(function (html) {
           assert(html.indexOf('href="https://github.com/schwarzf/hello-claude/releases/download/videos/' + p + '.mp4"') >= 0, p + ".html verlinkt sein Video nicht");
@@ -1473,6 +1492,51 @@
         });
       });
     }],
+    ["ANKER: Amiga-Pixel in 12 Bit, Tau gekappt, Segel, Sturm mit Blitzen, Krake unter Beschuss, Liedzeilen, Guru Meditation", function () {
+      return loadApp("anker.html").then(function (w) {
+        var doc = w.document, an = w.anker, A = w.AnkerMusik;
+        assert(doc.getElementById("start").textContent.indexOf("Blitze") >= 0, "Warnhinweis");
+        doc.getElementById("play-silent").click();
+        assert(doc.getElementById("start").hidden && an.running, "Demo läuft");
+        var names = ["intro", "strophe1", "refrain1", "blaeser", "strophe2", "rufe", "refrain2", "bridge", "aufbau", "finale", "outro"];
+        assertEqual(names.map(function (n) { an.renderAt(A.sectionStart(n) + 2); return an.state.scene; }), [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10], "alle Szenen");
+        // echte Amiga-Pixel: 4×4-Blöcke, nur Farben aus der 4096er-Palette
+        an.renderAt(A.sectionStart("refrain2") + 6);
+        var big = doc.getElementById("demo").getContext("2d").getImageData(0, 0, 1280, 720).data;
+        for (var by = 0; by < 180; by += 7) for (var bx = 0; bx < 320; bx += 11) {
+          var o = ((by * 4) * 1280 + bx * 4) * 4, o2 = ((by * 4 + 2) * 1280 + bx * 4 + 3) * 4;
+          assert(big[o] === big[o2] && big[o + 1] === big[o2 + 1] && big[o + 2] === big[o2 + 2], "Pixelblock " + bx + "/" + by);
+        }
+        [5, 20, 50, 80, 105, 132, 150].forEach(function (t) {
+          an.renderAt(t); var d = an.lores.getContext("2d").getImageData(0, 0, 320, 180).data;
+          for (var i = 0; i < d.length; i += 4 * 13) assert(d[i] % 17 === 0 && d[i + 1] % 17 === 0 && d[i + 2] % 17 === 0, "nur 12-Bit-Farben bei " + t + " s");
+        });
+        Object.keys(an.glyphs).forEach(function (k) { assertEqual(an.glyphs[k].length, 35, "Glyphe " + k + " ist 5×7"); });
+        var cut = A.sectionStart("refrain1");
+        an.renderAt(cut - 0.5); assert(!an.state.cut && an.state.sails === 0, "im Hafen: Tau fest, Segel eingeholt");
+        an.renderAt(cut + 3); assert(an.state.cut && an.state.sails === 1, "Tau gekappt, Segel voll");
+        an.renderAt(A.sectionStart("bridge") + 8); assert(an.state.sails === 0, "in der Flaute eingeholt");
+        an.renderAt(A.sectionStart("finale") + 1); assert(an.state.sails > 0.95, "„Raise the sails!“");
+        an.renderAt(A.sectionStart("refrain2") + 8); assert(an.state.kraken === 1, "der Krake ist da");
+        var k = A.KICKS.filter(function (x) { return x > A.sectionStart("refrain2") + 4; })[0];
+        an.renderAt(k + 0.2); assert(an.state.shots > 0, "die Kanonen feuern auf der Kick");
+        an.renderAt(A.LYRICS[4][0] + 1); assertEqual(an.state.lyric, A.LYRICS[4][2], "Liedzeile eingeblendet");
+        an.dry = true;   // nur Zustand prüfen, nicht zeichnen
+        var fish = 0, fw = 0, light = 0;
+        for (var t = 0; t < A.DURATION; t += 0.25) {
+          an.renderAt(t); var st = an.state;
+          if (st.kraken > 0) assert(st.section === "rufe" || st.section === "refrain2", "Krake nur im Sturm: " + t);
+          if (st.flash === 1) assert(st.section === "rufe" || st.section === "outro", "Blitz nur im Sturm und beim Schluss: " + t);
+          if (st.section === "rufe" && st.flash === 1) light++;
+          if (st.section === "blaeser") assertEqual(st.lyric, "", "Bläser ohne Text");
+          fish += st.fish; fw += st.fireworks;
+        }
+        an.dry = false;
+        assert(light >= 4 && fish > 0 && fw > 0, "Blitze, Fische und Feuerwerk: " + [light, fish, fw]);
+        an.renderAt(A.sectionStart("outro") + 5); assert(an.state.credits, "Abspann");
+        an.renderAt(A.DURATION - 1); assert(an.state.guru, "Guru Meditation am Schluss");
+      });
+    }],
     ["ORBIT: minimalistische Linien, Begleiter tickt mit, Tesserakt beschleunigt, Bernstein erst im Finale, dezente Texte", function () {
       return loadApp("orbit.html").then(function (w) {
         var doc = w.document, ob = w.orbit, O = w.OrbitMusik;
@@ -1775,8 +1839,9 @@
     });
     // UI-Tests ohne eigenes loadApp bauen auf der Taskliste ihrer Vorgänger auf → bleiben zusammen im ersten Paket
     var uiAll = uiTests.filter(chosen), own = function (t) { return String(t[1]).indexOf("loadApp(") >= 0; };
-    var music = share(musicTests.filter(chosen), 0);
-    var ui = (first ? uiAll.filter(function (t) { return !own(t); }) : []).concat(share(uiAll.filter(own), music.length ? 1 : 0));
+    var musicAll = musicTests.filter(chosen), music = share(musicAll, 0);
+    // Versatz aus der Gesamtzahl, nicht aus dem eigenen Teil – sonst landet bei --nur ein Test in keinem Teil
+    var ui = (first ? uiAll.filter(function (t) { return !own(t); }) : []).concat(share(uiAll.filter(own), musicAll.length));
     ui.sort(function (x, y) { return uiAll.indexOf(x) - uiAll.indexOf(y); });
     function sequence(list, listEl, arg) {
       return list.reduce(function (p, t) {

@@ -174,6 +174,37 @@ Musik (`js/geschichte-musik.js`): eigene Komposition mit eigenem Tempo und
 eigener Stimmung pro Szene – leicht (96 BPM), spannend (120 BPM), ruhig mit
 Spieluhr, zögerlich mit Tür-Knarren, romantisch mit Harfe und Streichern.
 
+## ANKER 🏴‍☠️
+
+`anker.html` (von der Taskliste verlinkt, auch als Video im Release
+„videos“) ist eine knapp 3 Minuten lange Demo im Stil des Amiga: Katzen als
+Piraten auf großer Fahrt. Gezeichnet wird in echten 320×180 Pixeln, nur mit
+Farben aus der 4096er-Palette des Amiga (12 Bit), mit eigener 5×7-Bitmap-Schrift;
+jedes Pixel wird scharf auf 4×4 vergrößert, dazu feine Bildröhren-Zeilen. Das
+Schiff schaukelt, indem seine Spalten gegeneinander verschoben werden – so
+bleibt jedes Pixel scharf.
+
+Die Musik (`audio/anker.mp3`) ist „Cut the Rope“ der erfundenen Band The Miaus,
+erzeugt von Googles Musik-KI **Lyria 3.5**: schneller Skacore mit Bläsersatz
+und rauer Frauenstimme, der Text ist von Claude. Die Analyse (Schläge, Kicks,
+Melodie) steckt in `js/anker-musik.js`; die Zeiten der Liedzeilen hat ein
+Gemini-Modell beim Anhören bestimmt. Die Zeilen erscheinen unten wie Untertitel.
+
+Die Szenen (`js/anker.js`):
+
+1. **Titel** – Sternenfeld, Copper-Balken, wehende Piratenflagge, Chrom-Logo
+2. **Hafen** – Nacht, Leuchtturm mit gerastertem Lichtkegel, der Wärter schläft
+3. **Leinen los** – „Cut the Rope!“: der Kapitän kappt das Tau, die Segel gehen auf
+4. **Bläser** – klassischer Demo-Screen: Schachbrett-Meer, Katzen-Bobs mit
+   Trompete, Saxophon und Posaune, Sinus-Scroller mit Grüßen
+5. **Abendrot** – hohe Wellen, Möwen, Fische springen zu den Melodietönen
+6. **Sturm** – Regen, Blitze auf jeder Kick, die ersten Fangarme
+7. **Krake** – der Krake taucht auf, die Kanonen feuern im Takt
+8. **Flaute** – stille Nacht, Mondspiegelung, eine Katze mit Laterne im Ausguck
+9. **Segel hoch** – „Raise the sails!“, Copper-Balken steigen, es dämmert
+10. **Sonnenaufgang** – Retro-Sonne, Feuerwerk, Goldmünzen, die Crew tanzt
+11. **Schatzinsel** – Ankunft, Abspann, „THE END“ und eine Guru Meditation
+
 ## ORBIT 🪐
 
 `orbit.html` (von der Taskliste verlinkt, auch als Video im Release
@@ -715,6 +746,7 @@ python3 -m http.server 8000
 - **Unit-Tests** für SYNÄSTHESIE (`js/synaesthesie-musik.js`): Tempo, Abschnitte, Kicks in den Drops, Melodietöne, Ton; der UI-Test prüft alle Szenen, Farbtropfen zur Melodie, Gestaltwechsel der Superformen, das Kaleidoskop auf der Kick, viele Farbtöne und dass außer dem Logo kein Text erscheint
 - **Unit-Tests** für KERNSCHMELZE (`js/kernschmelze-musik.js`): Hardcore-Tempo, neun Abschnitte, Kicks auf fast jedem Schlag in den Drops, Melodietöne, Ton; der UI-Test prüft alle Szenen, den überhitzenden Kern, Blitze zur Melodie, Glitch, Kaleidoskop, dass Blitze nur am Drop-Einsatz und die Farbumkehr höchstens alle zwei Takte kommt, und dass nur das Logo als Text erscheint
 - **Unit-Tests** für FRAKTALSTURM (`js/fraktalsturm-musik.js`): Hardstyle-Tempo, acht Abschnitte, Kicks in den Drops, Melodietöne, Ton; der UI-Test prüft alle Szenen, die Tauchfahrt hinein und wieder heraus, die Julia-Menge zur Melodie, den pumpenden Mandelbulb, die Sierpinski-Faltung auf der Kick, den Kopierer-Look und dass nur das Logo als Text erscheint
+- **Unit-Tests** für ANKER (`js/anker-musik.js`): Tempo, Abschnitte, Liedzeilen in Reihenfolge, leise Bridge, Ton; der UI-Test prüft alle Szenen, echte 4×4-Pixelblöcke, nur 12-Bit-Farben, die 5×7-Schrift, das gekappte Tau, eingeholte und gesetzte Segel, Blitze nur im Sturm, den Kraken nur im Sturm, Kanonen auf der Kick, Fische, Feuerwerk, Liedzeilen, Abspann und Guru Meditation
 - **Unit-Tests** für ORBIT (`js/orbit-musik.js`): Abschnitte, Stilwechsel nach gut einer Minute, leiser Anfang und lauter Drop, Kicks, Ton; der UI-Test prüft alle Szenen, den mit dem Schlag tickenden Begleiter, Mandelbrot dann Sierpinski, die Umlaufbahnen, den beschleunigenden Tesserakt, Bernstein nur im Finale, die schwarze Stille vor dem Drop und die englischen Texte
 - **Unit-Tests** für LICHTJAHRE (`js/lichtjahre-musik.js`): Tempo, Abschnitte, Kicks nur in den Drops, Melodietöne, Ton des Lyria-Tracks; der UI-Test prüft alle Szenen, Laternen und Glühwürmchen zur Melodie, den Feuervogel, Helligkeit von Nacht und Höhepunkt und dass außer dem Logo kein Text erscheint
 - **Unit-Tests** für OVERDRIVE (`js/overdrive-musik.js`): Tempo, Abschnitte, Schläge, Kicks in den Drops, Break ohne Kick, Spektrum, Ton des Lyria-Tracks; der UI-Test prüft Warnhinweis, alle Szenen, dass außer dem Logo kein Text erscheint, und den dunklen Neon-Look
@@ -775,6 +807,7 @@ CSS oder JS die Nummer in allen HTML-Dateien erhöhen.
 | `synaesthesie.html` | Psychedelische Demo SYNÄSTHESIE (`js/synaesthesie.js`, `js/synaesthesie-musik.js`, `css/synaesthesie.css`, `audio/synaesthesie.mp3`) |
 | `kernschmelze.html` | Industrial-Hardcore-Demo KERNSCHMELZE (`js/kernschmelze.js`, `js/kernschmelze-musik.js`, `css/kernschmelze.css`, `audio/kernschmelze.mp3`) |
 | `fraktalsturm.html` | Fraktal-Demo FRAKTALSTURM (`js/fraktalsturm.js`, `js/fraktalsturm-musik.js`, `css/fraktalsturm.css`, `audio/fraktalsturm.mp3`) |
+| `anker.html` | Amiga-Demo ANKER mit Piratenkatzen (`js/anker.js`, `js/anker-musik.js`, `css/anker.css`, `audio/anker.mp3`) |
 | `orbit.html` | Minimalistische Demo ORBIT (`js/orbit.js`, `js/orbit-musik.js`, `css/orbit.css`, `audio/orbit.mp3`) |
 | `lichtjahre.html` | WebGL-Demo LICHTJAHRE (`js/lichtjahre.js`, `js/lichtjahre-musik.js`, `css/lichtjahre.css`, `audio/lichtjahre.mp3`) |
 | `overdrive.html` | Hardstyle-Demo OVERDRIVE (`js/overdrive.js`, `js/overdrive-musik.js`, `css/overdrive.css`, `audio/overdrive.mp3`) |

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ANKER – Piratenkatzen im Amiga-Stil</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap">
+  <link rel="stylesheet" href="css/demo.css?v=20261206213635">
+  <link rel="stylesheet" href="css/anker.css?v=20261206213635">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>ANKER</h1>
+      <p>Katzen als Piraten auf großer Fahrt – als Demo im Stil des Amiga: echte 320×180 Pixel, Farben aus der 4096er-Palette, Copper-Balken, Sinus-Scroller, Bobs und Schachbrett-Meer. Die Crew kappt das Tau, segelt durch Abendrot und Sturm, kämpft gegen einen Kraken und findet bei Sonnenaufgang die Schatzinsel. Musik: „Cut the Rope“ der erfundenen Band The Miaus, Skacore mit Bläsern, erzeugt von Googles Musik-KI Lyria. Knapp 3 Minuten. · <a href="https://github.com/schwarzf/hello-claude/releases/download/videos/anker.mp4">🎬 Als Video ansehen</a> · <a href="index.html">Zu den Dino-Tasks</a></p>
+    </header>
+
+    <div class="screen" id="screen">
+      <canvas id="demo" width="1280" height="720"></canvas>
+      <div class="start" id="start">
+        <p class="logo">ANKER</p>
+        <button type="button" id="play">▶ STARTEN</button>
+        <button type="button" id="play-silent" class="secondary">OHNE TON</button>
+        <p class="hint">⚠️ Achtung: laute Musik mit rauem Gesang und Schreien, im Sturm helle Blitze. Lautstärke vorher herunterdrehen.</p>
+      </div>
+    </div>
+
+    <div class="bar">
+      <button type="button" id="btn-full">⛶ VOLLBILD</button>
+      <span id="part" aria-live="polite"></span>
+    </div>
+  </main>
+
+  <script src="js/musik.js?v=20261206213635"></script>
+  <script src="js/anker-musik.js?v=20261206213635"></script>
+  <script src="js/anker.js?v=20261206213635"></script>
+</body>
+</html>
