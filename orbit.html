@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ORBIT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Syncopate:wght@400;700&display=swap">
+  <link rel="stylesheet" href="css/demo.css?v=20261206194242">
+  <link rel="stylesheet" href="css/orbit.css?v=20261206194242">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>ORBIT</h1>
+      <p>Feine Linien im Schwarz: ein Lichtpunkt auf seiner Umlaufbahn, ein Gitter, das sich um eine Masse krümmt, ein Schwarzes Loch, die Konturen der Mandelbrot-Menge, ein endloses Sierpinski-Dreieck, ein Tesserakt und eine Julia-Menge. Die Musik von Googles Musik-KI Lyria beginnt als stille Weltraum-Orgel und kippt nach knapp einer Minute in Hardstyle mit Punk-Gitarren. 3 Minuten. · <a href="https://github.com/schwarzf/hello-claude/releases/download/videos/orbit.mp4">🎬 Als Video ansehen</a> · <a href="index.html">Zu den Dino-Tasks</a></p>
+    </header>
+
+    <div class="screen" id="screen">
+      <canvas id="demo" width="1280" height="720"></canvas>
+      <div class="fail" id="fail" hidden><strong>Keine Grafik möglich</strong><span></span></div>
+      <div class="start" id="start">
+        <p class="logo">ORBIT</p>
+        <button type="button" id="play">▶ STARTEN</button>
+        <button type="button" id="play-silent" class="secondary">OHNE TON</button>
+        <p class="hint">⚠️ Achtung: nach einer ruhigen Minute plötzlich sehr laute Bässe und Lichtwechsel. Lautstärke vorher herunterdrehen.</p>
+      </div>
+    </div>
+
+    <div class="bar">
+      <button type="button" id="btn-full">⛶ VOLLBILD</button>
+      <span id="part" aria-live="polite"></span>
+    </div>
+  </main>
+
+  <script src="js/musik.js?v=20261206194242"></script>
+  <script src="js/orbit-musik.js?v=20261206194242"></script>
+  <script src="js/orbit.js?v=20261206194242"></script>
+</body>
+</html>

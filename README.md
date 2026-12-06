@@ -174,6 +174,35 @@ Musik (`js/geschichte-musik.js`): eigene Komposition mit eigenem Tempo und
 eigener Stimmung pro Szene – leicht (96 BPM), spannend (120 BPM), ruhig mit
 Spieluhr, zögerlich mit Tür-Knarren, romantisch mit Harfe und Streichern.
 
+## ORBIT 🪐
+
+`orbit.html` (von der Taskliste verlinkt, auch als Video im Release
+„videos“) ist eine knapp 3 Minuten lange, bewusst minimalistische Demo:
+feine weiße Linien im Schwarz, erst im Finale eine einzige Akzentfarbe
+(Bernstein). Die Musik (`audio/orbit.mp3`) von Googles Musik-KI **Lyria 3.5**
+beginnt als stille, filmische Weltraum-Stimmung mit Orgel und leisem Ticken
+und kippt nach gut einer Minute in euphorischen Hardstyle mit 150 BPM,
+Punk-Gitarren und schnellen Drums – am Ende bleibt die Orgel allein. Die
+Analyse steckt in `js/orbit-musik.js`.
+
+Die Szenen (`js/orbit.js`):
+
+1. **Orbit** – ein Lichtpunkt und eine Umlaufbahn; jeder Schlag schiebt den
+   Begleiter einen Schritt weiter wie einen Sekundenzeiger
+2. **Gravitation** – ein feines Gitter krümmt sich um eine wachsende Masse
+3. **Horizont** – ein Schwarzes Loch als Linienzeichnung; vor dem Drop wird
+   es in der Stille schwarz
+4. **Fraktal** – die Konturen der Mandelbrot-Menge, dann ein endloser Zoom in
+   ein Sierpinski-Dreieck
+5. **Umlaufbahnen** – im Break kommen Bahnen dazu, die Planeten kreisen nach Kepler
+6. **Tesserakt** – ein 4D-Würfel als Drahtmodell, der sich immer schneller dreht
+7. **Julia** – Konturlinien einer Julia-Menge in Silber und Bernstein
+8. **Orbit** – zurück zum einzelnen Lichtpunkt
+
+Texte wie bei SINGULARITY: wenige englische Wörter, klein, weiß, weit
+gesperrt, mit langsamer Blende (ORBIT, GRAVITY, EVENT HORIZON, TIME,
+ESCAPE VELOCITY, RECURSION, DRIFT, DIMENSION, RETURN).
+
 ## FRAKTALSTURM 🌀
 
 `fraktalsturm.html` (von der Taskliste verlinkt, auch als Video im Release
@@ -686,6 +715,7 @@ python3 -m http.server 8000
 - **Unit-Tests** für SYNÄSTHESIE (`js/synaesthesie-musik.js`): Tempo, Abschnitte, Kicks in den Drops, Melodietöne, Ton; der UI-Test prüft alle Szenen, Farbtropfen zur Melodie, Gestaltwechsel der Superformen, das Kaleidoskop auf der Kick, viele Farbtöne und dass außer dem Logo kein Text erscheint
 - **Unit-Tests** für KERNSCHMELZE (`js/kernschmelze-musik.js`): Hardcore-Tempo, neun Abschnitte, Kicks auf fast jedem Schlag in den Drops, Melodietöne, Ton; der UI-Test prüft alle Szenen, den überhitzenden Kern, Blitze zur Melodie, Glitch, Kaleidoskop, dass Blitze nur am Drop-Einsatz und die Farbumkehr höchstens alle zwei Takte kommt, und dass nur das Logo als Text erscheint
 - **Unit-Tests** für FRAKTALSTURM (`js/fraktalsturm-musik.js`): Hardstyle-Tempo, acht Abschnitte, Kicks in den Drops, Melodietöne, Ton; der UI-Test prüft alle Szenen, die Tauchfahrt hinein und wieder heraus, die Julia-Menge zur Melodie, den pumpenden Mandelbulb, die Sierpinski-Faltung auf der Kick, den Kopierer-Look und dass nur das Logo als Text erscheint
+- **Unit-Tests** für ORBIT (`js/orbit-musik.js`): Abschnitte, Stilwechsel nach gut einer Minute, leiser Anfang und lauter Drop, Kicks, Ton; der UI-Test prüft alle Szenen, den mit dem Schlag tickenden Begleiter, Mandelbrot dann Sierpinski, die Umlaufbahnen, den beschleunigenden Tesserakt, Bernstein nur im Finale, die schwarze Stille vor dem Drop und die englischen Texte
 - **Unit-Tests** für LICHTJAHRE (`js/lichtjahre-musik.js`): Tempo, Abschnitte, Kicks nur in den Drops, Melodietöne, Ton des Lyria-Tracks; der UI-Test prüft alle Szenen, Laternen und Glühwürmchen zur Melodie, den Feuervogel, Helligkeit von Nacht und Höhepunkt und dass außer dem Logo kein Text erscheint
 - **Unit-Tests** für OVERDRIVE (`js/overdrive-musik.js`): Tempo, Abschnitte, Schläge, Kicks in den Drops, Break ohne Kick, Spektrum, Ton des Lyria-Tracks; der UI-Test prüft Warnhinweis, alle Szenen, dass außer dem Logo kein Text erscheint, und den dunklen Neon-Look
 - **Unit-Tests** für „Herpes – einfach erklärt“ (`js/herpes-musik.js`): zehn Kapitel, Pausen im Fazit, keine Überlappung, Ducking, Pegel; der UI-Test prüft die vierzehn Bilder, alle Einstellungen, den Aufbau in gesprochener Reihenfolge, die Untertitel, den roten Virus-Punkt und die Autorin auf dem Titel
@@ -731,6 +761,7 @@ CSS oder JS die Nummer in allen HTML-Dateien erhöhen.
 | `synaesthesie.html` | Psychedelische Demo SYNÄSTHESIE (`js/synaesthesie.js`, `js/synaesthesie-musik.js`, `css/synaesthesie.css`, `audio/synaesthesie.mp3`) |
 | `kernschmelze.html` | Industrial-Hardcore-Demo KERNSCHMELZE (`js/kernschmelze.js`, `js/kernschmelze-musik.js`, `css/kernschmelze.css`, `audio/kernschmelze.mp3`) |
 | `fraktalsturm.html` | Fraktal-Demo FRAKTALSTURM (`js/fraktalsturm.js`, `js/fraktalsturm-musik.js`, `css/fraktalsturm.css`, `audio/fraktalsturm.mp3`) |
+| `orbit.html` | Minimalistische Demo ORBIT (`js/orbit.js`, `js/orbit-musik.js`, `css/orbit.css`, `audio/orbit.mp3`) |
 | `lichtjahre.html` | WebGL-Demo LICHTJAHRE (`js/lichtjahre.js`, `js/lichtjahre-musik.js`, `css/lichtjahre.css`, `audio/lichtjahre.mp3`) |
 | `overdrive.html` | Hardstyle-Demo OVERDRIVE (`js/overdrive.js`, `js/overdrive-musik.js`, `css/overdrive.css`, `audio/overdrive.mp3`) |
 | `herpes.html` | Erklärvideo „Herpes – einfach erklärt“ (`js/herpes.js`, `js/herpes-musik.js`, `css/herpes.css`, `img/herpes/`, `audio/herpes-sprecher.mp3`) |

@@ -822,6 +822,22 @@
       assert(epi.indexOf(6) >= 0 && epi.indexOf(5) < 0, "Epilog in D-Dur (fis statt f)");
       assert(K.song.sfx.some(function (e) { return e.type === "miau" && e.t >= startOf("enthuellung"); }), "die Täterin miaut");
     }],
+    ["ORBIT: Lyria-Track kippt nach knapp einer Minute – Abschnitte, ruhiger Anfang, Kicks im Drop, Ton", function () {
+      var O = OrbitMusik;
+      assert(O.BPM >= 145 && O.BPM <= 156, "Hardstyle-Tempo: " + O.BPM);
+      assertEqual(O.SECTIONS.map(function (s) { return s.name; }), ["intro", "gravitation", "horizont", "drop1", "break", "aufbau", "finale", "outro"]);
+      assert(O.DURATION > 165 && O.DURATION < 200, "knapp 3 Minuten: " + O.DURATION);
+      assert(O.sectionStart("drop1") > 50 && O.sectionStart("drop1") < 70, "Stil kippt nach gut einer Minute: " + O.sectionStart("drop1"));
+      function inSec(arr, n) { var s = O.SECTIONS.filter(function (x) { return x.name === n; })[0]; return arr.filter(function (k) { return k >= s.start && k < s.end; }).length; }
+      assert(inSec(O.KICKS, "drop1") >= 60 && inSec(O.KICKS, "finale") >= 35, "Kicks im Drop und Finale");
+      assert(!O.at(10).hard && O.at(O.sectionStart("drop1") + 1).drop && !O.at(O.sectionStart("outro") + 1).hard, "nur der Mittelteil ist hart");
+      var e0 = 0, e1 = 0; for (var t = 2; t < 22; t += 0.5) e0 += O.at(t).energy; for (t = O.sectionStart("drop1") + 2; t < O.sectionStart("drop1") + 22; t += 0.5) e1 += O.at(t).energy;
+      assert(e1 > e0 * 2, "der Anfang ist leise, der Drop laut: " + (e0 / 40).toFixed(2) + " / " + (e1 / 40).toFixed(2));
+      return O.render(1.6, 22050, O.sectionStart("finale") + 6).then(function (buf) {
+        var d = buf.getChannelData(0), peak = 0, s = 0; for (var i = 0; i < d.length; i++) { peak = Math.max(peak, Math.abs(d[i])); s += d[i] * d[i]; }
+        assert(Math.sqrt(s / d.length) > 0.1 && peak <= 1.1, "Finale laut: " + Math.sqrt(s / d.length).toFixed(3) + " / " + peak.toFixed(2));
+      });
+    }],
     ["FRAKTALSTURM: Hardstyle-Punk-Track von Lyria mit Analyse – Tempo, Abschnitte, Kicks, Melodietöne, Ton", function () {
       var F = FraktalsturmMusik;
       assert(F.BPM >= 145 && F.BPM <= 160, "Hardstyle-Tempo: " + F.BPM);
@@ -1095,10 +1111,11 @@
         assert(w.document.querySelector('a[href="synaesthesie.html"]'), "Link zu SYNÄSTHESIE fehlt");
         assert(w.document.querySelector('a[href="kernschmelze.html"]'), "Link zu KERNSCHMELZE fehlt");
         assert(w.document.querySelector('a[href="fraktalsturm.html"]'), "Link zu FRAKTALSTURM fehlt");
+        assert(w.document.querySelector('a[href="orbit.html"]'), "Link zu ORBIT fehlt");
       });
     }],
     ["Jede Demo mit festem Ablauf verlinkt ihr Video im Release", function () {
-      var pages = ["demo", "katzendemo", "katzenfrieden", "zweikatzen", "andi", "neon", "singularity", "habanera", "rave", "roadtrip", "drachen", "morgenlicht", "regenkatze", "miauai", "jaeger", "herpes", "overdrive", "lichtjahre", "synaesthesie", "kernschmelze", "fraktalsturm"];
+      var pages = ["demo", "katzendemo", "katzenfrieden", "zweikatzen", "andi", "neon", "singularity", "habanera", "rave", "roadtrip", "drachen", "morgenlicht", "regenkatze", "miauai", "jaeger", "herpes", "overdrive", "lichtjahre", "synaesthesie", "kernschmelze", "fraktalsturm", "orbit"];
       return Promise.all(pages.map(function (p) {
         return fetch(p + ".html").then(function (r) { return r.text(); }).then(function (html) {
           assert(html.indexOf('href="https://github.com/schwarzf/hello-claude/releases/download/videos/' + p + '.mp4"') >= 0, p + ".html verlinkt sein Video nicht");
@@ -1454,6 +1471,35 @@
           // Titel mit Autorin auf der ersten Einblendung
           return fetch("js/herpes.js").then(function (r) { return r.text(); }).then(function (js) { assert(js.indexOf("von Helena Schwarz · Präsentation Biologie") >= 0, "Autorin auf der Titeleinblendung"); });
         });
+      });
+    }],
+    ["ORBIT: minimalistische Linien, Begleiter tickt mit, Tesserakt beschleunigt, Bernstein erst im Finale, dezente Texte", function () {
+      return loadApp("orbit.html").then(function (w) {
+        var doc = w.document, ob = w.orbit, O = w.OrbitMusik;
+        assert(doc.getElementById("start").textContent.indexOf("laute Bässe") >= 0, "Warnhinweis");
+        doc.getElementById("play-silent").click();
+        assert(doc.getElementById("start").hidden && ob.running, "Demo läuft");
+        if (!ob.ok) { assert(!doc.getElementById("fail").hidden, "Hinweis ohne WebGL2"); return; }
+        var names = ["intro", "gravitation", "horizont", "drop1", "break", "aufbau", "finale", "outro"];
+        assertEqual(names.map(function (n) { ob.renderAt(O.sectionStart(n) + 2); return ob.state.scene; }), [0, 1, 2, 3, 0, 5, 6, 0], "alle Szenen");
+        var b = O.BEATS.filter(function (x) { return x > 8; })[0];
+        ob.renderAt(b - 0.05); var o0 = ob.state.orb; ob.renderAt(b + 0.3); assert(Math.abs(ob.state.orb - o0 - 2 * Math.PI / 24) < 0.03, "der Begleiter springt mit dem Schlag einen Schritt weiter");
+        ob.renderAt(O.sectionStart("drop1") + 3); assert(ob.state.sel === 0, "erst Mandelbrot"); ob.renderAt(O.sectionStart("break") - 3); assert(ob.state.sel === 1, "dann Sierpinski");
+        ob.renderAt(O.sectionStart("break") + 9); assert(ob.state.rings >= 3, "mehrere Umlaufbahnen im Break");
+        var a = O.sectionStart("aufbau"), f = O.sectionStart("finale");
+        ob.renderAt(a + 1); var s0 = ob.state.tess; ob.renderAt(a + 2); var s1 = ob.state.tess; ob.renderAt(f - 2); var s2 = ob.state.tess; ob.renderAt(f - 1);
+        assert(ob.state.tess - s2 > (s1 - s0) * 3, "der Tesserakt dreht sich immer schneller");
+        for (var t = 0; t < O.DURATION; t += 1.5) {
+          ob.renderAt(t); var st = ob.state;
+          if (st.section !== "finale") assert(st.amber === 0, "Bernstein nur im Finale");
+          if (st.flash > 0.01) assert(st.section === "drop1", "Blitz nur beim Drop");
+          if (st.word) assert(/^[A-Z ]+$/.test(st.word), "nur englische Großbuchstaben: " + st.word);
+        }
+        ob.renderAt(O.sectionStart("finale") + 10); assert(ob.state.amber > 0.9, "Bernstein im Finale");
+        ob.renderAt(10); assert(ob.state.word === "ORBIT", "Titel im Intro");
+        ob.renderAt(O.sectionStart("drop1") - 0.3); var px = doc.getElementById("demo").getContext("2d").getImageData(0, 0, 1280, 720).data, sum = 0;
+        for (var i = 0; i < px.length; i += 4 * 97) sum += px[i] + px[i + 1] + px[i + 2];
+        assert(sum / (px.length / (4 * 97)) < 30, "Stille vor dem Drop ist schwarz");
       });
     }],
     ["FRAKTALSTURM: sieben Fraktale, Tauchfahrt, Julia zur Melodie, Mandelbulb pumpt, Faltung auf der Kick, Kopierer-Look, nur das Logo", function () {

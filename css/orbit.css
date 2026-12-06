@@ -1,0 +1,13 @@
+/* ORBIT: Schwarz, feine weiße Linien, Typografie wie SINGULARITY */
+:root { --accent: #e8ecff; }
+body { background: #000; }
+header h1, .start .logo, .start button, #part { font-family: "Syncopate", "IBM Plex Mono", sans-serif; text-transform: uppercase; }
+header h1 { font-size: clamp(16px, 3vw, 24px); font-weight: 700; letter-spacing: 0.55em; color: #fff; }
+.screen { border: 1px solid #1c1c22; background: #000; box-shadow: none; }
+.start { background: rgba(0, 0, 0, 0.82); }
+.start .logo { font-size: clamp(12px, 2vw, 18px); font-weight: 400; letter-spacing: 1.1em; padding-left: 1.1em; color: #fff; margin: 0 0 1.6em; }
+.start button { font-weight: 400; letter-spacing: 0.4em; font-size: 12px; background: transparent; color: #fff; border: 1px solid rgba(255, 255, 255, 0.6); box-shadow: none; }
+.start button.secondary { border-color: rgba(255, 255, 255, 0.25); color: rgba(255, 255, 255, 0.7); }
+#part { letter-spacing: 0.4em; font-size: 11px; }
+.fail { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.5em; background: rgba(0, 0, 0, 0.94); color: #fff; text-align: center; padding: 1em; z-index: 2; pointer-events: none; }
+.fail[hidden] { display: none; }
