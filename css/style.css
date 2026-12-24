@@ -211,6 +211,9 @@ a.promo img { width: 64px; flex-shrink: 0; }
   -webkit-text-stroke: 1px var(--ink);
 }
 .promo-arrow { font-size: 2em; }
+a.promo-fischfabrik { background: #000 linear-gradient(100deg, #000 50%, #ff3355 140%); border: 1px solid #ff3355; }
+a.promo-fischfabrik .promo-text strong { color: #ff3355; }
+a.promo-fischfabrik .promo-text span { color: #ddd; }
 a.promo-spiel { background: #ffd9c7; }
 a.promo-spiel:hover, a.promo-spiel:focus-visible { background: #ffc8ae; }
 a.promo-spiel .promo-text strong { color: #e2552b; }

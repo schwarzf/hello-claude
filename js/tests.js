@@ -834,6 +834,17 @@
       assertEqual(L.at(3.5).lyric.text, "zwei"); assert(L.at(2.5).lyric === null, "Pause zwischen den Zeilen");
       assertEqual(L.notes(0, 10).length, 1); assert(Math.abs(L.at(7).energy - 1) < 1e-6, "Energie aus env");
     }],
+    ["FISCHFABRIK: Musik mit Analyse – Abschnitte, Dauer, Kicks, Liedzeilen, Ton", function () {
+      var X = FischfabrikMusik;
+      assertEqual(X.SECTIONS.map(function (s) { return s.name; }), ["intro", "einbruch", "strophe1", "refrain1", "zwischen", "strophe2", "refrain2", "bridge", "aufbau", "finale", "outro"]);
+      assert(X.DURATION > 30, "Dauer: " + X.DURATION);
+      assert(X.KICKS.length > 20, "Kicks erkannt: " + X.KICKS.length);
+      X.LYRICS.forEach(function (l, i) { assert(l[1] > l[0] && (i === 0 || l[0] >= X.LYRICS[i - 1][1]), "Zeilen nacheinander: " + l[2]); });
+      return X.render(1, 22050, X.DURATION / 2).then(function (buf) {
+        var d = buf.getChannelData(0), s = 0; for (var i = 0; i < d.length; i++) s += d[i] * d[i];
+        assert(Math.sqrt(s / d.length) > 0.02, "Ton hörbar");
+      });
+    }],
     ["ANKER: Lyria-Song „Cut the Rope“ mit Analyse – Tempo, Abschnitte, Liedzeilen, leise Bridge, Ton", function () {
       var A = AnkerMusik;
       assert(A.BPM >= 100 && A.BPM <= 120, "Skacore im halben Tempo: " + A.BPM);
@@ -1143,10 +1154,11 @@
         assert(w.document.querySelector('a[href="fraktalsturm.html"]'), "Link zu FRAKTALSTURM fehlt");
         assert(w.document.querySelector('a[href="orbit.html"]'), "Link zu ORBIT fehlt");
         assert(w.document.querySelector('a[href="anker.html"]'), "Link zu ANKER fehlt");
+        assert(w.document.querySelector('a[href="fischfabrik.html"]'), "Link zu FISCHFABRIK fehlt");
       });
     }],
     ["Jede Demo mit festem Ablauf verlinkt ihr Video im Release", function () {
-      var pages = ["demo", "katzendemo", "katzenfrieden", "zweikatzen", "andi", "neon", "singularity", "habanera", "rave", "roadtrip", "drachen", "morgenlicht", "regenkatze", "miauai", "jaeger", "herpes", "overdrive", "lichtjahre", "synaesthesie", "kernschmelze", "fraktalsturm", "orbit", "anker"];
+      var pages = ["demo", "katzendemo", "katzenfrieden", "zweikatzen", "andi", "neon", "singularity", "habanera", "rave", "roadtrip", "drachen", "morgenlicht", "regenkatze", "miauai", "jaeger", "herpes", "overdrive", "lichtjahre", "synaesthesie", "kernschmelze", "fraktalsturm", "orbit", "anker", "fischfabrik"];
       return Promise.all(pages.map(function (p) {
         return fetch(p + ".html").then(function (r) { return r.text(); }).then(function (html) {
           assert(html.indexOf('href="https://github.com/schwarzf/hello-claude/releases/download/videos/' + p + '.mp4"') >= 0, p + ".html verlinkt sein Video nicht");
@@ -1501,6 +1513,52 @@
           assertEqual(h.renderAt(A.DURATION - 0.2), h.SHOTS.length - 1);
           // Titel mit Autorin auf der ersten Einblendung
           return fetch("js/herpes.js").then(function (r) { return r.text(); }).then(function (js) { assert(js.indexOf("von Helena Schwarz · Präsentation Biologie") >= 0, "Autorin auf der Titeleinblendung"); });
+        });
+      });
+    }],
+    ["FISCHFABRIK: Amiga-Pixel in 12 Bit, Katzenbande, Schloss und Alarm, Wachhund, Fischregen, „THE MIAUS“, keine Technik-Namen", function () {
+      return loadApp("fischfabrik.html").then(function (w) {
+        var doc = w.document, d = w.fischfabrik, X = w.FischfabrikMusik;
+        assert(doc.getElementById("start").textContent.indexOf("Sirenenlicht") >= 0, "Warnhinweis");
+        doc.getElementById("play-silent").click();
+        assert(doc.getElementById("start").hidden && d.running, "Demo läuft");
+        var names = ["intro", "einbruch", "strophe1", "refrain1", "zwischen", "strophe2", "refrain2", "bridge", "aufbau", "finale", "outro"];
+        assertEqual(names.map(function (n) { d.renderAt(X.sectionStart(n) + 1); return d.state.scene; }), names.map(function (n, i) { return i; }), "alle Szenen");
+        // echte Amiga-Pixel: 4×4-Blöcke, nur Farben aus der 4096er-Palette
+        d.renderAt(X.sectionStart("refrain1") + 8);
+        var big = doc.getElementById("demo").getContext("2d").getImageData(0, 0, 1280, 720).data;
+        for (var by = 0; by < 180; by += 7) for (var bx = 0; bx < 320; bx += 11) {
+          var o = ((by * 4) * 1280 + bx * 4) * 4, o2 = ((by * 4 + 2) * 1280 + bx * 4 + 3) * 4;
+          assert(big[o] === big[o2] && big[o + 1] === big[o2 + 1] && big[o + 2] === big[o2 + 2], "Pixelblock " + bx + "/" + by);
+        }
+        [5, 14, 30, 50, 67, 75, 95, 125, 148, 160, 175].forEach(function (t) {
+          d.renderAt(t); var px = d.lores.getContext("2d").getImageData(0, 0, 320, 180).data;
+          for (var i = 0; i < px.length; i += 4 * 13) assert(px[i] % 17 === 0 && px[i + 1] % 17 === 0 && px[i + 2] % 17 === 0, "nur 12-Bit-Farben bei " + t + " s");
+        });
+        Object.keys(d.glyphs).forEach(function (k) { assertEqual(d.glyphs[k].length, 35, "Glyphe " + k + " ist 5×7"); });
+        Object.keys(d.sprites).forEach(function (k) { var s = d.sprites[k]; s.forEach(function (r) { assertEqual(r.length, s[0].length, "Sprite " + k + " ist rechteckig"); }); });
+        var lock = X.sectionStart("refrain1");
+        d.renderAt(lock - 1); assert(d.state.lock === "closed" && !d.state.alarm && d.state.cats === 4, "vor dem Refrain: Schloss zu, kein Alarm, vier Katzen");
+        d.renderAt(lock + 2); assert(d.state.lock === "broken" && d.state.alarm, "„Break the lock!“: Schloss auf, Alarm");
+        d.renderAt(lock + 10); assertEqual(d.state.fish, 4, "Flucht: jede Katze hat einen Fisch");
+        d.renderAt(X.sectionStart("strophe2") + 3); assertEqual(d.state.dog, "sleep", "der Wachhund schläft");
+        d.renderAt(X.sectionStart("refrain2") + 5); assertEqual(d.state.dog, "awake", "der Wachhund jagt");
+        d.renderAt(X.sectionStart("einbruch") + 2); assert(d.state.face, "großes Katzengesicht");
+        d.renderAt(X.sectionStart("aufbau") + 4); assert(d.state.gate > 0.5, "„Open the gates!“: das Tor ist offen");
+        d.renderAt(X.sectionStart("finale") + 4); assert(d.state.fishRain > 0 && d.state.miaus, "Fischregen und Logo");
+        var k = X.KICKS.filter(function (x) { return x > X.sectionStart("finale") + 2; })[0];
+        d.renderAt(k + 0.2); assert(d.state.fireworks > 0, "Feuerwerk auf der Kick");
+        d.renderAt(X.LYRICS[4][0] + 1); assertEqual(d.state.lyric, X.LYRICS[4][2], "Liedzeile eingeblendet");
+        d.renderAt(X.DURATION - 0.5); assert(d.state.guru, "Guru Meditation zum Schluss");
+        // der Bandname soll sich einprägen: in Titel, Einbruch, Demo-Screen, Bridge, Finale und Abspann
+        ["intro", "einbruch", "zwischen", "bridge", "finale", "outro"].forEach(function (n) { d.renderAt(X.sectionStart(n) + 4); assert(d.state.miaus, "„THE MIAUS“ im Bild: " + n); });
+        assert(d.credits.indexOf("THE MIAUS") >= 0 && d.scroller.indexOf("THE MIAUS") >= 0, "Bandname in Abspann und Scroller");
+        var shown = d.credits.join(" ") + " " + d.scroller + " " + doc.body.textContent;
+        assert(!/LYRIA|GOOGLE|GEMINI|CLAUDE|ANTHROPIC|\bKI\b|\bAI\b/i.test(d.credits.join(" ") + " " + d.scroller), "keine Technik-Namen im Bild");
+        return fetch("js/fischfabrik.js").then(function (r) { return r.text(); }).then(function (js) {
+          var strs = (js.split("/**")[1] ? js.slice(js.indexOf("(function")) : js).match(/text(C)?\("[^"]*"/g) || [];
+          strs.forEach(function (x) { assert(!/LYRIA|GOOGLE|GEMINI|CLAUDE|ANTHROPIC/i.test(x), "keine Technik-Namen: " + x); });
+          assert(shown.length > 0);
         });
       });
     }],

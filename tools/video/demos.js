@@ -9,6 +9,7 @@
  */
 "use strict";
 module.exports = {
+  fischfabrik:   { page: "fischfabrik.html", canvas: "demo", size: [1280, 720], teile: 2, dur: "FischfabrikMusik.DURATION", frame: "fischfabrik.renderAt(t)", audio: "FischfabrikMusik.render(DUR, 44100, 0)" },
   demo:          { page: "demo.html", canvas: "demo", pixel: true, dur: "demo.duration()", frame: "demo.renderVideo(t, 1 / 30)", audio: "DemoMusik.render(DUR + 2.5, 44100)", tail: 2.5 },
   katzendemo:    { page: "katzendemo.html", canvas: "demo", pixel: true, dur: "katzendemo.duration()", frame: "katzendemo.renderAt(t, true)", audio: "KatzenDemoMusik.render(DUR, 44100, true)" },
   katzenfrieden: { page: "katzenfrieden.html", canvas: "demo", pixel: true, dur: "frieden.duration()", frame: "frieden.renderAt(t, true)", audio: "FriedenMusik.render(DUR, 44100, true)" },

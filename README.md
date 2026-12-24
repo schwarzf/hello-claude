@@ -174,6 +174,37 @@ Musik (`js/geschichte-musik.js`): eigene Komposition mit eigenem Tempo und
 eigener Stimmung pro Szene – leicht (96 BPM), spannend (120 BPM), ruhig mit
 Spieluhr, zögerlich mit Tür-Knarren, romantisch mit Harfe und Streichern.
 
+## FISCHFABRIK 🐟
+
+`fischfabrik.html` (von der Taskliste verlinkt, auch als Video im Release
+„videos“) ist die zweite Amiga-Demo der erfundenen Band The Miaus, knapp
+3 Minuten lang: Die Katzenbande bricht nachts in die Fischfabrik ein. Wie bei
+ANKER in echten 320×180 Pixeln, nur mit Farben aus der 4096er-Palette (12 Bit)
+und eigener Bitmap-Schrift. Die Katzen sind groß und eindeutig Katzen: spitze
+Ohren, Schnurrhaare, Gaunermaske, Ringelpulli, Schwanz und Fisch im Maul. Der
+Bandname „THE MIAUS“ erscheint im Titel, beim Einbruch, im Scroller, als
+Graffiti, im Finale und im Abspann.
+
+Die Musik (`audio/fischfabrik.mp3`) ist „Break the Lock“, erzeugt mit Lyria 3.5
+(Prompt: `tools/audio/prompts/fischfabrik.txt`), im Stil von „Cut the Rope“ mit
+schleichendem Krimi-Intro. Analyse und Liedzeilen stehen in `js/fischfabrik-musik.js`.
+
+Die Szenen (`js/fischfabrik.js`):
+
+1. **Titel** – Stadt bei Nacht, gerasterte Suchscheinwerfer, leuchtende Katzenaugen, Chrom-Logo
+2. **Einbruch** – die Band setzt ein: großes Katzengesicht mit Gaunermaske, „MIAU!“, es zwinkert
+3. **Über die Dächer** – die Bande schleicht über die Dächer zur Fischfabrik mit Zaun und Vorhängeschloss
+4. **Alarm** – „Break the lock!“: der Boss springt zum Tor, das Schloss zerspringt, Sirenen;
+   dann Flucht mit Fischen über die Dächer, die Katzen springen über die Lücken
+5. **Demo-Screen** – Schachbrett, Copper-Balken, Katzenköpfe als Bobs, Sinus-Scroller
+6. **Fabrikhalle** – Fließband voller Fische, eine Katze fährt mit, der Wachhund schläft
+7. **Wachhund** – „WUFF!“: der Hund wacht auf und jagt die Bande, am Ende tanzen
+   die Katzen auf den Dächern
+8. **Vollmond** – stille Nacht, Katzen-Silhouetten vor dem Mond, „THE MIAUS“ als Graffiti
+9. **Tor auf** – „Open the gates!“: das große Fabriktor öffnet sich, goldenes Licht
+10. **Fischregen** – Fische regnen über der Stadt, Feuerwerk auf jeder Kick, die Bande tanzt
+11. **Abspann** – satte Katzen schlafen neben Gräten, Guru Meditation „TOO MUCH FISH“
+
 ## ANKER 🏴‍☠️
 
 `anker.html` (von der Taskliste verlinkt, auch als Video im Release
@@ -769,6 +800,7 @@ python3 -m http.server 8000
 - **Unit-Tests** für SYNÄSTHESIE (`js/synaesthesie-musik.js`): Tempo, Abschnitte, Kicks in den Drops, Melodietöne, Ton; der UI-Test prüft alle Szenen, Farbtropfen zur Melodie, Gestaltwechsel der Superformen, das Kaleidoskop auf der Kick, viele Farbtöne und dass außer dem Logo kein Text erscheint
 - **Unit-Tests** für KERNSCHMELZE (`js/kernschmelze-musik.js`): Hardcore-Tempo, neun Abschnitte, Kicks auf fast jedem Schlag in den Drops, Melodietöne, Ton; der UI-Test prüft alle Szenen, den überhitzenden Kern, Blitze zur Melodie, Glitch, Kaleidoskop, dass Blitze nur am Drop-Einsatz und die Farbumkehr höchstens alle zwei Takte kommt, und dass nur das Logo als Text erscheint
 - **Unit-Tests** für FRAKTALSTURM (`js/fraktalsturm-musik.js`): Hardstyle-Tempo, acht Abschnitte, Kicks in den Drops, Melodietöne, Ton; der UI-Test prüft alle Szenen, die Tauchfahrt hinein und wieder heraus, die Julia-Menge zur Melodie, den pumpenden Mandelbulb, die Sierpinski-Faltung auf der Kick, den Kopierer-Look und dass nur das Logo als Text erscheint
+- **Unit-Tests** für FISCHFABRIK (`js/fischfabrik-musik.js`): Abschnitte, Dauer, Kicks, Liedzeilen, Ton; der UI-Test prüft alle Szenen, 4×4-Pixel und 12-Bit-Farben, Schloss und Alarm, Hund, Fischregen, „THE MIAUS“ im Bild und dass keine Technik-Namen im Bild stehen
 - **Unit-Tests** für ANKER (`js/anker-musik.js`): Tempo, Abschnitte, Liedzeilen in Reihenfolge, leise Bridge, Ton; der UI-Test prüft alle Szenen, echte 4×4-Pixelblöcke, nur 12-Bit-Farben, die 5×7-Schrift, das gekappte Tau, eingeholte und gesetzte Segel, Blitze nur im Sturm, den Kraken nur im Sturm, Kanonen auf der Kick, Fische, Feuerwerk, Liedzeilen, Abspann ohne Technik- oder Herstellernamen und Guru Meditation
 - **Unit-Tests** für ORBIT (`js/orbit-musik.js`): Abschnitte, Stilwechsel nach gut einer Minute, leiser Anfang und lauter Drop, Kicks, Ton; der UI-Test prüft alle Szenen, den mit dem Schlag tickenden Begleiter, Mandelbrot dann Sierpinski, die Umlaufbahnen, den beschleunigenden Tesserakt, Bernstein nur im Finale, die schwarze Stille vor dem Drop und die englischen Texte
 - **Unit-Tests** für LICHTJAHRE (`js/lichtjahre-musik.js`): Tempo, Abschnitte, Kicks nur in den Drops, Melodietöne, Ton des Lyria-Tracks; der UI-Test prüft alle Szenen, Laternen und Glühwürmchen zur Melodie, den Feuervogel, Helligkeit von Nacht und Höhepunkt und dass außer dem Logo kein Text erscheint
@@ -837,6 +869,7 @@ CSS oder JS die Nummer in allen HTML-Dateien erhöhen.
 | `tools/neu-demo.js` | Gerüst-Generator für neue Demos |
 | `tools/video/bilder.js` | Kontaktbogen einer Demo |
 | `tools/stempel.sh` | Cache-Stempel setzen |
+| `fischfabrik.html` | Demo FISCHFABRIK (`js/fischfabrik.js`, `js/fischfabrik-musik.js`, `css/fischfabrik.css`, `audio/fischfabrik.mp3`) |
 | `anker.html` | Amiga-Demo ANKER mit Piratenkatzen (`js/anker.js`, `js/anker-musik.js`, `css/anker.css`, `audio/anker.mp3`) |
 | `orbit.html` | Minimalistische Demo ORBIT (`js/orbit.js`, `js/orbit-musik.js`, `css/orbit.css`, `audio/orbit.mp3`) |
 | `lichtjahre.html` | WebGL-Demo LICHTJAHRE (`js/lichtjahre.js`, `js/lichtjahre-musik.js`, `css/lichtjahre.css`, `audio/lichtjahre.mp3`) |
