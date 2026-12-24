@@ -1568,7 +1568,9 @@
         d.renderAt(X.sectionStart("watching") + 0.5); var g0 = d.state.grow; d.renderAt(X.sectionEnd ? X.sectionStart("learning") - 0.5 : X.sectionStart("learning") - 0.5); assert(d.state.grow > g0, "immer mehr Augen");
         d.renderAt(X.sectionStart("mirror") + 0.5); var r0 = d.state.reveal; d.renderAt(X.sectionStart("awake") - 0.5); assert(d.state.reveal > r0, "die Form taucht auf");
         assert(d.state.glitch < 0.2, "ruhige Atempause");
-        d.renderAt(X.sectionStart("consume") + 4); assert(d.state.glitch > 0.5, "starke Bildstörungen im Sog");
+        d.renderAt(X.sectionStart("consume") + 4); assert(d.state.glitch > 0.2 && d.state.glitch < 0.6, "Bildstörungen im Sog, aber dezent");
+        d.renderAt(X.sectionStart("noise") + 8); assert(d.state.reveal <= 0.6, "die Form ist am Anfang nur angedeutet");
+        var bursts = 0, n = 0; for (var tb = 0; tb < X.DURATION; tb += 0.25) { d.renderAt(tb); n++; bursts += d.state.burst; } assert(bursts / n < 0.2, "Bildstörungen selten: " + bursts + "/" + n);
         d.renderAt(X.sectionStart("end") + 0.5); assertEqual(d.state.fade, 0, "harte Stille");
         var seen = {};
         for (var t = 0; t < X.DURATION; t += 0.25) { d.renderAt(t); if (d.state.word) seen[d.state.word] = 1; }
@@ -1596,7 +1598,9 @@
         d.renderAt(X.sectionStart("watching") + 0.5); var g0 = d.state.grow; d.renderAt(X.sectionEnd ? X.sectionStart("learning") - 0.5 : X.sectionStart("learning") - 0.5); assert(d.state.grow > g0, "immer mehr Augen");
         d.renderAt(X.sectionStart("mirror") + 0.5); var r0 = d.state.reveal; d.renderAt(X.sectionStart("awake") - 0.5); assert(d.state.reveal > r0, "die Form taucht auf");
         assert(d.state.glitch < 0.2, "ruhige Atempause");
-        d.renderAt(X.sectionStart("consume") + 4); assert(d.state.glitch > 0.5, "starke Bildstörungen im Sog");
+        d.renderAt(X.sectionStart("consume") + 4); assert(d.state.glitch > 0.2 && d.state.glitch < 0.6, "Bildstörungen im Sog, aber dezent");
+        d.renderAt(X.sectionStart("noise") + 8); assert(d.state.reveal <= 0.6, "die Form ist am Anfang nur angedeutet");
+        var bursts = 0, n = 0; for (var tb = 0; tb < X.DURATION; tb += 0.25) { d.renderAt(tb); n++; bursts += d.state.burst; } assert(bursts / n < 0.2, "Bildstörungen selten: " + bursts + "/" + n);
         d.renderAt(X.sectionStart("end") + 0.5); assertEqual(d.state.fade, 0, "harte Stille");
         var seen = {};
         for (var t = 0; t < X.DURATION; t += 0.25) { d.renderAt(t); if (d.state.word) seen[d.state.word] = 1; }
@@ -1624,7 +1628,9 @@
         d.renderAt(X.sectionStart("watching") + 0.5); var g0 = d.state.grow; d.renderAt(X.sectionEnd ? X.sectionStart("learning") - 0.5 : X.sectionStart("learning") - 0.5); assert(d.state.grow > g0, "immer mehr Augen");
         d.renderAt(X.sectionStart("mirror") + 0.5); var r0 = d.state.reveal; d.renderAt(X.sectionStart("awake") - 0.5); assert(d.state.reveal > r0, "die Form taucht auf");
         assert(d.state.glitch < 0.2, "ruhige Atempause");
-        d.renderAt(X.sectionStart("consume") + 4); assert(d.state.glitch > 0.5, "starke Bildstörungen im Sog");
+        d.renderAt(X.sectionStart("consume") + 4); assert(d.state.glitch > 0.2 && d.state.glitch < 0.6, "Bildstörungen im Sog, aber dezent");
+        d.renderAt(X.sectionStart("noise") + 8); assert(d.state.reveal <= 0.6, "die Form ist am Anfang nur angedeutet");
+        var bursts = 0, n = 0; for (var tb = 0; tb < X.DURATION; tb += 0.25) { d.renderAt(tb); n++; bursts += d.state.burst; } assert(bursts / n < 0.2, "Bildstörungen selten: " + bursts + "/" + n);
         d.renderAt(X.sectionStart("end") + 0.5); assertEqual(d.state.fade, 0, "harte Stille");
         var seen = {};
         for (var t = 0; t < X.DURATION; t += 0.25) { d.renderAt(t); if (d.state.word) seen[d.state.word] = 1; }

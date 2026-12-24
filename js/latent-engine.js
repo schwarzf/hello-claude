@@ -44,6 +44,8 @@
     "float arc(vec2 p,vec2 c,float r,float a0,float a1){vec2 q=p-c;float a=atan(q.y,q.x);if(a<a0||a>a1){vec2 e0=c+r*vec2(cos(a0),sin(a0)),e1=c+r*vec2(cos(a1),sin(a1));return min(length(p-e0),length(p-e1));}return abs(length(q)-r);}",
     "vec3 pal(float t){vec3 w=pow(.5+.5*cos(TAU*(t+vec3(0.,.33,.66))),vec3(3.));return (uC1*w.x+uC2*w.y+uC3*w.z)/(w.x+w.y+w.z+.001);}",
     // die verborgene Form: 0 Gesicht, 1 Auge, 2 Maske (Linien-Abstand)
+    "float formSimple(vec2 p){if(uForm<.5)return abs(length(p*vec2(1.,.82))-.42);",
+    " if(uForm<1.5)return abs(length(p)-.15);vec2 q=abs(p);return abs(max(q.x-.34,q.y-.42));}",
     "float formD(vec2 p){float d=1e3;",
     " if(uForm<.5){d=abs(length(p*vec2(1.,.82))-.42);d=min(d,arc(p,vec2(-.15,.06),.08,PI+.35,TAU-.35));d=min(d,arc(p,vec2(.15,.06),.08,PI+.35,TAU-.35));",
     "  d=min(d,sdSeg(p,vec2(0.,.02),vec2(-.025,-.1)));d=min(d,arc(p,vec2(0.,-.06),.13,PI+.75,TAU-.75));}",
@@ -54,11 +56,11 @@
     " return d;}",
     // 0 NOISE
     "vec3 sNoise(vec2 p){vec2 c=floor(gl_FragCoord.xy/2.);float fr=floor(uTime*24.);float n=ih(c+vec2(fr*131.,fr*71.));",
-    " float roll=smoothstep(.0,.08,abs(fract(gl_FragCoord.y/uRes.y*.7-uTime*.11)-.5));float f=exp(-formD(p*1.15)/.012)*uReveal;",
-    " float v=n*.34*(.75+.25*roll)+f*(n>.45?.75:.15);return vec3(v)*vec3(.92,.95,1.);}",
+    " float roll=smoothstep(.0,.08,abs(fract(gl_FragCoord.y/uRes.y*.7-uTime*.11)-.5));float f=exp(-formSimple(p*1.15)/.01)*uReveal;",
+    " float v=n*.34*(.75+.25*roll)+f*(n>.5?.32:.05);return vec3(v)*vec3(.92,.95,1.);}",
     // 1 SIGNAL: Flug durch eine Punktwolke, auf Kicks ordnet sie sich
     "vec3 sSignal(vec2 p){float c=0.;for(int i=0;i<4;i++){float fi=float(i);float z=fract(uTravel*.12+fi*.25);float sc=mix(14.,2.,z);vec2 q=p*sc+fi*7.3;",
-    "  vec2 id=floor(q),f=fract(q);vec2 r=h22(id+fi);vec2 pos=mix(r*.8+.1,vec2(.5),uReveal);float hit=exp(-formD((id+.5)/sc-fi*7.3/sc)/.03)*uReveal;",
+    "  vec2 id=floor(q),f=fract(q);vec2 r=h22(id+fi);vec2 pos=mix(r*.8+.1,vec2(.5),uReveal);float hit=exp(-formSimple((id+.5)/sc-fi*7.3/sc)/.03)*uReveal*.5;",
     "  float d=length(f-pos)/sc;float a=smoothstep(0.,.25,z)*smoothstep(1.,.75,z);c+=(ln(d,.0012)+glow(d,.003)*.4)*a*(.5+hit*1.5);",
     "  vec2 g=abs(fract(q)-.5);c+=uReveal*.12*a*(smoothstep(.02,0.,g.x)+smoothstep(.02,0.,g.y));}",
     " return vec3(c)*mix(vec3(.85,.9,1.),uC1,.25);}",
@@ -132,8 +134,8 @@
   var POST = COMMON + "\n" + [
     "uniform sampler2D uTex;uniform vec2 uRes;uniform float uTime,uFlash,uFade,uGlitch,uAber,uScan,uSat;out vec4 o;",
     "void main(){vec2 uv=gl_FragCoord.xy/uRes;vec2 c=uv;",
-    " float gy=floor(uv.y*28.),gf=floor(uTime*18.);float gh=h21(vec2(gy,gf));if(gh<uGlitch*.35)c.x+=(h21(vec2(gf,gy))-.5)*.12*uGlitch;",
-    " if(h21(vec2(floor(uv.y*6.),gf+3.))<uGlitch*.12)c.y+=(h21(vec2(gf,1.))-.5)*.05;",
+    " float gy=floor(uv.y*28.),gf=floor(uTime*18.);float gh=h21(vec2(gy,gf));if(gh<uGlitch*.3)c.x+=(h21(vec2(gf,gy))-.5)*.035*uGlitch;",
+    " if(h21(vec2(floor(uv.y*6.),gf+3.))<uGlitch*.06)c.y+=(h21(vec2(gf,1.))-.5)*.012;",
     " vec2 dir=(c-.5)*uAber*.012;vec3 col=vec3(texture(uTex,c+dir).r,texture(uTex,c).g,texture(uTex,c-dir).b);vec3 b=vec3(0);",
     " for(int i=0;i<8;i++){float a=float(i)*.785;b+=texture(uTex,c+vec2(cos(a),sin(a))*3./uRes).rgb+texture(uTex,c+vec2(cos(a+.4),sin(a+.4))*10./uRes).rgb*.6;}",
     " col+=b/8.*.4;col=1.-exp(-col*1.25);float l=dot(col,vec3(.299,.587,.114));col=mix(vec3(l),col,uSat);",
@@ -144,7 +146,7 @@
   var SCENES = { noise: 0, signal: 1, hidden: 2, watching: 3, learning: 4, mirror: 5, awake: 6, consume: 7, everything: 8, end: 9 };
   var WORD = { noise: "NOISE", signal: "SIGNAL", hidden: "HIDDEN", watching: "WATCHING", learning: "LEARNING", mirror: "MIRROR", awake: "AWAKE", consume: "CONSUME", everything: "EVERYTHING" };
   // Stärke der Bildstörungen und Farbsättigung je Abschnitt
-  var GLITCH = { noise: 0.05, signal: 0.06, hidden: 0.1, watching: 0.14, learning: 0.2, mirror: 0.04, awake: 0.35, consume: 0.6, everything: 0.45, end: 0 };
+  var GLITCH = { noise: 0.04, signal: 0.04, hidden: 0.06, watching: 0.08, learning: 0.1, mirror: 0.02, awake: 0.2, consume: 0.35, everything: 0.25, end: 0 };
   var SAT = { noise: 0, signal: 0.15, hidden: 0.35, watching: 0.45, learning: 0.55, mirror: 0.5, awake: 1, consume: 1, everything: 1, end: 1 };
   var SPEED = { noise: 0, signal: 1, hidden: 1.2, watching: 0.5, learning: 0.6, mirror: 0.2, awake: 1.5, consume: 3, everything: 2, end: 0 };
 
@@ -224,16 +226,19 @@
       var a = M.at(t), sec = a.section, scene = SCENES[sec], p = a.progress, T = t - M.sectionStart(sec);
       var k = a.kick * (a.hard || a.drop ? 1 : 0.4), sinceKick = t - lastKick(t);
       var reveal = 0, grow = 0, zoom = 1, color = SAT[sec], flash = 0, fade = 1, form = cfg.form;
-      if (sec === "noise") reveal = clamp(p * 0.35 + (sinceKick < 0.12 ? 0.5 : 0) + (Math.sin(t * 7.3) > 0.97 ? 0.4 : 0), 0, 1);
-      if (sec === "signal") reveal = clamp(Math.exp(-sinceKick * (5 - 3 * p)) * (0.4 + 0.6 * p), 0, 1);
+      // am Anfang nur angedeutet: schwach, kurz, nur auf manchen Kicks
+      if (sec === "noise") reveal = clamp(0.2 + p * 0.25 + (sinceKick < 0.1 ? 0.2 : 0) + (Math.sin(t * 7.3) > 0.985 ? 0.15 : 0), 0, 0.6);
+      if (sec === "signal") reveal = clamp(Math.exp(-sinceKick * (6 - 3 * p)) * (0.25 + 0.35 * p), 0, 0.6);
       if (sec === "hidden") { flash = Math.exp(-sinceKick * 6) * 0.9 * (a.hard ? 1 : 0.5); reveal = p; }
       if (sec === "watching") grow = 0.1 + 0.9 * ease(p * 1.2);
       if (sec === "learning") { grow = 0.15 + 1.6 * ease(p); zoom = 1.3 - 0.5 * p; }
       if (sec === "mirror") reveal = ease(p * 1.4);
       if (sec === "awake") { zoom = 1 + 9 * Math.pow(1 - ease(T / 5), 2); color = ease(T / 1.5); }
       if (sec === "end") { reveal = ease((T - 1.5) / 1.5); grow = ease((T - 3) / 3); }
-      var glitch = GLITCH[sec] + k * 0.25 + (sec === "noise" && sinceKick < 0.1 ? 0.3 : 0);
-      var aber = 0.4 + glitch * 3 + k;
+      // Bildstörungen nur in kurzen, seltenen Schüben (gut jedes zehnte Viertelsekunden-Fenster)
+      var glitch = GLITCH[sec] + k * 0.08;
+      var burst = Math.sin(Math.floor(t * 4) * 91.7 + cfg.form * 13.1) * 43758.5453; burst = burst - Math.floor(burst) > 0.88 ? 1 : 0;
+      var aber = 0.25 + glitch * 1.2 + k * 0.3 + burst * glitch;
       var white = 0;
       if (sec === "awake" && T < 0.9) white = 0.85 * Math.exp(-T * 4);
       if (sec === "end" && T < 1.5) fade = 0;   // harte Stille
@@ -250,7 +255,7 @@
         gl.drawArrays(gl.TRIANGLES, 0, 3);
         gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, GW, GH); gl.useProgram(progPost.p); u = progPost.u;
         gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex); gl.uniform1i(u.uTex, 0); gl.uniform2f(u.uRes, GW, GH);
-        f("uTime", t); f("uFlash", white); f("uFade", fade); f("uGlitch", glitch); f("uAber", aber); f("uScan", cfg.scan || 0); f("uSat", color);
+        f("uTime", t); f("uFlash", white); f("uFade", fade); f("uGlitch", glitch * burst); f("uAber", aber); f("uScan", cfg.scan || 0); f("uSat", color);
         gl.drawArrays(gl.TRIANGLES, 0, 3);
         octx.drawImage(glc, 0, 0, W, H);
       } else if (!dry) { octx.fillStyle = "#000"; octx.fillRect(0, 0, W, H); }
@@ -261,7 +266,7 @@
         var al = Math.min(ease((T - wd[1]) / 1.2), ease((wd[2] - T) / 1.2)) * (wd[4] ? 0.85 : 0.95) * Math.max(fade, sec === "end" ? 1 : 0);
         if (al > 0.01) { if (!dry) drawWord(wd[3], al, wd[4]); word = wd[3]; }
       });
-      current = { section: sec, scene: scene, word: word, reveal: reveal, grow: grow, color: color, glitch: glitch, flash: Math.max(flash, white), kick: k, zoom: zoom, fade: fade };
+      current = { section: sec, scene: scene, word: word, reveal: reveal, grow: grow, color: color, glitch: glitch, burst: burst, flash: Math.max(flash, white), kick: k, zoom: zoom, fade: fade };
       return sec;
     }
 
