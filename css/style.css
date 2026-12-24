@@ -211,6 +211,15 @@ a.promo img { width: 64px; flex-shrink: 0; }
   -webkit-text-stroke: 1px var(--ink);
 }
 .promo-arrow { font-size: 2em; }
+a.promo-static { background: #000 linear-gradient(100deg, #000 50%, #33ddff 140%); border: 1px solid #33ddff; }
+a.promo-static .promo-text strong { color: #33ddff; }
+a.promo-static .promo-text span { color: #ddd; }
+a.promo-awake { background: #000 linear-gradient(100deg, #000 50%, #33ddff 140%); border: 1px solid #33ddff; }
+a.promo-awake .promo-text strong { color: #33ddff; }
+a.promo-awake .promo-text span { color: #ddd; }
+a.promo-latent { background: #000 linear-gradient(100deg, #000 50%, #33ddff 140%); border: 1px solid #33ddff; }
+a.promo-latent .promo-text strong { color: #33ddff; }
+a.promo-latent .promo-text span { color: #ddd; }
 a.promo-fischfabrik { background: #000 linear-gradient(100deg, #000 50%, #ff3355 140%); border: 1px solid #ff3355; }
 a.promo-fischfabrik .promo-text strong { color: #ff3355; }
 a.promo-fischfabrik .promo-text span { color: #ddd; }

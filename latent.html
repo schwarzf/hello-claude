@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LATENT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Syncopate:wght@400;700&display=swap">
+  <link rel="stylesheet" href="css/demo.css?v=20261224104411">
+  <link rel="stylesheet" href="css/latent.css?v=20261224104411">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>LATENT</h1>
+      <p>Shader-Demo: Eine KI verbirgt sich im Rauschen, wird immer deutlicher sichtbar und vereinnahmt am Ende fast alles. · <a href="https://github.com/schwarzf/hello-claude/releases/download/videos/latent.mp4">🎬 Als Video ansehen</a> · <a href="index.html">Zu den Dino-Tasks</a></p>
+    </header>
+
+    <div class="screen" id="screen">
+      <canvas id="demo" width="1280" height="720"></canvas>
+      <div class="start" id="start">
+        <p class="logo">LATENT</p>
+        <button type="button" id="play">▶ STARTEN</button>
+        <button type="button" id="play-silent" class="secondary">OHNE TON</button>
+        <p class="hint">⚠️ Achtung: laute Musik, schnelle Lichtwechsel, Flackern und Bildstörungen. Lautstärke vorher herunterdrehen.</p>
+      </div>
+    </div>
+
+    <div class="bar">
+      <button type="button" id="btn-full">⛶ VOLLBILD</button>
+      <span id="part" aria-live="polite"></span>
+    </div>
+  </main>
+
+  <script src="js/musik.js?v=20261224104411"></script>
+  <script src="js/lyria-track.js?v=20261224104411"></script>
+  <script src="js/latent-musik.js?v=20261224104411"></script>
+  <script src="js/demo-runner.js?v=20261224104411"></script>
+  <script src="js/latent-engine.js?v=20261224104411"></script>
+  <script src="js/latent.js?v=20261224104411"></script>
+</body>
+</html>

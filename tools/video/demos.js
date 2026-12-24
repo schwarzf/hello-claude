@@ -9,6 +9,9 @@
  */
 "use strict";
 module.exports = {
+  static:        { page: "static.html", canvas: "demo", size: [1280, 720], teile: 6, dur: "StaticMusik.DURATION", frame: "static.renderAt(t)", audio: "StaticMusik.render(DUR, 44100, 0)" },
+  awake:         { page: "awake.html", canvas: "demo", size: [1280, 720], teile: 6, dur: "AwakeMusik.DURATION", frame: "awake.renderAt(t)", audio: "AwakeMusik.render(DUR, 44100, 0)" },
+  latent:        { page: "latent.html", canvas: "demo", size: [1280, 720], teile: 6, dur: "LatentMusik.DURATION", frame: "latent.renderAt(t)", audio: "LatentMusik.render(DUR, 44100, 0)" },
   fischfabrik:   { page: "fischfabrik.html", canvas: "demo", size: [1280, 720], teile: 2, dur: "FischfabrikMusik.DURATION", frame: "fischfabrik.renderAt(t)", audio: "FischfabrikMusik.render(DUR, 44100, 0)" },
   demo:          { page: "demo.html", canvas: "demo", pixel: true, dur: "demo.duration()", frame: "demo.renderVideo(t, 1 / 30)", audio: "DemoMusik.render(DUR + 2.5, 44100)", tail: 2.5 },
   katzendemo:    { page: "katzendemo.html", canvas: "demo", pixel: true, dur: "katzendemo.duration()", frame: "katzendemo.renderAt(t, true)", audio: "KatzenDemoMusik.render(DUR, 44100, true)" },

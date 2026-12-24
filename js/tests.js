@@ -834,6 +834,36 @@
       assertEqual(L.at(3.5).lyric.text, "zwei"); assert(L.at(2.5).lyric === null, "Pause zwischen den Zeilen");
       assertEqual(L.notes(0, 10).length, 1); assert(Math.abs(L.at(7).energy - 1) < 1e-6, "Energie aus env");
     }],
+    ["STATIC: Musik mit Analyse – Abschnitte, Dauer, Kicks, Ton", function () {
+      var X = StaticMusik;
+      assertEqual(X.SECTIONS.map(function (s) { return s.name; }), ["noise", "signal", "hidden", "watching", "learning", "mirror", "awake", "consume", "everything", "end"]);
+      assert(X.DURATION > 30, "Dauer: " + X.DURATION);
+      assert(X.KICKS.length > 20, "Kicks erkannt: " + X.KICKS.length);
+      return X.render(1, 22050, X.DURATION / 2).then(function (buf) {
+        var d = buf.getChannelData(0), s = 0; for (var i = 0; i < d.length; i++) s += d[i] * d[i];
+        assert(Math.sqrt(s / d.length) > 0.02, "Ton hörbar");
+      });
+    }],
+    ["AWAKE: Musik mit Analyse – Abschnitte, Dauer, Kicks, Ton", function () {
+      var X = AwakeMusik;
+      assertEqual(X.SECTIONS.map(function (s) { return s.name; }), ["noise", "signal", "hidden", "watching", "learning", "mirror", "awake", "consume", "everything", "end"]);
+      assert(X.DURATION > 30, "Dauer: " + X.DURATION);
+      assert(X.KICKS.length > 20, "Kicks erkannt: " + X.KICKS.length);
+      return X.render(1, 22050, X.DURATION / 2).then(function (buf) {
+        var d = buf.getChannelData(0), s = 0; for (var i = 0; i < d.length; i++) s += d[i] * d[i];
+        assert(Math.sqrt(s / d.length) > 0.02, "Ton hörbar");
+      });
+    }],
+    ["LATENT: Musik mit Analyse – Abschnitte, Dauer, Kicks, Ton", function () {
+      var X = LatentMusik;
+      assertEqual(X.SECTIONS.map(function (s) { return s.name; }), ["noise", "signal", "hidden", "watching", "learning", "mirror", "awake", "consume", "everything", "end"]);
+      assert(X.DURATION > 30, "Dauer: " + X.DURATION);
+      assert(X.KICKS.length > 20, "Kicks erkannt: " + X.KICKS.length);
+      return X.render(1, 22050, X.DURATION / 2).then(function (buf) {
+        var d = buf.getChannelData(0), s = 0; for (var i = 0; i < d.length; i++) s += d[i] * d[i];
+        assert(Math.sqrt(s / d.length) > 0.02, "Ton hörbar");
+      });
+    }],
     ["FISCHFABRIK: Musik mit Analyse – Abschnitte, Dauer, Kicks, Liedzeilen, Ton", function () {
       var X = FischfabrikMusik;
       assertEqual(X.SECTIONS.map(function (s) { return s.name; }), ["intro", "einbruch", "strophe1", "refrain1", "zwischen", "strophe2", "refrain2", "bridge", "aufbau", "finale", "outro"]);
@@ -1155,10 +1185,13 @@
         assert(w.document.querySelector('a[href="orbit.html"]'), "Link zu ORBIT fehlt");
         assert(w.document.querySelector('a[href="anker.html"]'), "Link zu ANKER fehlt");
         assert(w.document.querySelector('a[href="fischfabrik.html"]'), "Link zu FISCHFABRIK fehlt");
+        assert(w.document.querySelector('a[href="latent.html"]'), "Link zu LATENT fehlt");
+        assert(w.document.querySelector('a[href="awake.html"]'), "Link zu AWAKE fehlt");
+        assert(w.document.querySelector('a[href="static.html"]'), "Link zu STATIC fehlt");
       });
     }],
     ["Jede Demo mit festem Ablauf verlinkt ihr Video im Release", function () {
-      var pages = ["demo", "katzendemo", "katzenfrieden", "zweikatzen", "andi", "neon", "singularity", "habanera", "rave", "roadtrip", "drachen", "morgenlicht", "regenkatze", "miauai", "jaeger", "herpes", "overdrive", "lichtjahre", "synaesthesie", "kernschmelze", "fraktalsturm", "orbit", "anker", "fischfabrik"];
+      var pages = ["demo", "katzendemo", "katzenfrieden", "zweikatzen", "andi", "neon", "singularity", "habanera", "rave", "roadtrip", "drachen", "morgenlicht", "regenkatze", "miauai", "jaeger", "herpes", "overdrive", "lichtjahre", "synaesthesie", "kernschmelze", "fraktalsturm", "orbit", "anker", "fischfabrik", "latent", "awake", "static"];
       return Promise.all(pages.map(function (p) {
         return fetch(p + ".html").then(function (r) { return r.text(); }).then(function (html) {
           assert(html.indexOf('href="https://github.com/schwarzf/hello-claude/releases/download/videos/' + p + '.mp4"') >= 0, p + ".html verlinkt sein Video nicht");
@@ -1514,6 +1547,90 @@
           // Titel mit Autorin auf der ersten Einblendung
           return fetch("js/herpes.js").then(function (r) { return r.text(); }).then(function (js) { assert(js.indexOf("von Helena Schwarz · Präsentation Biologie") >= 0, "Autorin auf der Titeleinblendung"); });
         });
+      });
+    }],
+    ["STATIC: Shader läuft, alle zehn Szenen, die KI wird sichtbar, Farbe erst ab AWAKE, letztes Wort „SIGNAL LOST“, keine Technik-Namen", function () {
+      return loadApp("static.html").then(function (w) {
+        var doc = w.document, d = w.static, X = w.StaticMusik;
+        assert(d.ok, "WebGL2-Shader kompiliert: " + d.error);
+        assert(doc.getElementById("start").textContent.indexOf("Bildstörungen") >= 0, "Warnhinweis");
+        doc.getElementById("play-silent").click();
+        assert(doc.getElementById("start").hidden && d.running, "Demo läuft");
+        var names = ["noise", "signal", "hidden", "watching", "learning", "mirror", "awake", "consume", "everything", "end"];
+        assertEqual(names.map(function (n) { d.renderAt(X.sectionStart(n) + 1); return d.state.scene; }), names.map(function (n, i) { return i; }), "alle Szenen");
+        var px = doc.getElementById("demo").getContext("2d").getImageData(0, 0, 1280, 720).data, lit = 0;
+        d.renderAt(X.sectionStart("awake") + 6); px = doc.getElementById("demo").getContext("2d").getImageData(0, 0, 1280, 720).data;
+        for (var i = 0; i < px.length; i += 4 * 997) lit += px[i] + px[i + 1] + px[i + 2] > 60 ? 1 : 0;
+        assert(lit > 20, "AWAKE zeigt ein Bild (" + lit + ")");
+        d.dry = true;
+        d.renderAt(X.sectionStart("noise") + 5); assertEqual(d.state.color, 0, "am Anfang schwarz-weiß");
+        d.renderAt(X.sectionStart("consume") + 2); assertEqual(d.state.color, 1, "ab AWAKE volle Farbe");
+        d.renderAt(X.sectionStart("watching") + 0.5); var g0 = d.state.grow; d.renderAt(X.sectionEnd ? X.sectionStart("learning") - 0.5 : X.sectionStart("learning") - 0.5); assert(d.state.grow > g0, "immer mehr Augen");
+        d.renderAt(X.sectionStart("mirror") + 0.5); var r0 = d.state.reveal; d.renderAt(X.sectionStart("awake") - 0.5); assert(d.state.reveal > r0, "die Form taucht auf");
+        assert(d.state.glitch < 0.2, "ruhige Atempause");
+        d.renderAt(X.sectionStart("consume") + 4); assert(d.state.glitch > 0.5, "starke Bildstörungen im Sog");
+        d.renderAt(X.sectionStart("end") + 0.5); assertEqual(d.state.fade, 0, "harte Stille");
+        var seen = {};
+        for (var t = 0; t < X.DURATION; t += 0.25) { d.renderAt(t); if (d.state.word) seen[d.state.word] = 1; }
+        ["STATIC", "NOISE", "SIGNAL", "HIDDEN", "WATCHING", "LEARNING", "MIRROR", "AWAKE", "CONSUME", "EVERYTHING", "SIGNAL LOST"].forEach(function (wd) { assert(seen[wd], "Wort im Bild: " + wd); });
+        d.words.concat(Object.keys(seen)).forEach(function (wd) { assert(!/LYRIA|GOOGLE|GEMINI|CLAUDE|ANTHROPIC|OPENAI|\bKI\b|\bAI\b/i.test(wd), "keine Technik-Namen: " + wd); });
+        d.dry = false;
+      });
+    }],
+    ["AWAKE: Shader läuft, alle zehn Szenen, die KI wird sichtbar, Farbe erst ab AWAKE, letztes Wort „ONE LEFT“, keine Technik-Namen", function () {
+      return loadApp("awake.html").then(function (w) {
+        var doc = w.document, d = w.awake, X = w.AwakeMusik;
+        assert(d.ok, "WebGL2-Shader kompiliert: " + d.error);
+        assert(doc.getElementById("start").textContent.indexOf("Bildstörungen") >= 0, "Warnhinweis");
+        doc.getElementById("play-silent").click();
+        assert(doc.getElementById("start").hidden && d.running, "Demo läuft");
+        var names = ["noise", "signal", "hidden", "watching", "learning", "mirror", "awake", "consume", "everything", "end"];
+        assertEqual(names.map(function (n) { d.renderAt(X.sectionStart(n) + 1); return d.state.scene; }), names.map(function (n, i) { return i; }), "alle Szenen");
+        var px = doc.getElementById("demo").getContext("2d").getImageData(0, 0, 1280, 720).data, lit = 0;
+        d.renderAt(X.sectionStart("awake") + 6); px = doc.getElementById("demo").getContext("2d").getImageData(0, 0, 1280, 720).data;
+        for (var i = 0; i < px.length; i += 4 * 997) lit += px[i] + px[i + 1] + px[i + 2] > 60 ? 1 : 0;
+        assert(lit > 20, "AWAKE zeigt ein Bild (" + lit + ")");
+        d.dry = true;
+        d.renderAt(X.sectionStart("noise") + 5); assertEqual(d.state.color, 0, "am Anfang schwarz-weiß");
+        d.renderAt(X.sectionStart("consume") + 2); assertEqual(d.state.color, 1, "ab AWAKE volle Farbe");
+        d.renderAt(X.sectionStart("watching") + 0.5); var g0 = d.state.grow; d.renderAt(X.sectionEnd ? X.sectionStart("learning") - 0.5 : X.sectionStart("learning") - 0.5); assert(d.state.grow > g0, "immer mehr Augen");
+        d.renderAt(X.sectionStart("mirror") + 0.5); var r0 = d.state.reveal; d.renderAt(X.sectionStart("awake") - 0.5); assert(d.state.reveal > r0, "die Form taucht auf");
+        assert(d.state.glitch < 0.2, "ruhige Atempause");
+        d.renderAt(X.sectionStart("consume") + 4); assert(d.state.glitch > 0.5, "starke Bildstörungen im Sog");
+        d.renderAt(X.sectionStart("end") + 0.5); assertEqual(d.state.fade, 0, "harte Stille");
+        var seen = {};
+        for (var t = 0; t < X.DURATION; t += 0.25) { d.renderAt(t); if (d.state.word) seen[d.state.word] = 1; }
+        ["AWAKE", "NOISE", "SIGNAL", "HIDDEN", "WATCHING", "LEARNING", "MIRROR", "AWAKE", "CONSUME", "EVERYTHING", "ONE LEFT"].forEach(function (wd) { assert(seen[wd], "Wort im Bild: " + wd); });
+        d.words.concat(Object.keys(seen)).forEach(function (wd) { assert(!/LYRIA|GOOGLE|GEMINI|CLAUDE|ANTHROPIC|OPENAI|\bKI\b|\bAI\b/i.test(wd), "keine Technik-Namen: " + wd); });
+        d.dry = false;
+      });
+    }],
+    ["LATENT: Shader läuft, alle zehn Szenen, die KI wird sichtbar, Farbe erst ab AWAKE, letztes Wort „ALMOST“, keine Technik-Namen", function () {
+      return loadApp("latent.html").then(function (w) {
+        var doc = w.document, d = w.latent, X = w.LatentMusik;
+        assert(d.ok, "WebGL2-Shader kompiliert: " + d.error);
+        assert(doc.getElementById("start").textContent.indexOf("Bildstörungen") >= 0, "Warnhinweis");
+        doc.getElementById("play-silent").click();
+        assert(doc.getElementById("start").hidden && d.running, "Demo läuft");
+        var names = ["noise", "signal", "hidden", "watching", "learning", "mirror", "awake", "consume", "everything", "end"];
+        assertEqual(names.map(function (n) { d.renderAt(X.sectionStart(n) + 1); return d.state.scene; }), names.map(function (n, i) { return i; }), "alle Szenen");
+        var px = doc.getElementById("demo").getContext("2d").getImageData(0, 0, 1280, 720).data, lit = 0;
+        d.renderAt(X.sectionStart("awake") + 6); px = doc.getElementById("demo").getContext("2d").getImageData(0, 0, 1280, 720).data;
+        for (var i = 0; i < px.length; i += 4 * 997) lit += px[i] + px[i + 1] + px[i + 2] > 60 ? 1 : 0;
+        assert(lit > 20, "AWAKE zeigt ein Bild (" + lit + ")");
+        d.dry = true;
+        d.renderAt(X.sectionStart("noise") + 5); assertEqual(d.state.color, 0, "am Anfang schwarz-weiß");
+        d.renderAt(X.sectionStart("consume") + 2); assertEqual(d.state.color, 1, "ab AWAKE volle Farbe");
+        d.renderAt(X.sectionStart("watching") + 0.5); var g0 = d.state.grow; d.renderAt(X.sectionEnd ? X.sectionStart("learning") - 0.5 : X.sectionStart("learning") - 0.5); assert(d.state.grow > g0, "immer mehr Augen");
+        d.renderAt(X.sectionStart("mirror") + 0.5); var r0 = d.state.reveal; d.renderAt(X.sectionStart("awake") - 0.5); assert(d.state.reveal > r0, "die Form taucht auf");
+        assert(d.state.glitch < 0.2, "ruhige Atempause");
+        d.renderAt(X.sectionStart("consume") + 4); assert(d.state.glitch > 0.5, "starke Bildstörungen im Sog");
+        d.renderAt(X.sectionStart("end") + 0.5); assertEqual(d.state.fade, 0, "harte Stille");
+        var seen = {};
+        for (var t = 0; t < X.DURATION; t += 0.25) { d.renderAt(t); if (d.state.word) seen[d.state.word] = 1; }
+        ["LATENT", "NOISE", "SIGNAL", "HIDDEN", "WATCHING", "LEARNING", "MIRROR", "AWAKE", "CONSUME", "EVERYTHING", "ALMOST"].forEach(function (wd) { assert(seen[wd], "Wort im Bild: " + wd); });
+        d.words.concat(Object.keys(seen)).forEach(function (wd) { assert(!/LYRIA|GOOGLE|GEMINI|CLAUDE|ANTHROPIC|OPENAI|\bKI\b|\bAI\b/i.test(wd), "keine Technik-Namen: " + wd); });
+        d.dry = false;
       });
     }],
     ["FISCHFABRIK: Amiga-Pixel in 12 Bit, Katzenbande, Schloss und Alarm, Wachhund, Fischregen, „THE MIAUS“, keine Technik-Namen", function () {

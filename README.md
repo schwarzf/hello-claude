@@ -174,6 +174,90 @@ Musik (`js/geschichte-musik.js`): eigene Komposition mit eigenem Tempo und
 eigener Stimmung pro Szene – leicht (96 BPM), spannend (120 BPM), ruhig mit
 Spieluhr, zögerlich mit Tür-Knarren, romantisch mit Harfe und Streichern.
 
+## STATIC 📺
+
+`static.html` (von der Taskliste verlinkt, auch als Video im Release „videos“) ist
+eine Shader-Demo (WebGL2) im Geist von SINGULARITY: Eine KI verbirgt sich
+erst im Rauschen, wird immer deutlicher sichtbar und vereinnahmt am Ende fast
+alles. LATENT, AWAKE und STATIC teilen dieselben zehn Szenen
+(`js/latent-engine.js`), haben aber je einen eigenen instrumentalen Song
+(erzeugt mit Lyria 3.5, Prompt `tools/audio/prompts/latent.txt`), einen eigenen
+Ablauf, eigene Farben und ein eigenes letztes Wort.
+
+Hier: die verrauschte Fassung (Variante 3): Rauschen von der ersten Sekunde, keine Stille vor dem Ende. Die verborgene Form ist eine kantige Maske, die Farben sind Phosphorgrün, Magenta und Weißblau, dazu Bildröhren-Zeilen, das letzte Wort ist „SIGNAL LOST“.
+
+| Wort | Bild |
+| --- | --- |
+| NOISE | Bildrauschen, darin blitzt die Form auf den Kicks für Bruchteile auf |
+| SIGNAL | Flug durch eine Punktwolke, die sich auf den Kicks kurz zum Gitter ordnet |
+| HIDDEN | Bergketten aus Linien; bei jedem Lichtblitz sieht man die riesige Form dahinter |
+| WATCHING | überall öffnen sich Augen mit gemusterter Iris, sie folgen einem Punkt und blinzeln im Takt |
+| LEARNING | ein neuronales Netz wächst, Lichtimpulse laufen durch die Verbindungen |
+| MIRROR | Atempause: eine Kugel aus flüssigem Chrom, auf ihrer Oberfläche drückt sich die Form durch |
+| AWAKE | Lichtblitz, die Farbe bricht herein; Zoom hinaus auf eine riesige Netz-Kugel |
+| CONSUME | die Welt zerfällt in Farbblöcke und wird in einen immer schnelleren Tunnel gesogen |
+| EVERYTHING | ein Kaleidoskop-Fraktal füllt das ganze Bild |
+| – | Stille; ein warmer Lichtpunkt bleibt, das Netz umkreist ihn, ohne ihn zu berühren |
+
+Erst schwarz-weiß, ab AWAKE volle Farbe; Bildstörungen und Farbsäume wachsen
+mit der Macht der KI. Jedes Bild ist eine reine Funktion der Zeit.
+
+## AWAKE 🧠
+
+`awake.html` (von der Taskliste verlinkt, auch als Video im Release „videos“) ist
+eine Shader-Demo (WebGL2) im Geist von SINGULARITY: Eine KI verbirgt sich
+erst im Rauschen, wird immer deutlicher sichtbar und vereinnahmt am Ende fast
+alles. LATENT, AWAKE und STATIC teilen dieselben zehn Szenen
+(`js/latent-engine.js`), haben aber je einen eigenen instrumentalen Song
+(erzeugt mit Lyria 3.5, Prompt `tools/audio/prompts/latent.txt`), einen eigenen
+Ablauf, eigene Farben und ein eigenes letztes Wort.
+
+Hier: die schnelle Fassung (Variante 1): fast 25 s Stille, dann durchgehend Drum and Bass. Die verborgene Form ist ein Auge, die Farben sind Rot, Orange und Violett, alles 1,6-mal so schnell, das letzte Wort ist „ONE LEFT“.
+
+| Wort | Bild |
+| --- | --- |
+| NOISE | Bildrauschen, darin blitzt die Form auf den Kicks für Bruchteile auf |
+| SIGNAL | Flug durch eine Punktwolke, die sich auf den Kicks kurz zum Gitter ordnet |
+| HIDDEN | Bergketten aus Linien; bei jedem Lichtblitz sieht man die riesige Form dahinter |
+| WATCHING | überall öffnen sich Augen mit gemusterter Iris, sie folgen einem Punkt und blinzeln im Takt |
+| LEARNING | ein neuronales Netz wächst, Lichtimpulse laufen durch die Verbindungen |
+| MIRROR | Atempause: eine Kugel aus flüssigem Chrom, auf ihrer Oberfläche drückt sich die Form durch |
+| AWAKE | Lichtblitz, die Farbe bricht herein; Zoom hinaus auf eine riesige Netz-Kugel |
+| CONSUME | die Welt zerfällt in Farbblöcke und wird in einen immer schnelleren Tunnel gesogen |
+| EVERYTHING | ein Kaleidoskop-Fraktal füllt das ganze Bild |
+| – | Stille; ein warmer Lichtpunkt bleibt, das Netz umkreist ihn, ohne ihn zu berühren |
+
+Erst schwarz-weiß, ab AWAKE volle Farbe; Bildstörungen und Farbsäume wachsen
+mit der Macht der KI. Jedes Bild ist eine reine Funktion der Zeit.
+
+## LATENT 👁️
+
+`latent.html` (von der Taskliste verlinkt, auch als Video im Release „videos“) ist
+eine Shader-Demo (WebGL2) im Geist von SINGULARITY: Eine KI verbirgt sich
+erst im Rauschen, wird immer deutlicher sichtbar und vereinnahmt am Ende fast
+alles. LATENT, AWAKE und STATIC teilen dieselben zehn Szenen
+(`js/latent-engine.js`), haben aber je einen eigenen instrumentalen Song
+(erzeugt mit Lyria 3.5, Prompt `tools/audio/prompts/latent.txt`), einen eigenen
+Ablauf, eigene Farben und ein eigenes letztes Wort.
+
+Hier: die ruhige Fassung (Variante 2) mit langer Atempause. Die verborgene Form ist ein Gesicht, die Farben sind Bernstein, Cyan und Violett, das letzte Wort ist „ALMOST“.
+
+| Wort | Bild |
+| --- | --- |
+| NOISE | Bildrauschen, darin blitzt die Form auf den Kicks für Bruchteile auf |
+| SIGNAL | Flug durch eine Punktwolke, die sich auf den Kicks kurz zum Gitter ordnet |
+| HIDDEN | Bergketten aus Linien; bei jedem Lichtblitz sieht man die riesige Form dahinter |
+| WATCHING | überall öffnen sich Augen mit gemusterter Iris, sie folgen einem Punkt und blinzeln im Takt |
+| LEARNING | ein neuronales Netz wächst, Lichtimpulse laufen durch die Verbindungen |
+| MIRROR | Atempause: eine Kugel aus flüssigem Chrom, auf ihrer Oberfläche drückt sich die Form durch |
+| AWAKE | Lichtblitz, die Farbe bricht herein; Zoom hinaus auf eine riesige Netz-Kugel |
+| CONSUME | die Welt zerfällt in Farbblöcke und wird in einen immer schnelleren Tunnel gesogen |
+| EVERYTHING | ein Kaleidoskop-Fraktal füllt das ganze Bild |
+| – | Stille; ein warmer Lichtpunkt bleibt, das Netz umkreist ihn, ohne ihn zu berühren |
+
+Erst schwarz-weiß, ab AWAKE volle Farbe; Bildstörungen und Farbsäume wachsen
+mit der Macht der KI. Jedes Bild ist eine reine Funktion der Zeit.
+
 ## FISCHFABRIK 🐟
 
 `fischfabrik.html` (von der Taskliste verlinkt, auch als Video im Release
@@ -800,6 +884,9 @@ python3 -m http.server 8000
 - **Unit-Tests** für SYNÄSTHESIE (`js/synaesthesie-musik.js`): Tempo, Abschnitte, Kicks in den Drops, Melodietöne, Ton; der UI-Test prüft alle Szenen, Farbtropfen zur Melodie, Gestaltwechsel der Superformen, das Kaleidoskop auf der Kick, viele Farbtöne und dass außer dem Logo kein Text erscheint
 - **Unit-Tests** für KERNSCHMELZE (`js/kernschmelze-musik.js`): Hardcore-Tempo, neun Abschnitte, Kicks auf fast jedem Schlag in den Drops, Melodietöne, Ton; der UI-Test prüft alle Szenen, den überhitzenden Kern, Blitze zur Melodie, Glitch, Kaleidoskop, dass Blitze nur am Drop-Einsatz und die Farbumkehr höchstens alle zwei Takte kommt, und dass nur das Logo als Text erscheint
 - **Unit-Tests** für FRAKTALSTURM (`js/fraktalsturm-musik.js`): Hardstyle-Tempo, acht Abschnitte, Kicks in den Drops, Melodietöne, Ton; der UI-Test prüft alle Szenen, die Tauchfahrt hinein und wieder heraus, die Julia-Menge zur Melodie, den pumpenden Mandelbulb, die Sierpinski-Faltung auf der Kick, den Kopierer-Look und dass nur das Logo als Text erscheint
+- **Unit-Tests** für STATIC (`js/static-musik.js`): Abschnitte, Dauer, Kicks, Ton; der UI-Test prüft alle Szenen und dass keine Technik-Namen im Bild stehen
+- **Unit-Tests** für AWAKE (`js/awake-musik.js`): Abschnitte, Dauer, Kicks, Ton; der UI-Test prüft alle Szenen und dass keine Technik-Namen im Bild stehen
+- **Unit-Tests** für LATENT (`js/latent-musik.js`): Abschnitte, Dauer, Kicks, Ton; der UI-Test prüft alle Szenen und dass keine Technik-Namen im Bild stehen
 - **Unit-Tests** für FISCHFABRIK (`js/fischfabrik-musik.js`): Abschnitte, Dauer, Kicks, Liedzeilen, Ton; der UI-Test prüft alle Szenen, 4×4-Pixel und 12-Bit-Farben, Schloss und Alarm, Hund, Fischregen, „THE MIAUS“ im Bild und dass keine Technik-Namen im Bild stehen
 - **Unit-Tests** für ANKER (`js/anker-musik.js`): Tempo, Abschnitte, Liedzeilen in Reihenfolge, leise Bridge, Ton; der UI-Test prüft alle Szenen, echte 4×4-Pixelblöcke, nur 12-Bit-Farben, die 5×7-Schrift, das gekappte Tau, eingeholte und gesetzte Segel, Blitze nur im Sturm, den Kraken nur im Sturm, Kanonen auf der Kick, Fische, Feuerwerk, Liedzeilen, Abspann ohne Technik- oder Herstellernamen und Guru Meditation
 - **Unit-Tests** für ORBIT (`js/orbit-musik.js`): Abschnitte, Stilwechsel nach gut einer Minute, leiser Anfang und lauter Drop, Kicks, Ton; der UI-Test prüft alle Szenen, den mit dem Schlag tickenden Begleiter, Mandelbrot dann Sierpinski, die Umlaufbahnen, den beschleunigenden Tesserakt, Bernstein nur im Finale, die schwarze Stille vor dem Drop und die englischen Texte
@@ -869,6 +956,9 @@ CSS oder JS die Nummer in allen HTML-Dateien erhöhen.
 | `tools/neu-demo.js` | Gerüst-Generator für neue Demos |
 | `tools/video/bilder.js` | Kontaktbogen einer Demo |
 | `tools/stempel.sh` | Cache-Stempel setzen |
+| `static.html` | Demo STATIC (`js/static.js`, `js/static-musik.js`, `css/static.css`, `audio/static.mp3`) |
+| `awake.html` | Demo AWAKE (`js/awake.js`, `js/awake-musik.js`, `css/awake.css`, `audio/awake.mp3`) |
+| `latent.html` | Demo LATENT (`js/latent.js`, gemeinsame Szenen für LATENT, AWAKE und STATIC in `js/latent-engine.js`, `js/latent-musik.js`, `css/latent.css`, `audio/latent.mp3`) |
 | `fischfabrik.html` | Demo FISCHFABRIK (`js/fischfabrik.js`, `js/fischfabrik-musik.js`, `css/fischfabrik.css`, `audio/fischfabrik.mp3`) |
 | `anker.html` | Amiga-Demo ANKER mit Piratenkatzen (`js/anker.js`, `js/anker-musik.js`, `css/anker.css`, `audio/anker.mp3`) |
 | `orbit.html` | Minimalistische Demo ORBIT (`js/orbit.js`, `js/orbit-musik.js`, `css/orbit.css`, `audio/orbit.mp3`) |
