@@ -1579,6 +1579,10 @@
       return loadApp("ignite.html").then(function (w) {
         var doc = w.document, d = w.ignite, X = w.IgniteMusik;
         assert(doc.getElementById("start").textContent.indexOf("Lichtblitze") >= 0, "Warnhinweis");
+        ["play", "play-silent"].forEach(function (id) {   // nichts darf über den Start-Knöpfen liegen
+          var r = doc.getElementById(id).getBoundingClientRect(), top = doc.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+          assert(top && (top.id === id || top.closest("#" + id)), "Knopf " + id + " antippbar, darüber liegt: " + (top && (top.id || top.tagName)));
+        });
         return waitFor(function () { return d.ok || d.error; }, 20000).then(function () {
           if (!w.navigator.gpu) return;   // Browser ohne WebGPU: die Seite zeigt den Hinweis aufs Video
           assert(d.ok, "WebGPU bereit: " + d.error);

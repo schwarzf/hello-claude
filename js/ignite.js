@@ -150,7 +150,7 @@
     "@group(0) @binding(1) var<storage, read> ps: array<P>;",
     "struct VO { @builtin(position) p: vec4f, @location(0) uv: vec2f, @location(1) col: vec3f };",
     "@vertex fn vs(@builtin(vertex_index) vi: u32, @builtin(instance_index) ii: u32) -> VO {",
-    "  let c = array<vec2f, 6>(vec2f(-1, -1), vec2f(1, -1), vec2f(-1, 1), vec2f(-1, 1), vec2f(1, -1), vec2f(1, 1))[vi];",
+    "  var quad = array<vec2f, 6>(vec2f(-1.0, -1.0), vec2f(1.0, -1.0), vec2f(-1.0, 1.0), vec2f(-1.0, 1.0), vec2f(1.0, -1.0), vec2f(1.0, 1.0)); let c = quad[vi];",
     "  let q = ps[ii]; var o: VO;",
     "  o.p = vec4f(q.pos.x + c.x * q.pos.z / u.aspect, q.pos.y + c.y * q.pos.z, 0.0, 1.0);",
     "  o.uv = c; o.col = q.col.rgb; return o; }",
@@ -232,7 +232,7 @@
     "@group(0) @binding(2) var smp: sampler;",
     "@fragment fn fs(i: VF) -> @location(0) vec4f {",
     "  let dir = u.extra.yz; let px = dir / vec2f(textureDimensions(src));",
-    "  let w = array<f32, 5>(0.227, 0.194, 0.122, 0.054, 0.016); var c = textureSample(src, smp, i.uv).rgb * w[0];",
+    "  var w = array<f32, 5>(0.227, 0.194, 0.122, 0.054, 0.016); var c = textureSample(src, smp, i.uv).rgb * w[0];",
     "  for (var k = 1; k < 5; k++) { let o = px * f32(k) * 1.8; c += (textureSample(src, smp, i.uv + o).rgb + textureSample(src, smp, i.uv - o).rgb) * w[k]; }",
     "  if (u.extra.w > 0.5) { c = max(c - vec3f(0.9), vec3f(0.0)); }",
     "  return vec4f(c, 1.0); }"
