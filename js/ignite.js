@@ -60,7 +60,9 @@
     "  energy: f32, flash: f32, hue: f32, aspect: f32, nTarget: f32, n: f32, res: vec2f, cam: vec4f, extra: vec4f };",
     "@group(0) @binding(0) var<uniform> u: U;",
     "const PI = 3.14159265;",
-    "fn h1(n: f32) -> f32 { return fract(sin(n * 127.1 + 311.7) * 43758.5453); }",
+    "fn pcg(v: u32) -> u32 { let st = v * 747796405u + 2891336453u; let w = ((st >> ((st >> 28u) + 4u)) ^ st) * 277803737u; return (w >> 22u) ^ w; }",
+    // ganzzahliger Hash: auch bei 65 536 Partikeln jeder Wert eigen (sin-Hash wäre in f32 zu grob)
+    "fn h1(n: f32) -> f32 { return f32(pcg(pcg(bitcast<u32>(n)))) / 4294967295.0; }",
     "fn hsv(h: f32, s: f32, v: f32) -> vec3f { let k = vec3f(1.0, 2.0 / 3.0, 1.0 / 3.0); let p = abs(fract(vec3f(h) + k) * 6.0 - 3.0); return v * mix(vec3f(1.0), clamp(p - 1.0, vec3f(0.0), vec3f(1.0)), s); }",
     "fn rot(a: f32) -> mat2x2f { let c = cos(a); let s = sin(a); return mat2x2f(c, s, -s, c); }"
   ].join("\n");
@@ -137,7 +139,7 @@
     "  let size = mix(clamp(persp * 0.0055, 0.0012, 0.0075), 0.0042, flat) * (0.6 + 0.8 * h1(i * 2.9));",
     "  let fade = mix(smoothstep(0.25, 1.2, z), 1.0, flat);",
     "  let ca = colr(fa, i, t, pa); let cb = colr(fb, i, t, pb);",
-    "  let br = (0.55 + 0.9 * u.energy + 0.8 * u.kick) * fade;",
+    "  let br = (0.35 + 0.55 * u.energy + 0.45 * u.kick) * fade;",
     "  ps[ii].pos = vec4f(sx, sy, size, z);",
     "  ps[ii].col = vec4f(mix(ca, cb, k) * br, 1.0);",
     "}"
@@ -212,7 +214,7 @@
     "    for (var i = 0; i < 48; i++) { let q = ro + rd * d; let s = gyroid(q * 1.6) / 1.6 * 0.7; glow += 0.012 / (0.02 + abs(s));",
     "      if (s < 0.002) { hit = 1.0; break; } d += s; if (d > 12.0) { break; } }",
     "    let q = ro + rd * d; let band = 0.5 + 0.5 * sin(q.z * 2.0 - t * 6.0);",
-    "    col = hsv(u.hue + 0.05 * sin(q.z), 0.75, 1.0) * (glow * 0.03 * (0.35 + band * (0.8 + 1.8 * k)));",
+    "    col = hsv(u.hue + 0.05 * sin(q.z), 0.75, 1.0) * (glow * 0.09 * (0.35 + band * (0.8 + 1.8 * k)));",
     "    col *= exp(-d * 0.2); col += hsv(u.hue + 0.1, 0.6, 1.0) * hit * exp(-d * 0.4) * 0.06;",
     "  } else if (m == 6) {",                                     // Tiefe, Wellenringe
     "    let w = 0.5 + 0.5 * sin(r * 18.0 - t * 1.5); col = hsv(u.hue, 0.6, 0.12) * (1.0 - r * 0.5) + hsv(u.hue, 0.5, 1.0) * pow(w, 30.0) * 0.06 * exp(-r);",
@@ -232,7 +234,7 @@
     "  let dir = u.extra.yz; let px = dir / vec2f(textureDimensions(src));",
     "  let w = array<f32, 5>(0.227, 0.194, 0.122, 0.054, 0.016); var c = textureSample(src, smp, i.uv).rgb * w[0];",
     "  for (var k = 1; k < 5; k++) { let o = px * f32(k) * 1.8; c += (textureSample(src, smp, i.uv + o).rgb + textureSample(src, smp, i.uv - o).rgb) * w[k]; }",
-    "  if (u.extra.w > 0.5) { c = max(c - vec3f(0.6), vec3f(0.0)); }",
+    "  if (u.extra.w > 0.5) { c = max(c - vec3f(0.9), vec3f(0.0)); }",
     "  return vec4f(c, 1.0); }"
   ].join("\n");
 
@@ -397,7 +399,7 @@
     if (hard) flash = Math.max(flash, a.kick * 0.06);
     var hue = sc.hue + (sec === "drop2" ? 0.12 * Math.sin(t * 0.4) : 0);
     // Kamera: Drehung, Neigung, Abstand
-    var cam = [t * (hard ? 0.35 : 0.15) + a.kick * 0.05, 0.35 * Math.sin(t * 0.17) + (sec === "strophe2" ? 0.35 : 0), sec === "strophe1" ? 2.2 : sec === "strophe2" ? 2.6 : sec === "drop2" ? 3.6 - 0.4 * a.kick : 3.4 - 0.25 * a.kick, 0];
+    var cam = [t * (hard ? 0.35 : 0.15) + a.kick * 0.05, 0.35 * Math.sin(t * 0.17) + (sec === "strophe2" ? 0.35 : sec === "drop2" || sec === "hook2" ? 0.75 : 0), sec === "strophe1" ? 2.2 : sec === "strophe2" ? 2.6 : sec === "drop2" ? 3.6 - 0.4 * a.kick : 3.4 - 0.25 * a.kick, 0];
     var tt = t * ({ drop1: 1.5, drop2: 1.7, hook1: 1.4, hook2: 1.6 }[sec] || 1);
     return { a: a, sec: sec, T: T, len: len, word: word, overlay: w && !w[3] ? w[2] : "", cd: cd,
       u: { time: tt, T: T, kick: a.kick, beat: a.beatPhase, bg: sc.bg, formA: formA, formB: formB, mixK: mixK, energy: energy, flash: flash, hue: hue, cam: cam, beatLen: 60 / M.BPM * 4 } };

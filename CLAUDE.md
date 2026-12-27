@@ -37,3 +37,6 @@ er testet auf dem iPad (Safari).
 - `tools/video/render.js` – Video (30 fps, H.264 CRF 18, BT.709); `--teil`, `--ton`, `--parallel`, `--vorschau`, `--max`.
 - `tools/test/run.js` – alle Tests in 4 parallelen Browsern (~20 s); `--nur <wort>`.
 - Seiten laden mit `?test=1` eine kleine Shader-Auflösung (nur für Tests).
+- WebGPU (Beispiel `js/ignite.js`): headless nie die WebGPU-Fläche anzeigen (zerstört das Gerät);
+  fürs Video `frame: "<name>.capture(t)"` mit Zurücklesen – render.js/bilder.js warten auf Promises.
+  Zufall im Shader nur per Ganzzahl-Hash (PCG), sin-Hash verklumpt bei vielen Partikeln.

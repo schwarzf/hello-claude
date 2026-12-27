@@ -1575,16 +1575,29 @@
         });
       });
     }],
-    ["IGNITE: alle Szenen, startet ohne Ton, keine Technik-Namen im Bild", function () {
+    ["IGNITE: WebGPU läuft, alle Szenen, Partikel-Formen und Hintergründe wechseln, Bild nicht schwarz, keine eingeblendeten Wörter", function () {
       return loadApp("ignite.html").then(function (w) {
         var doc = w.document, d = w.ignite, X = w.IgniteMusik;
-        doc.getElementById("play-silent").click();
-        assert(doc.getElementById("start").hidden && d.running, "Demo läuft");
-        var names = ["intro", "strophe1", "zuendung", "drop1", "hook1", "strophe2", "stille", "countdown", "drop2", "hook2", "outro"];
-        assertEqual(names.map(function (n) { d.renderAt(X.sectionStart(n) + 1); return d.state.scene; }), names.map(function (n, i) { return i; }), "alle Szenen");
-        d.dry = true;
-        for (var t = 0; t < X.DURATION; t += 0.5) { d.renderAt(t); if (d.state.word) assert(!/LYRIA|GOOGLE|GEMINI|CLAUDE|ANTHROPIC/i.test(d.state.word), "keine Technik-Namen: " + d.state.word); }
-        d.dry = false;
+        assert(doc.getElementById("start").textContent.indexOf("Lichtblitze") >= 0, "Warnhinweis");
+        return waitFor(function () { return d.ok || d.error; }, 20000).then(function () {
+          if (!w.navigator.gpu) return;   // Browser ohne WebGPU: die Seite zeigt den Hinweis aufs Video
+          assert(d.ok, "WebGPU bereit: " + d.error);
+          var names = ["intro", "strophe1", "zuendung", "drop1", "hook1", "strophe2", "stille", "countdown", "drop2", "hook2", "outro"];
+          d.dry = true;
+          assertEqual(names.map(function (n) { d.renderAt(X.sectionStart(n) + 1); return d.state.scene; }), names.map(function (n, i) { return i; }), "alle Szenen");
+          var forms = {}, bgs = {};
+          for (var t = 0; t < X.DURATION; t += 0.25) { d.renderAt(t); forms[d.state.formA] = forms[d.state.formB] = 1; bgs[d.state.bg] = 1; assertEqual(d.state.word, "", "keine eingeblendeten Wörter bei " + t.toFixed(2)); }
+          assert(Object.keys(forms).length >= 8, "mindestens 8 Partikel-Formen: " + Object.keys(forms));
+          assert(Object.keys(bgs).length >= 9, "mindestens 9 Hintergründe: " + Object.keys(bgs));
+          d.renderAt(X.sectionStart("drop1") + 0.1); assert(d.state.flash > 0.5, "Blitz beim ersten Drop");
+          d.renderAt(X.sectionStart("stille") + 3); assert(d.state.energy < 0.1, "Stille ist ruhig");
+          d.dry = false;
+          return d.capture(X.sectionStart("drop1") + 6).then(function () {
+            var px = doc.getElementById("demo").getContext("2d").getImageData(0, 0, 1280, 720).data, sum = 0;
+            for (var i = 0; i < px.length; i += 4 * 97) sum += px[i] + px[i + 1] + px[i + 2];
+            assert(sum / (px.length / (4 * 97)) > 30, "Bild beim Drop nicht schwarz");
+          });
+        });
       });
     }],
     ["2027: Countdown, Funken formen 2027, Sonnenaufgang, RUN · BREATHE · LAUGH · LOVE, Aufstehen im Regen, zwölf Monate, Gipfel, keine Technik-Namen", function () {
