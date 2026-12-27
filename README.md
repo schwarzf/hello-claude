@@ -15,6 +15,8 @@ SVG-Grafiken, Schriften „Bangers“ und „Comic Neue“ von Google Fonts).
 - Sortierung: offene vor erledigten, dann nach Priorität und Fälligkeit
 - Überfällige Tasks werden rot markiert
 - „Erledigte löschen“ räumt abgeschlossene Tasks auf
+- Oben auf der Taskliste: Karten zu den Demos und Spielen sowie ein Link zu
+  [Livelongwise](https://livelongwise.com) („Gesund lange leben: was Studien wirklich zeigen“, öffnet in neuem Tab)
 
 ## Katzen-Morphing 🐱
 
@@ -173,6 +175,31 @@ die Tür) – live oder als Video (Release „videos“: `zweikatzen.mp4`, 105 S
 Musik (`js/geschichte-musik.js`): eigene Komposition mit eigenem Tempo und
 eigener Stimmung pro Szene – leicht (96 BPM), spannend (120 BPM), ruhig mit
 Spieluhr, zögerlich mit Tür-Knarren, romantisch mit Harfe und Streichern.
+
+## 2027 🌅
+
+`aufbruch2027.html` (von der Taskliste verlinkt, auch als Video im Release
+„videos“) ist eine motivierende Demo zum neuen Jahr (Canvas 2D, 1280×720).
+Die Musik (`audio/aufbruch2027.mp3`) ist „Rise Up“, eine Neujahrshymne aus
+Pop-Rock und Dance mit warmer Frauenstimme und Chor, erzeugt mit Lyria 3.5
+(Prompt und eigener Text: `tools/audio/prompts/aufbruch2027.txt`). Analyse und
+Liedzeilen stehen in `js/aufbruch2027-musik.js`; die Zeilen laufen dezent unten mit.
+
+Die Szenen (`js/aufbruch2027.js`):
+
+1. **Countdown** – Nacht über der Stadt, die Uhr läuft auf Mitternacht, „3 · 2 · 1“
+2. **Mitternacht** – weißer Blitz, die Funken eines Feuerwerks formen „2027“, „HAPPY NEW YEAR“
+3. **Feuerwerk** – Raketen auf jeder Kick, Konfetti
+4. **Abschied von 2026** – die alte Jahreszahl zerfällt, Laternen tragen die Sorgen fort
+5. **Morgengrauen** – „Can you feel it coming on?“: der Horizont glüht
+6. **Sonnenaufgang** – über den Hügeln geht die Sonne auf, eine Läuferin startet: RISE UP · TOUCH THE SKY · ALIVE
+7. **Lauf** – Freundinnen laufen mit, das Tempo steigt
+8. **Run · Breathe · Laugh · Love** – vier Bilder zu den vier Zeilen der Strophe
+9. **Licht** – alles wird hell
+10. **Aufstehen** – Regen; wer fällt, steht wieder auf; kleine Schritte werden zum Weg ins Licht
+11. **Zwölf Monate** – „Are you ready? Here we go!“: zwölf Stufen von JAN bis DEC
+12. **Gipfel** – Fahne „2027“, Sonne, Feuerwerk, Konfetti, alle tanzen
+13. **Happy New Year** – „2027“ aus Funken über dem Sonnenaufgang, „MAKE IT COUNT“
 
 ## STATIC 📺
 
@@ -884,6 +911,7 @@ python3 -m http.server 8000
 - **Unit-Tests** für SYNÄSTHESIE (`js/synaesthesie-musik.js`): Tempo, Abschnitte, Kicks in den Drops, Melodietöne, Ton; der UI-Test prüft alle Szenen, Farbtropfen zur Melodie, Gestaltwechsel der Superformen, das Kaleidoskop auf der Kick, viele Farbtöne und dass außer dem Logo kein Text erscheint
 - **Unit-Tests** für KERNSCHMELZE (`js/kernschmelze-musik.js`): Hardcore-Tempo, neun Abschnitte, Kicks auf fast jedem Schlag in den Drops, Melodietöne, Ton; der UI-Test prüft alle Szenen, den überhitzenden Kern, Blitze zur Melodie, Glitch, Kaleidoskop, dass Blitze nur am Drop-Einsatz und die Farbumkehr höchstens alle zwei Takte kommt, und dass nur das Logo als Text erscheint
 - **Unit-Tests** für FRAKTALSTURM (`js/fraktalsturm-musik.js`): Hardstyle-Tempo, acht Abschnitte, Kicks in den Drops, Melodietöne, Ton; der UI-Test prüft alle Szenen, die Tauchfahrt hinein und wieder heraus, die Julia-Menge zur Melodie, den pumpenden Mandelbulb, die Sierpinski-Faltung auf der Kick, den Kopierer-Look und dass nur das Logo als Text erscheint
+- **Unit-Tests** für 2027 (`js/aufbruch2027-musik.js`): Abschnitte, Dauer, Kicks, Liedzeilen, Ton; der UI-Test prüft Countdown, die Wörter, zwölf Monate, Sonnenaufgang, Regen und Aufstehen, Gipfel und dass keine Technik-Namen im Bild stehen
 - **Unit-Tests** für STATIC (`js/static-musik.js`): Abschnitte, Dauer, Kicks, Ton; der UI-Test prüft alle Szenen und dass keine Technik-Namen im Bild stehen
 - **Unit-Tests** für AWAKE (`js/awake-musik.js`): Abschnitte, Dauer, Kicks, Ton; der UI-Test prüft alle Szenen und dass keine Technik-Namen im Bild stehen
 - **Unit-Tests** für LATENT (`js/latent-musik.js`): Abschnitte, Dauer, Kicks, Ton; der UI-Test prüft alle Szenen und dass keine Technik-Namen im Bild stehen
@@ -956,6 +984,7 @@ CSS oder JS die Nummer in allen HTML-Dateien erhöhen.
 | `tools/neu-demo.js` | Gerüst-Generator für neue Demos |
 | `tools/video/bilder.js` | Kontaktbogen einer Demo |
 | `tools/stempel.sh` | Cache-Stempel setzen |
+| `aufbruch2027.html` | Demo 2027 (`js/aufbruch2027.js`, `js/aufbruch2027-musik.js`, `css/aufbruch2027.css`, `audio/aufbruch2027.mp3`) |
 | `static.html` | Demo STATIC (`js/static.js`, `js/static-musik.js`, `css/static.css`, `audio/static.mp3`) |
 | `awake.html` | Demo AWAKE (`js/awake.js`, `js/awake-musik.js`, `css/awake.css`, `audio/awake.mp3`) |
 | `latent.html` | Demo LATENT (`js/latent.js`, gemeinsame Szenen für LATENT, AWAKE und STATIC in `js/latent-engine.js`, `js/latent-musik.js`, `css/latent.css`, `audio/latent.mp3`) |

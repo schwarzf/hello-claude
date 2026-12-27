@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@500;700;800&display=swap">
+  <link rel="stylesheet" href="css/demo.css?v=20261227205433">
+  <link rel="stylesheet" href="css/aufbruch2027.css?v=20261227205433">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>2027</h1>
+      <p>Motivierende Demo zum neuen Jahr: Countdown, Feuerwerk, Sonnenaufgang – und mit kleinen Schritten bis zum Gipfel. · <a href="https://github.com/schwarzf/hello-claude/releases/download/videos/aufbruch2027.mp4">🎬 Als Video ansehen</a> · <a href="index.html">Zu den Dino-Tasks</a></p>
+    </header>
+
+    <div class="screen" id="screen">
+      <canvas id="demo" width="1280" height="720"></canvas>
+      <div class="start" id="start">
+        <p class="logo">2027</p>
+        <button type="button" id="play">▶ STARTEN</button>
+        <button type="button" id="play-silent" class="secondary">OHNE TON</button>
+        <p class="hint">⚠️ Achtung: laute Musik und Feuerwerk mit hellen Blitzen. Lautstärke vorher herunterdrehen.</p>
+      </div>
+    </div>
+
+    <div class="bar">
+      <button type="button" id="btn-full">⛶ VOLLBILD</button>
+      <span id="part" aria-live="polite"></span>
+    </div>
+  </main>
+
+  <script src="js/musik.js?v=20261227205433"></script>
+  <script src="js/lyria-track.js?v=20261227205433"></script>
+  <script src="js/aufbruch2027-musik.js?v=20261227205433"></script>
+  <script src="js/demo-runner.js?v=20261227205433"></script>
+  <script src="js/aufbruch2027.js?v=20261227205433"></script>
+</body>
+</html>

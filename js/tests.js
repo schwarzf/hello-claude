@@ -834,6 +834,17 @@
       assertEqual(L.at(3.5).lyric.text, "zwei"); assert(L.at(2.5).lyric === null, "Pause zwischen den Zeilen");
       assertEqual(L.notes(0, 10).length, 1); assert(Math.abs(L.at(7).energy - 1) < 1e-6, "Energie aus env");
     }],
+    ["2027: Musik mit Analyse – Abschnitte, Dauer, Kicks, Liedzeilen, Ton", function () {
+      var X = Aufbruch2027Musik;
+      assertEqual(X.SECTIONS.map(function (s) { return s.name; }), ["intro", "refrain1", "feier", "strophe1", "pre1", "refrain2", "lauf", "strophe2", "pre2", "bridge", "aufbau", "finale", "outro"]);
+      assert(X.DURATION > 30, "Dauer: " + X.DURATION);
+      assert(X.KICKS.length > 20, "Kicks erkannt: " + X.KICKS.length);
+      X.LYRICS.forEach(function (l, i) { assert(l[1] > l[0] && (i === 0 || l[0] >= X.LYRICS[i - 1][1]), "Zeilen nacheinander: " + l[2]); });
+      return X.render(1, 22050, X.DURATION / 2).then(function (buf) {
+        var d = buf.getChannelData(0), s = 0; for (var i = 0; i < d.length; i++) s += d[i] * d[i];
+        assert(Math.sqrt(s / d.length) > 0.02, "Ton hörbar");
+      });
+    }],
     ["STATIC: Musik mit Analyse – Abschnitte, Dauer, Kicks, Ton", function () {
       var X = StaticMusik;
       assertEqual(X.SECTIONS.map(function (s) { return s.name; }), ["noise", "signal", "hidden", "watching", "learning", "mirror", "awake", "consume", "everything", "end"]);
@@ -1185,13 +1196,16 @@
         assert(w.document.querySelector('a[href="orbit.html"]'), "Link zu ORBIT fehlt");
         assert(w.document.querySelector('a[href="anker.html"]'), "Link zu ANKER fehlt");
         assert(w.document.querySelector('a[href="fischfabrik.html"]'), "Link zu FISCHFABRIK fehlt");
+        var llw = w.document.querySelector('a[href="https://livelongwise.com"]');
+        assert(llw && llw.target === "_blank" && /noopener/.test(llw.rel), "Link zu Livelongwise (neuer Tab) fehlt");
         assert(w.document.querySelector('a[href="latent.html"]'), "Link zu LATENT fehlt");
         assert(w.document.querySelector('a[href="awake.html"]'), "Link zu AWAKE fehlt");
         assert(w.document.querySelector('a[href="static.html"]'), "Link zu STATIC fehlt");
+        assert(w.document.querySelector('a[href="aufbruch2027.html"]'), "Link zu 2027 fehlt");
       });
     }],
     ["Jede Demo mit festem Ablauf verlinkt ihr Video im Release", function () {
-      var pages = ["demo", "katzendemo", "katzenfrieden", "zweikatzen", "andi", "neon", "singularity", "habanera", "rave", "roadtrip", "drachen", "morgenlicht", "regenkatze", "miauai", "jaeger", "herpes", "overdrive", "lichtjahre", "synaesthesie", "kernschmelze", "fraktalsturm", "orbit", "anker", "fischfabrik", "latent", "awake", "static"];
+      var pages = ["demo", "katzendemo", "katzenfrieden", "zweikatzen", "andi", "neon", "singularity", "habanera", "rave", "roadtrip", "drachen", "morgenlicht", "regenkatze", "miauai", "jaeger", "herpes", "overdrive", "lichtjahre", "synaesthesie", "kernschmelze", "fraktalsturm", "orbit", "anker", "fischfabrik", "latent", "awake", "static", "aufbruch2027"];
       return Promise.all(pages.map(function (p) {
         return fetch(p + ".html").then(function (r) { return r.text(); }).then(function (html) {
           assert(html.indexOf('href="https://github.com/schwarzf/hello-claude/releases/download/videos/' + p + '.mp4"') >= 0, p + ".html verlinkt sein Video nicht");
@@ -1546,6 +1560,33 @@
           assertEqual(h.renderAt(A.DURATION - 0.2), h.SHOTS.length - 1);
           // Titel mit Autorin auf der ersten Einblendung
           return fetch("js/herpes.js").then(function (r) { return r.text(); }).then(function (js) { assert(js.indexOf("von Helena Schwarz · Präsentation Biologie") >= 0, "Autorin auf der Titeleinblendung"); });
+        });
+      });
+    }],
+    ["2027: Countdown, Funken formen 2027, Sonnenaufgang, RUN · BREATHE · LAUGH · LOVE, Aufstehen im Regen, zwölf Monate, Gipfel, keine Technik-Namen", function () {
+      return loadApp("aufbruch2027.html").then(function (w) {
+        var doc = w.document, d = w.aufbruch2027, X = w.Aufbruch2027Musik;
+        assert(doc.getElementById("start").textContent.indexOf("Feuerwerk") >= 0, "Warnhinweis");
+        doc.getElementById("play-silent").click();
+        assert(doc.getElementById("start").hidden && d.running, "Demo läuft");
+        var names = ["intro", "refrain1", "feier", "strophe1", "pre1", "refrain2", "lauf", "strophe2", "pre2", "bridge", "aufbau", "finale", "outro"];
+        assertEqual(names.map(function (n) { d.renderAt(X.sectionStart(n) + 1); return d.state.section; }), names, "alle Abschnitte");
+        d.dry = true;
+        var seen = {}, words = {}, months = {};
+        for (var t = 0; t < X.DURATION; t += 0.1) { d.renderAt(t); if (d.state.countdown) seen[d.state.countdown] = 1; if (d.state.word) words[d.state.word] = 1; if (d.state.month) months[d.state.month] = 1; }
+        assertEqual(Object.keys(seen).sort().join(""), "123", "Countdown 3 · 2 · 1");
+        ["RISE UP", "RUN", "BREATHE", "LAUGH", "LOVE"].forEach(function (wd) { assert(words[wd], "Wort im Bild: " + wd); });
+        assertEqual(Object.keys(months).length, 12, "zwölf Stufen, Januar bis Dezember");
+        d.renderAt(X.sectionStart("refrain1") + 4); assert(d.state.year > 0.9 && d.state.fireworks > 0, "Mitternacht: 2027 aus Funken, Feuerwerk");
+        d.renderAt(X.sectionStart("refrain2") + 9); assert(d.state.sunrise > 0.9, "die Sonne ist aufgegangen");
+        d.renderAt(X.sectionStart("lauf") + 6); assertEqual(d.state.runners, 3, "drei laufen zusammen");
+        d.renderAt(X.sectionStart("bridge") + 0.5); assert(d.state.rain > 0.9 && d.state.standing < 0.2, "Regen, am Boden");
+        d.renderAt(X.sectionStart("aufbau") - 0.5); assert(d.state.standing > 0.9 && d.state.steps > 5, "wieder aufgestanden, kleine Schritte");
+        d.renderAt(X.sectionStart("finale") + 3); assert(d.state.flag, "Fahne auf dem Gipfel");
+        d.renderAt(X.LYRICS[3][0] + 1); assertEqual(d.state.lyric, X.LYRICS[3][2], "Liedzeile eingeblendet");
+        d.dry = false;
+        return fetch("js/aufbruch2027.js").then(function (r) { return r.text(); }).then(function (js) {
+          (js.match(/(bigText|smallText)\("[^"]*"/g) || []).forEach(function (x) { assert(!/LYRIA|GOOGLE|GEMINI|CLAUDE|ANTHROPIC/i.test(x), "keine Technik-Namen: " + x); });
         });
       });
     }],

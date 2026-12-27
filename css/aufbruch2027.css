@@ -1,0 +1,5 @@
+/* 2027 */
+:root { --accent: #ffb040; }
+header h1, .start .logo { color: #ffb040; }
+.start button { background: #ffb040; color: #000; }
+.start button.secondary { background: transparent; color: #fff; border-color: #ffb040; }
