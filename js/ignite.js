@@ -332,33 +332,7 @@
     }).catch(function (e) { error = String(e && e.message || e); gpu = null; ok = false; });
   }
 
-  // ---------- Schrift als Zielpunkte ----------
-  var tcache = {};
-  function textTargets(word) {
-    if (tcache[word]) return tcache[word];
-    var cw = 900, ch = 300, c = document.createElement("canvas"); c.width = cw; c.height = ch;
-    var x = c.getContext("2d"), size = 230;
-    x.font = "400 " + size + "px " + BIG;
-    while (x.measureText(word).width > cw * 0.94 && size > 40) { size -= 10; x.font = "400 " + size + "px " + BIG; }
-    x.fillStyle = "#fff"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(word, cw / 2, ch / 2 + 8);
-    var d = x.getImageData(0, 0, cw, ch).data, pts = [];
-    for (var yy = 0; yy < ch; yy += 2) for (var xx = 0; xx < cw; xx += 2) if (d[(yy * cw + xx) * 4 + 3] > 128) pts.push(xx, yy);
-    var n = Math.min(pts.length / 2, gpu ? gpu.MAXT : 16384), arr = new Float32Array(Math.max(2, n * 2)), step = pts.length / 2 / Math.max(1, n);
-    var sx = 1.7 / cw, aspect = RW / RH;
-    for (var i = 0; i < n; i++) { var j = Math.floor(i * step) * 2; arr[2 * i] = (pts[j] - cw / 2) * sx * 1.0 / aspect * aspect * 0.62; arr[2 * i + 1] = -(pts[j + 1] - ch / 2) * sx * aspect * 0.62; }
-    // Reihenfolge mischen, damit jede Teilmenge die ganze Schrift abdeckt
-    for (i = n - 1; i > 0; i--) { var r = Math.floor((Math.sin(i * 91.7) * 43758.5453 % 1 + 1) % 1 * (i + 1)), ax = arr[2 * i], ay = arr[2 * i + 1]; arr[2 * i] = arr[2 * r]; arr[2 * i + 1] = arr[2 * r + 1]; arr[2 * r] = ax; arr[2 * r + 1] = ay; }
-    var fontsOk = !document.fonts || !document.fonts.check || document.fonts.check("400 100px " + BIG);
-    var res = { pts: arr, n: n };
-    if (fontsOk) tcache[word] = res;
-    return res;
-  }
-  function useWord(word) {
-    if (!gpu || gpu.word === word) return;
-    var tt = textTargets(word);
-    gpu.dev.queue.writeBuffer(gpu.tbuf, 0, tt.pts);
-    gpu.nTarget = tt.n; gpu.word = word;
-  }
+  function useWord() {}   // Schriftzüge aus Partikeln sind abgeschaltet (kein Text im Bild)
 
   // ---------- Szene je Zeitpunkt ----------
   function sceneAt(t) {
@@ -487,11 +461,7 @@
   function overlay(t, s) {
     t = clamp(t, 0, M.DURATION);
     var a = s.a, ly = M.lyric(t);
-    // ---- Liedzeile unten ----
-    if (ly && s.sec !== "intro") {
-      var la = Math.min(ease(ly.p / 0.08), ease((1 - ly.p) / 0.08)) * 0.9;
-      text(ly.text, W / 2, H - 42, 22, SMALL, "#fff", la, "rgba(0,0,0,0.9)", 1);
-    }
+    // kein Text im Bild: weder Wörter noch Liedzeilen
     var fade = Math.min(ease(t / 1.0), ease((M.DURATION - t) / 1.0));
     if (fade < 1) { g.fillStyle = "rgba(0,0,0," + (1 - fade).toFixed(3) + ")"; g.fillRect(0, 0, W, H); }
   }

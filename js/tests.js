@@ -1575,7 +1575,7 @@
         });
       });
     }],
-    ["IGNITE: WebGPU läuft, alle Szenen, Partikel-Formen und Hintergründe wechseln, Bild nicht schwarz, keine eingeblendeten Wörter", function () {
+    ["IGNITE: WebGPU läuft, alle Szenen, Partikel-Formen und Hintergründe wechseln, Bild nicht schwarz, weder Wörter noch Liedzeilen im Bild", function () {
       return loadApp("ignite.html").then(function (w) {
         var doc = w.document, d = w.ignite, X = w.IgniteMusik;
         assert(doc.getElementById("start").textContent.indexOf("Lichtblitze") >= 0, "Warnhinweis");
@@ -1600,6 +1600,10 @@
             var px = doc.getElementById("demo").getContext("2d").getImageData(0, 0, 1280, 720).data, sum = 0;
             for (var i = 0; i < px.length; i += 4 * 97) sum += px[i] + px[i + 1] + px[i + 2];
             assert(sum / (px.length / (4 * 97)) > 30, "Bild beim Drop nicht schwarz");
+            return fetch("js/ignite.js").then(function (r) { return r.text(); }).then(function (js) {
+              var calls = js.match(/\btext\(/g) || [];
+              assertEqual(calls.length, 3, "Text nur im Hinweis ohne WebGPU (Definition + 2 Aufrufe)");
+            });
           });
         });
       });

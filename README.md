@@ -183,7 +183,7 @@ eine motivierende Drum-and-Bass-Demo, gezeichnet mit **WebGPU**. Die Musik
 (`audio/ignite.mp3`) ist „Ignite“, rollender, harter Drum and Bass mit 172 BPM
 und MC-Gesang, erzeugt mit Lyria 3.5 (Prompt und eigener Text:
 `tools/audio/prompts/ignite.txt`, ausdrücklich ohne Dubstep). Es werden keine
-Wörter eingeblendet; nur die Liedzeile läuft dezent unten mit.
+Wörter und keine Liedzeilen eingeblendet – nur Bild und Musik.
 
 Technik (`js/ignite.js`):
 

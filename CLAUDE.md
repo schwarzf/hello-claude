@@ -7,6 +7,9 @@ er testet auf dem iPad (Safari).
 ## Regeln
 - Videos nur im GitHub-Release „videos“, nie im Repo.
 - Im Bild/Video keine Technik- oder Herstellernamen (Lyria, Google, Gemini, Claude …).
+- Ab IGNITE (und in allen neuen Demos): keine Songtexte/Liedzeilen und keine eingeblendeten
+  Wörter im Bild – nur Bild und Musik. Liedzeilen-Zeiten dürfen intern die Szenen steuern.
+  Ältere Demos bleiben unverändert.
 - Lyria-Prompts: keine echten Bands, Songs oder Sänger nennen, keine fremden Texte;
   Stimmen nie einer echten Person nachbilden. Songtexte selbst schreiben.
 - GitHub nur per `gh api` (REST). Keine Pull Requests ohne Auftrag.

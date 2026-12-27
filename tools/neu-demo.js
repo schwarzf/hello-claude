@@ -118,8 +118,7 @@ ${pixel ? `  var LW = 320, LH = 180, lo = document.createElement("canvas"); lo.w
       g.fillStyle = "hsl(" + Math.round(scene * 360 / ${SECTIONS.length}) + ",60%," + Math.round(12 + a.kick * 20) + "%)";
       g.fillRect(0, 0, LW, LH);
       g.fillStyle = "#fff"; g.font = "${pixel ? "8px" : "32px"} monospace"; g.textAlign = "center";
-      g.fillText(sec.toUpperCase() + " " + T.toFixed(1), LW / 2, LH / 2);
-      if (st.lyric) g.fillText(st.lyric, LW / 2, LH * 0.9);
+      g.fillText(sec.toUpperCase() + " " + T.toFixed(1), LW / 2, LH / 2);   // nur Platzhalter: fertige Demos zeigen keinen Text (CLAUDE.md)
 ${pixel ? `      octx.imageSmoothingEnabled = false; octx.drawImage(lo, 0, 0, W, H);
 ` : ""}      var fade = Math.min(ease(t / 0.8), ease((M.DURATION - t) / 2));
       if (fade < 1) { octx.fillStyle = "rgba(0,0,0," + (1 - fade).toFixed(3) + ")"; octx.fillRect(0, 0, W, H); }
