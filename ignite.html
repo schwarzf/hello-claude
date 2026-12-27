@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IGNITE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@500;700&display=swap">
+  <link rel="stylesheet" href="css/demo.css?v=20261227212908">
+  <link rel="stylesheet" href="css/ignite.css?v=20261227212908">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>IGNITE</h1>
+      <p>Drum and Bass zum Durchstarten: WebGPU-Compute-Partikel, Raymarching-Muster und Lichtblitze im Takt. · <a href="https://github.com/schwarzf/hello-claude/releases/download/videos/ignite.mp4">🎬 Als Video ansehen</a> · <a href="index.html">Zu den Dino-Tasks</a></p>
+    </header>
+
+    <div class="screen" id="screen">
+      <canvas id="demo" width="1280" height="720"></canvas>
+      <div class="start" id="start">
+        <p class="logo">IGNITE</p>
+        <button type="button" id="play">▶ STARTEN</button>
+        <button type="button" id="play-silent" class="secondary">OHNE TON</button>
+        <p class="hint">⚠️ Achtung: laute Musik, schnelle Lichtblitze und Stroboskop-Effekte. Lautstärke vorher herunterdrehen.</p>
+      </div>
+    </div>
+
+    <div class="bar">
+      <button type="button" id="btn-full">⛶ VOLLBILD</button>
+      <span id="part" aria-live="polite"></span>
+    </div>
+  </main>
+
+  <script src="js/musik.js?v=20261227212908"></script>
+  <script src="js/lyria-track.js?v=20261227212908"></script>
+  <script src="js/ignite-musik.js?v=20261227212908"></script>
+  <script src="js/demo-runner.js?v=20261227212908"></script>
+  <script src="js/ignite.js?v=20261227212908"></script>
+</body>
+</html>

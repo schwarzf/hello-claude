@@ -9,6 +9,7 @@
  */
 "use strict";
 module.exports = {
+  ignite:        { page: "ignite.html", canvas: "demo", size: [1280, 720], teile: 6, ready: "window.ignite && (window.ignite.ok || window.ignite.error)", dur: "IgniteMusik.DURATION", frame: "ignite.capture(t)", audio: "IgniteMusik.render(DUR, 44100, 0)" },
   aufbruch2027:  { page: "aufbruch2027.html", canvas: "demo", size: [1280, 720], teile: 6, dur: "Aufbruch2027Musik.DURATION", frame: "aufbruch2027.renderAt(t)", audio: "Aufbruch2027Musik.render(DUR, 44100, 0)" },
   static:        { page: "static.html", canvas: "demo", size: [1280, 720], teile: 6, dur: "StaticMusik.DURATION", frame: "static.renderAt(t)", audio: "StaticMusik.render(DUR, 44100, 0)" },
   awake:         { page: "awake.html", canvas: "demo", size: [1280, 720], teile: 6, dur: "AwakeMusik.DURATION", frame: "awake.renderAt(t)", audio: "AwakeMusik.render(DUR, 44100, 0)" },

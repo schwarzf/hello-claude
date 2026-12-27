@@ -22,20 +22,21 @@ const { open, DEMOS } = require("./render.js");
   let zeiten = a.slice(1).map(Number);
   if (abschnitte) zeiten = await b.page.evaluate(n => { const M = Object.values(window).find(v => v && v.SECTIONS && v.sectionStart && window[n]); return M ? M.SECTIONS.map(s => +(s.start + 2).toFixed(2)) : []; }, name);
   if (!zeiten.length) { console.error("Keine Zeitpunkte angegeben"); process.exit(2); }
-  const res = await b.page.evaluate(([zeiten, frame, canvas, name, breite, spalten]) => {
+  const res = await b.page.evaluate(async ([zeiten, frame, canvas, name, breite, spalten]) => {
     const f = new Function("t", "return " + frame), src = document.getElementById(canvas);
-    f(zeiten[0]); const hoehe = Math.round(breite * src.height / src.width), rows = Math.ceil(zeiten.length / spalten);
+    await f(zeiten[0]); const hoehe = Math.round(breite * src.height / src.width), rows = Math.ceil(zeiten.length / spalten);
     const sheet = document.createElement("canvas"); sheet.width = breite * Math.min(spalten, zeiten.length); sheet.height = hoehe * rows;
     const g = sheet.getContext("2d"), lines = [];
-    zeiten.forEach((t, i) => {
-      f(t); const st = window[name] && window[name].state, x = (i % spalten) * breite, y = Math.floor(i / spalten) * hoehe;
+    for (let i = 0; i < zeiten.length; i++) {
+      const t = zeiten[i]; await f(t);   // f darf ein Promise liefern (WebGPU liest das Bild zurück)
+      const st = window[name] && window[name].state, x = (i % spalten) * breite, y = Math.floor(i / spalten) * hoehe;
       g.drawImage(src, x, y, breite, hoehe);
       const label = t.toFixed(1) + " s" + (st && st.section ? " · " + st.section : "");
       g.font = "bold 15px monospace"; g.fillStyle = "rgba(0,0,0,0.7)"; g.fillRect(x, y, g.measureText(label).width + 12, 22);
       g.fillStyle = "#fff"; g.fillText(label, x + 6, y + 16);
       g.strokeStyle = "#000"; g.strokeRect(x + 0.5, y + 0.5, breite - 1, hoehe - 1);
       lines.push(t.toFixed(1) + "  " + (st ? JSON.stringify(st).slice(0, 220) : ""));
-    });
+    }
     return { png: sheet.toDataURL("image/png").split(",")[1], lines };
   }, [zeiten, C.frame, C.canvas, name, breite, spalten]);
   fs.writeFileSync(out, Buffer.from(res.png, "base64"));

@@ -33,7 +33,7 @@ function serve() {
 (async () => {
   const { chromium } = require("playwright");
   const server = await serve(), port = server.address().port, t0 = Date.now();
-  const browser = await chromium.launch({ args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist", "--autoplay-policy=no-user-gesture-required"] });
+  const browser = await chromium.launch({ args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist", "--autoplay-policy=no-user-gesture-required", "--enable-unsafe-webgpu"] });
   const runs = [];
   for (let i = 1; i <= TEILE; i++) {
     runs.push((async () => {

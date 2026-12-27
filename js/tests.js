@@ -834,6 +834,17 @@
       assertEqual(L.at(3.5).lyric.text, "zwei"); assert(L.at(2.5).lyric === null, "Pause zwischen den Zeilen");
       assertEqual(L.notes(0, 10).length, 1); assert(Math.abs(L.at(7).energy - 1) < 1e-6, "Energie aus env");
     }],
+    ["IGNITE: Musik mit Analyse – Abschnitte, Dauer, Kicks, Liedzeilen, Ton", function () {
+      var X = IgniteMusik;
+      assertEqual(X.SECTIONS.map(function (s) { return s.name; }), ["intro", "strophe1", "zuendung", "drop1", "hook1", "strophe2", "stille", "countdown", "drop2", "hook2", "outro"]);
+      assert(X.DURATION > 30, "Dauer: " + X.DURATION);
+      assert(X.KICKS.length > 20, "Kicks erkannt: " + X.KICKS.length);
+      X.LYRICS.forEach(function (l, i) { assert(l[1] > l[0] && (i === 0 || l[0] >= X.LYRICS[i - 1][1]), "Zeilen nacheinander: " + l[2]); });
+      return X.render(1, 22050, X.DURATION / 2).then(function (buf) {
+        var d = buf.getChannelData(0), s = 0; for (var i = 0; i < d.length; i++) s += d[i] * d[i];
+        assert(Math.sqrt(s / d.length) > 0.02, "Ton hörbar");
+      });
+    }],
     ["2027: Musik mit Analyse – Abschnitte, Dauer, Kicks, Liedzeilen, Ton", function () {
       var X = Aufbruch2027Musik;
       assertEqual(X.SECTIONS.map(function (s) { return s.name; }), ["intro", "refrain1", "feier", "strophe1", "pre1", "refrain2", "lauf", "strophe2", "pre2", "bridge", "aufbau", "finale", "outro"]);
@@ -1202,10 +1213,11 @@
         assert(w.document.querySelector('a[href="awake.html"]'), "Link zu AWAKE fehlt");
         assert(w.document.querySelector('a[href="static.html"]'), "Link zu STATIC fehlt");
         assert(w.document.querySelector('a[href="aufbruch2027.html"]'), "Link zu 2027 fehlt");
+        assert(w.document.querySelector('a[href="ignite.html"]'), "Link zu IGNITE fehlt");
       });
     }],
     ["Jede Demo mit festem Ablauf verlinkt ihr Video im Release", function () {
-      var pages = ["demo", "katzendemo", "katzenfrieden", "zweikatzen", "andi", "neon", "singularity", "habanera", "rave", "roadtrip", "drachen", "morgenlicht", "regenkatze", "miauai", "jaeger", "herpes", "overdrive", "lichtjahre", "synaesthesie", "kernschmelze", "fraktalsturm", "orbit", "anker", "fischfabrik", "latent", "awake", "static", "aufbruch2027"];
+      var pages = ["demo", "katzendemo", "katzenfrieden", "zweikatzen", "andi", "neon", "singularity", "habanera", "rave", "roadtrip", "drachen", "morgenlicht", "regenkatze", "miauai", "jaeger", "herpes", "overdrive", "lichtjahre", "synaesthesie", "kernschmelze", "fraktalsturm", "orbit", "anker", "fischfabrik", "latent", "awake", "static", "aufbruch2027", "ignite"];
       return Promise.all(pages.map(function (p) {
         return fetch(p + ".html").then(function (r) { return r.text(); }).then(function (html) {
           assert(html.indexOf('href="https://github.com/schwarzf/hello-claude/releases/download/videos/' + p + '.mp4"') >= 0, p + ".html verlinkt sein Video nicht");
@@ -1561,6 +1573,18 @@
           // Titel mit Autorin auf der ersten Einblendung
           return fetch("js/herpes.js").then(function (r) { return r.text(); }).then(function (js) { assert(js.indexOf("von Helena Schwarz · Präsentation Biologie") >= 0, "Autorin auf der Titeleinblendung"); });
         });
+      });
+    }],
+    ["IGNITE: alle Szenen, startet ohne Ton, keine Technik-Namen im Bild", function () {
+      return loadApp("ignite.html").then(function (w) {
+        var doc = w.document, d = w.ignite, X = w.IgniteMusik;
+        doc.getElementById("play-silent").click();
+        assert(doc.getElementById("start").hidden && d.running, "Demo läuft");
+        var names = ["intro", "strophe1", "zuendung", "drop1", "hook1", "strophe2", "stille", "countdown", "drop2", "hook2", "outro"];
+        assertEqual(names.map(function (n) { d.renderAt(X.sectionStart(n) + 1); return d.state.scene; }), names.map(function (n, i) { return i; }), "alle Szenen");
+        d.dry = true;
+        for (var t = 0; t < X.DURATION; t += 0.5) { d.renderAt(t); if (d.state.word) assert(!/LYRIA|GOOGLE|GEMINI|CLAUDE|ANTHROPIC/i.test(d.state.word), "keine Technik-Namen: " + d.state.word); }
+        d.dry = false;
       });
     }],
     ["2027: Countdown, Funken formen 2027, Sonnenaufgang, RUN · BREATHE · LAUGH · LOVE, Aufstehen im Regen, zwölf Monate, Gipfel, keine Technik-Namen", function () {

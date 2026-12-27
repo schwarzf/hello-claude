@@ -176,6 +176,26 @@ Musik (`js/geschichte-musik.js`): eigene Komposition mit eigenem Tempo und
 eigener Stimmung pro Szene – leicht (96 BPM), spannend (120 BPM), ruhig mit
 Spieluhr, zögerlich mit Tür-Knarren, romantisch mit Harfe und Streichern.
 
+## IGNITE ⚡
+
+`ignite.html` (von der Taskliste verlinkt, auch als Video im Release
+„videos“): Drum and Bass zum Durchstarten: WebGPU-Compute-Partikel, Raymarching-Muster und Lichtblitze im Takt.
+Musik: `audio/ignite.mp3`, Analyse in `js/ignite-musik.js`.
+
+Die Szenen (`js/ignite.js`):
+
+1. **intro** – TODO
+2. **strophe1** – TODO
+3. **zuendung** – TODO
+4. **drop1** – TODO
+5. **hook1** – TODO
+6. **strophe2** – TODO
+7. **stille** – TODO
+8. **countdown** – TODO
+9. **drop2** – TODO
+10. **hook2** – TODO
+11. **outro** – TODO
+
 ## 2027 🌅
 
 `aufbruch2027.html` (von der Taskliste verlinkt, auch als Video im Release
@@ -911,6 +931,7 @@ python3 -m http.server 8000
 - **Unit-Tests** für SYNÄSTHESIE (`js/synaesthesie-musik.js`): Tempo, Abschnitte, Kicks in den Drops, Melodietöne, Ton; der UI-Test prüft alle Szenen, Farbtropfen zur Melodie, Gestaltwechsel der Superformen, das Kaleidoskop auf der Kick, viele Farbtöne und dass außer dem Logo kein Text erscheint
 - **Unit-Tests** für KERNSCHMELZE (`js/kernschmelze-musik.js`): Hardcore-Tempo, neun Abschnitte, Kicks auf fast jedem Schlag in den Drops, Melodietöne, Ton; der UI-Test prüft alle Szenen, den überhitzenden Kern, Blitze zur Melodie, Glitch, Kaleidoskop, dass Blitze nur am Drop-Einsatz und die Farbumkehr höchstens alle zwei Takte kommt, und dass nur das Logo als Text erscheint
 - **Unit-Tests** für FRAKTALSTURM (`js/fraktalsturm-musik.js`): Hardstyle-Tempo, acht Abschnitte, Kicks in den Drops, Melodietöne, Ton; der UI-Test prüft alle Szenen, die Tauchfahrt hinein und wieder heraus, die Julia-Menge zur Melodie, den pumpenden Mandelbulb, die Sierpinski-Faltung auf der Kick, den Kopierer-Look und dass nur das Logo als Text erscheint
+- **Unit-Tests** für IGNITE (`js/ignite-musik.js`): Abschnitte, Dauer, Kicks, Ton; der UI-Test prüft alle Szenen und dass keine Technik-Namen im Bild stehen
 - **Unit-Tests** für 2027 (`js/aufbruch2027-musik.js`): Abschnitte, Dauer, Kicks, Liedzeilen, Ton; der UI-Test prüft Countdown, die Wörter, zwölf Monate, Sonnenaufgang, Regen und Aufstehen, Gipfel und dass keine Technik-Namen im Bild stehen
 - **Unit-Tests** für STATIC (`js/static-musik.js`): Abschnitte, Dauer, Kicks, Ton; der UI-Test prüft alle Szenen und dass keine Technik-Namen im Bild stehen
 - **Unit-Tests** für AWAKE (`js/awake-musik.js`): Abschnitte, Dauer, Kicks, Ton; der UI-Test prüft alle Szenen und dass keine Technik-Namen im Bild stehen
@@ -984,6 +1005,7 @@ CSS oder JS die Nummer in allen HTML-Dateien erhöhen.
 | `tools/neu-demo.js` | Gerüst-Generator für neue Demos |
 | `tools/video/bilder.js` | Kontaktbogen einer Demo |
 | `tools/stempel.sh` | Cache-Stempel setzen |
+| `ignite.html` | Demo IGNITE (`js/ignite.js`, `js/ignite-musik.js`, `css/ignite.css`, `audio/ignite.mp3`) |
 | `aufbruch2027.html` | Demo 2027 (`js/aufbruch2027.js`, `js/aufbruch2027-musik.js`, `css/aufbruch2027.css`, `audio/aufbruch2027.mp3`) |
 | `static.html` | Demo STATIC (`js/static.js`, `js/static-musik.js`, `css/static.css`, `audio/static.mp3`) |
 | `awake.html` | Demo AWAKE (`js/awake.js`, `js/awake-musik.js`, `css/awake.css`, `audio/awake.mp3`) |

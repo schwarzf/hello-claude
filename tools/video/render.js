@@ -73,7 +73,7 @@ const AAC = ["-c:a", "aac", "-b:a", VORSCHAU ? "128k" : "192k", "-movflags", "+f
 async function open(C) {
   const { chromium } = require("playwright");
   const server = await serve(), base = "http://127.0.0.1:" + server.address().port + "/";
-  const browser = await chromium.launch({ args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist", "--disable-accelerated-2d-canvas"] });
+  const browser = await chromium.launch({ args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist", "--disable-accelerated-2d-canvas", "--enable-unsafe-webgpu"] });
   const page = await browser.newPage({ viewport: { width: 1400, height: 1000 }, deviceScaleFactor: 1 });
   const errors = []; page.on("pageerror", e => errors.push(e.message));
   await page.goto(base + C.page);
@@ -99,7 +99,7 @@ async function audioTo(page, C, dur, file) {
 /** Bilder from…to-1 roh an ffmpeg; Bilder ab skipFrom…from-1 werden nur zum Einschwingen gezeichnet */
 async function frames(page, C, skipFrom, from, to, ffArgs) {
   // ein Bild vorweg zeichnen: Shader-Demos setzen dabei ihre Fläche auf 1280×800
-  const size = await page.evaluate(([id, frame, t]) => { new Function("t", "return " + frame)(t); const c = document.getElementById(id); return [c.width, c.height]; }, [C.canvas, C.frame, skipFrom / FPS]);
+  const size = await page.evaluate(async ([id, frame, t]) => { await new Function("t", "return " + frame)(t); const c = document.getElementById(id); return [c.width, c.height]; }, [C.canvas, C.frame, skipFrom / FPS]);
   const ff = spawn("ffmpeg", ["-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgba", "-s", size[0] + "x" + size[1], "-framerate", String(FPS), "-i", "-"].concat(ffArgs),
     { stdio: ["pipe", "inherit", "inherit"] });
   const done = new Promise((ok, fail) => ff.on("close", code => code === 0 ? ok() : fail(new Error("ffmpeg " + code))));
@@ -115,7 +115,7 @@ async function frames(page, C, skipFrom, from, to, ffArgs) {
         g = window.__copy.getContext("2d", { willReadFrequently: true });
       }
       for (let k = a; k < b; k++) {
-        f(k / 30);
+        await f(k / 30);   // darf ein Promise liefern (WebGPU-Demos lesen das Bild von der Grafikkarte zurück)
         if (k < keep) continue;
         if (g.canvas !== c) g.drawImage(c, 0, 0);
         await fetch("/bild", { method: "POST", body: g.getImageData(0, 0, c.width, c.height).data });
