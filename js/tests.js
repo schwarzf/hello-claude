@@ -1209,6 +1209,8 @@
         assert(w.document.querySelector('a[href="fischfabrik.html"]'), "Link zu FISCHFABRIK fehlt");
         var llw = w.document.querySelector('a[href="https://livelongwise.com"]');
         assert(llw && llw.target === "_blank" && /noopener/.test(llw.rel), "Link zu Livelongwise (neuer Tab) fehlt");
+        var hund = w.document.querySelector('a[href="https://schwarzf.github.io/was-kostet-ein-hund/"]');
+        assert(hund && hund.target === "_blank" && /noopener/.test(hund.rel), "Link zum Hunderechner (neuer Tab) fehlt");
         assert(w.document.querySelector('a[href="latent.html"]'), "Link zu LATENT fehlt");
         assert(w.document.querySelector('a[href="awake.html"]'), "Link zu AWAKE fehlt");
         assert(w.document.querySelector('a[href="static.html"]'), "Link zu STATIC fehlt");
