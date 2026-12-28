@@ -16,8 +16,9 @@ SVG-Grafiken, Schriften „Bangers“ und „Comic Neue“ von Google Fonts).
 - Überfällige Tasks werden rot markiert
 - „Erledigte löschen“ räumt abgeschlossene Tasks auf
 - Oben auf der Taskliste: Karten zu den Demos und Spielen sowie Links zu
-  [Livelongwise](https://livelongwise.com) („Gesund lange leben: was Studien wirklich zeigen“) und zum Rechner
-  [Was kostet ein Hund?](https://schwarzf.github.io/was-kostet-ein-hund/) (öffnen in neuem Tab)
+  [Livelongwise](https://livelongwise.com) („Gesund lange leben: was Studien wirklich zeigen“), zum Rechner
+  [Was kostet ein Hund?](https://schwarzf.github.io/was-kostet-ein-hund/) und zum
+  [Katzentarot](https://schwarzf.github.io/katzentarot/) (öffnen in neuem Tab)
 
 ## Katzen-Morphing 🐱
 
