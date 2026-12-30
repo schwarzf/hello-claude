@@ -1211,7 +1211,7 @@
         assert(llw && llw.target === "_blank" && /noopener/.test(llw.rel), "Link zu Livelongwise (neuer Tab) fehlt");
         var hund = w.document.querySelector('a[href="https://schwarzf.github.io/was-kostet-ein-hund/"]');
         assert(hund && hund.target === "_blank" && /noopener/.test(hund.rel), "Link zum Hunderechner (neuer Tab) fehlt");
-        var tarot = w.document.querySelector('a[href="https://schwarzf.github.io/katzentarot/"]');
+        var tarot = w.document.querySelector('a[href="https://felinopia.com/"]');
         assert(tarot && tarot.target === "_blank" && /noopener/.test(tarot.rel), "Link zum Katzentarot (neuer Tab) fehlt");
         assert(w.document.querySelector('a[href="latent.html"]'), "Link zu LATENT fehlt");
         assert(w.document.querySelector('a[href="awake.html"]'), "Link zu AWAKE fehlt");

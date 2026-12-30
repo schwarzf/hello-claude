@@ -18,7 +18,7 @@ SVG-Grafiken, Schriften „Bangers“ und „Comic Neue“ von Google Fonts).
 - Oben auf der Taskliste: Karten zu den Demos und Spielen sowie Links zu
   [Livelongwise](https://livelongwise.com) („Gesund lange leben: was Studien wirklich zeigen“), zum Rechner
   [Was kostet ein Hund?](https://schwarzf.github.io/was-kostet-ein-hund/) und zum
-  [Katzentarot](https://schwarzf.github.io/katzentarot/) (öffnen in neuem Tab)
+  [Katzentarot](https://felinopia.com/) (öffnen in neuem Tab)
 
 ## Katzen-Morphing 🐱
 
